@@ -9,22 +9,22 @@
                 "ほのお"
             ],
             "total": {
-                "battles": 95,
-                "wins": 48,
-                "losses": 47,
-                "win_rate": 50.5
+                "battles": 101,
+                "wins": 50,
+                "losses": 51,
+                "win_rate": 49.5
             },
             "first_player": {
-                "battles": 44,
-                "wins": 26,
-                "losses": 18,
-                "win_rate": 59.1
+                "battles": 47,
+                "wins": 27,
+                "losses": 20,
+                "win_rate": 57.4
             },
             "second_player": {
-                "battles": 43,
-                "wins": 18,
-                "losses": 25,
-                "win_rate": 41.9
+                "battles": 46,
+                "wins": 19,
+                "losses": 27,
+                "win_rate": 41.3
             },
             "unknown": {
                 "battles": 8,
@@ -42,22 +42,22 @@
                 "みず"
             ],
             "total": {
-                "battles": 97,
-                "wins": 71,
-                "losses": 26,
-                "win_rate": 73.2
+                "battles": 104,
+                "wins": 74,
+                "losses": 30,
+                "win_rate": 71.2
             },
             "first_player": {
-                "battles": 52,
-                "wins": 41,
-                "losses": 11,
-                "win_rate": 78.8
+                "battles": 54,
+                "wins": 42,
+                "losses": 12,
+                "win_rate": 77.8
             },
             "second_player": {
-                "battles": 48,
-                "wins": 30,
-                "losses": 18,
-                "win_rate": 62.5
+                "battles": 53,
+                "wins": 32,
+                "losses": 21,
+                "win_rate": 60.4
             },
             "unknown": {
                 "battles": 0,
@@ -75,22 +75,22 @@
                 "かみなり"
             ],
             "total": {
-                "battles": 177,
-                "wins": 104,
-                "losses": 73,
-                "win_rate": 58.8
+                "battles": 183,
+                "wins": 108,
+                "losses": 75,
+                "win_rate": 59.0
             },
             "first_player": {
-                "battles": 90,
-                "wins": 58,
-                "losses": 32,
-                "win_rate": 64.4
+                "battles": 94,
+                "wins": 61,
+                "losses": 33,
+                "win_rate": 64.9
             },
             "second_player": {
-                "battles": 84,
-                "wins": 40,
-                "losses": 44,
-                "win_rate": 47.6
+                "battles": 87,
+                "wins": 41,
+                "losses": 46,
+                "win_rate": 47.1
             },
             "unknown": {
                 "battles": 12,
@@ -108,22 +108,22 @@
                 "とう"
             ],
             "total": {
-                "battles": 156,
+                "battles": 158,
                 "wins": 74,
-                "losses": 82,
-                "win_rate": 47.4
+                "losses": 84,
+                "win_rate": 46.8
             },
             "first_player": {
-                "battles": 81,
+                "battles": 82,
                 "wins": 40,
-                "losses": 41,
-                "win_rate": 49.4
+                "losses": 42,
+                "win_rate": 48.8
             },
             "second_player": {
-                "battles": 86,
+                "battles": 87,
                 "wins": 34,
-                "losses": 52,
-                "win_rate": 39.5
+                "losses": 53,
+                "win_rate": 39.1
             },
             "unknown": {
                 "battles": 0,
@@ -174,16 +174,16 @@
                 "あく"
             ],
             "total": {
-                "battles": 141,
-                "wins": 84,
+                "battles": 142,
+                "wins": 85,
                 "losses": 57,
-                "win_rate": 59.6
+                "win_rate": 59.9
             },
             "first_player": {
-                "battles": 60,
-                "wins": 40,
+                "battles": 61,
+                "wins": 41,
                 "losses": 20,
-                "win_rate": 66.7
+                "win_rate": 67.2
             },
             "second_player": {
                 "battles": 67,
@@ -339,22 +339,22 @@
                 "とう"
             ],
             "total": {
-                "battles": 67,
-                "wins": 30,
-                "losses": 37,
-                "win_rate": 44.8
+                "battles": 71,
+                "wins": 32,
+                "losses": 39,
+                "win_rate": 45.1
             },
             "first_player": {
-                "battles": 34,
-                "wins": 18,
-                "losses": 16,
-                "win_rate": 52.9
+                "battles": 36,
+                "wins": 19,
+                "losses": 17,
+                "win_rate": 52.8
             },
             "second_player": {
-                "battles": 28,
-                "wins": 8,
-                "losses": 20,
-                "win_rate": 28.6
+                "battles": 30,
+                "wins": 9,
+                "losses": 21,
+                "win_rate": 30.0
             },
             "unknown": {
                 "battles": 8,
@@ -438,22 +438,22 @@
                 "ほのお"
             ],
             "total": {
-                "battles": 114,
-                "wins": 58,
-                "losses": 56,
-                "win_rate": 50.9
+                "battles": 117,
+                "wins": 60,
+                "losses": 57,
+                "win_rate": 51.3
             },
             "first_player": {
-                "battles": 57,
-                "wins": 33,
-                "losses": 24,
-                "win_rate": 57.9
+                "battles": 59,
+                "wins": 34,
+                "losses": 25,
+                "win_rate": 57.6
             },
             "second_player": {
-                "battles": 59,
-                "wins": 25,
+                "battles": 60,
+                "wins": 26,
                 "losses": 34,
-                "win_rate": 42.4
+                "win_rate": 43.3
             },
             "unknown": {
                 "battles": 0,
@@ -471,22 +471,22 @@
                 "ほのお"
             ],
             "total": {
-                "battles": 102,
-                "wins": 55,
-                "losses": 47,
-                "win_rate": 53.9
+                "battles": 106,
+                "wins": 57,
+                "losses": 49,
+                "win_rate": 53.8
             },
             "first_player": {
-                "battles": 61,
-                "wins": 34,
-                "losses": 27,
-                "win_rate": 55.7
+                "battles": 64,
+                "wins": 36,
+                "losses": 28,
+                "win_rate": 56.2
             },
             "second_player": {
-                "battles": 44,
+                "battles": 45,
                 "wins": 21,
-                "losses": 23,
-                "win_rate": 47.7
+                "losses": 24,
+                "win_rate": 46.7
             },
             "unknown": {
                 "battles": 0,
@@ -504,22 +504,22 @@
                 "ドラゴン"
             ],
             "total": {
-                "battles": 158,
-                "wins": 97,
-                "losses": 61,
-                "win_rate": 61.4
+                "battles": 166,
+                "wins": 101,
+                "losses": 65,
+                "win_rate": 60.8
             },
             "first_player": {
-                "battles": 87,
-                "wins": 60,
-                "losses": 27,
-                "win_rate": 69.0
+                "battles": 90,
+                "wins": 62,
+                "losses": 28,
+                "win_rate": 68.9
             },
             "second_player": {
-                "battles": 86,
-                "wins": 37,
-                "losses": 49,
-                "win_rate": 43.0
+                "battles": 91,
+                "wins": 39,
+                "losses": 52,
+                "win_rate": 42.9
             },
             "unknown": {
                 "battles": 0,
@@ -537,21 +537,21 @@
                 "くさ"
             ],
             "total": {
-                "battles": 98,
-                "wins": 52,
-                "losses": 46,
-                "win_rate": 53.1
+                "battles": 101,
+                "wins": 53,
+                "losses": 48,
+                "win_rate": 52.5
             },
             "first_player": {
-                "battles": 53,
+                "battles": 54,
                 "wins": 27,
-                "losses": 26,
-                "win_rate": 50.9
+                "losses": 27,
+                "win_rate": 50.0
             },
             "second_player": {
-                "battles": 49,
-                "wins": 25,
-                "losses": 24,
+                "battles": 51,
+                "wins": 26,
+                "losses": 25,
                 "win_rate": 51.0
             },
             "unknown": {
@@ -669,22 +669,22 @@
                 "ほのお"
             ],
             "total": {
-                "battles": 107,
-                "wins": 52,
-                "losses": 55,
-                "win_rate": 48.6
+                "battles": 124,
+                "wins": 62,
+                "losses": 62,
+                "win_rate": 50.0
             },
             "first_player": {
-                "battles": 57,
-                "wins": 29,
-                "losses": 28,
-                "win_rate": 50.9
+                "battles": 67,
+                "wins": 35,
+                "losses": 32,
+                "win_rate": 52.2
             },
             "second_player": {
-                "battles": 54,
-                "wins": 23,
-                "losses": 31,
-                "win_rate": 42.6
+                "battles": 61,
+                "wins": 27,
+                "losses": 34,
+                "win_rate": 44.3
             },
             "unknown": {
                 "battles": 0,
@@ -702,22 +702,22 @@
                 "ドラゴン"
             ],
             "total": {
-                "battles": 27,
-                "wins": 12,
-                "losses": 15,
-                "win_rate": 44.4
+                "battles": 38,
+                "wins": 18,
+                "losses": 20,
+                "win_rate": 47.4
             },
             "first_player": {
-                "battles": 16,
-                "wins": 8,
-                "losses": 8,
-                "win_rate": 50.0
+                "battles": 21,
+                "wins": 10,
+                "losses": 11,
+                "win_rate": 47.6
             },
             "second_player": {
-                "battles": 14,
-                "wins": 4,
-                "losses": 10,
-                "win_rate": 28.6
+                "battles": 20,
+                "wins": 8,
+                "losses": 12,
+                "win_rate": 40.0
             },
             "unknown": {
                 "battles": 0,
@@ -735,22 +735,22 @@
                 "みず"
             ],
             "total": {
-                "battles": 20,
-                "wins": 7,
-                "losses": 13,
-                "win_rate": 35.0
+                "battles": 23,
+                "wins": 8,
+                "losses": 15,
+                "win_rate": 34.8
             },
             "first_player": {
-                "battles": 9,
+                "battles": 10,
                 "wins": 5,
-                "losses": 4,
-                "win_rate": 55.6
+                "losses": 5,
+                "win_rate": 50.0
             },
             "second_player": {
-                "battles": 11,
-                "wins": 2,
-                "losses": 9,
-                "win_rate": 18.2
+                "battles": 13,
+                "wins": 3,
+                "losses": 10,
+                "win_rate": 23.1
             },
             "unknown": {
                 "battles": 0,
