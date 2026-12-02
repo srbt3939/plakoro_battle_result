@@ -1,0 +1,37 @@
+{
+    "series": {
+        "series_count": 0,
+        "wins": 0,
+        "losses": 0,
+        "win_rate": 0,
+        "undecided": 0
+    },
+    "games": {
+        "games": 0,
+        "wins": 0,
+        "losses": 0,
+        "win_rate": 0
+    },
+    "game_scopes": {
+        "normal": {
+            "games": 0,
+            "wins": 0,
+            "losses": 0
+        },
+        "battle_challenge": {
+            "games": 0,
+            "wins": 0,
+            "losses": 0
+        },
+        "all": {
+            "games": 0,
+            "wins": 0,
+            "losses": 0
+        }
+    },
+    "pokemon": {
+        "normal": [],
+        "battle_challenge": [],
+        "all": []
+    }
+}
