@@ -1,0 +1,173 @@
+{
+    "total_battles": 658,
+    "pokemon": [
+        {
+            "pokemon_id": 9,
+            "pokemon_name": "カイロス",
+            "type1": "くさ",
+            "type2": null,
+            "weaknesses": [
+                "そら"
+            ],
+            "total_battles": 121,
+            "wins": 56,
+            "losses": 65,
+            "win_rate": 46.3,
+            "usage_rate": 18.4
+        },
+        {
+            "pokemon_id": 12,
+            "pokemon_name": "ファイヤー",
+            "type1": "ほのお",
+            "type2": null,
+            "weaknesses": [
+                "みず"
+            ],
+            "total_battles": 77,
+            "wins": 39,
+            "losses": 38,
+            "win_rate": 50.6,
+            "usage_rate": 11.7
+        },
+        {
+            "pokemon_id": 6,
+            "pokemon_name": "ミュウ",
+            "type1": "ちょう",
+            "type2": null,
+            "weaknesses": [
+                "あく"
+            ],
+            "total_battles": 70,
+            "wins": 38,
+            "losses": 32,
+            "win_rate": 54.3,
+            "usage_rate": 10.6
+        },
+        {
+            "pokemon_id": 10,
+            "pokemon_name": "フリーザー",
+            "type1": "みず",
+            "type2": null,
+            "weaknesses": [
+                "はがね"
+            ],
+            "total_battles": 70,
+            "wins": 35,
+            "losses": 35,
+            "win_rate": 50.0,
+            "usage_rate": 10.6
+        },
+        {
+            "pokemon_id": 3,
+            "pokemon_name": "ゼニガメ",
+            "type1": "みず",
+            "type2": null,
+            "weaknesses": [
+                "かみなり"
+            ],
+            "total_battles": 61,
+            "wins": 34,
+            "losses": 27,
+            "win_rate": 55.7,
+            "usage_rate": 9.3
+        },
+        {
+            "pokemon_id": 8,
+            "pokemon_name": "イワーク",
+            "type1": "とう",
+            "type2": null,
+            "weaknesses": [
+                "くさ"
+            ],
+            "total_battles": 52,
+            "wins": 23,
+            "losses": 29,
+            "win_rate": 44.2,
+            "usage_rate": 7.9
+        },
+        {
+            "pokemon_id": 1,
+            "pokemon_name": "フシギダネ",
+            "type1": "くさ",
+            "type2": null,
+            "weaknesses": [
+                "ほのお"
+            ],
+            "total_battles": 39,
+            "wins": 20,
+            "losses": 19,
+            "win_rate": 51.3,
+            "usage_rate": 5.9
+        },
+        {
+            "pokemon_id": 11,
+            "pokemon_name": "サンダー",
+            "type1": "かみなり",
+            "type2": null,
+            "weaknesses": [
+                "とう"
+            ],
+            "total_battles": 39,
+            "wins": 15,
+            "losses": 24,
+            "win_rate": 38.5,
+            "usage_rate": 5.9
+        },
+        {
+            "pokemon_id": 4,
+            "pokemon_name": "ピカチュウ",
+            "type1": "かみなり",
+            "type2": null,
+            "weaknesses": [
+                "とう"
+            ],
+            "total_battles": 36,
+            "wins": 17,
+            "losses": 19,
+            "win_rate": 47.2,
+            "usage_rate": 5.5
+        },
+        {
+            "pokemon_id": 5,
+            "pokemon_name": "イーブイ",
+            "type1": "むしょく",
+            "type2": null,
+            "weaknesses": [
+                "とう"
+            ],
+            "total_battles": 35,
+            "wins": 16,
+            "losses": 19,
+            "win_rate": 45.7,
+            "usage_rate": 5.3
+        },
+        {
+            "pokemon_id": 2,
+            "pokemon_name": "ヒトカゲ",
+            "type1": "ほのお",
+            "type2": null,
+            "weaknesses": [
+                "みず"
+            ],
+            "total_battles": 31,
+            "wins": 25,
+            "losses": 6,
+            "win_rate": 80.6,
+            "usage_rate": 4.7
+        },
+        {
+            "pokemon_id": 7,
+            "pokemon_name": "ベトベター",
+            "type1": "あく",
+            "type2": null,
+            "weaknesses": [
+                "とう"
+            ],
+            "total_battles": 27,
+            "wins": 11,
+            "losses": 16,
+            "win_rate": 40.7,
+            "usage_rate": 4.1
+        }
+    ]
+}

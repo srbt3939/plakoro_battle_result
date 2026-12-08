@@ -1,0 +1,117 @@
+{
+    "total_battles": 16,
+    "pokemon": [
+        {
+            "pokemon_id": 25,
+            "pokemon_name": "フシギバナ",
+            "type1": "くさ",
+            "type2": null,
+            "weaknesses": [
+                "ほのお"
+            ],
+            "total_battles": 6,
+            "wins": 2,
+            "losses": 4,
+            "win_rate": 33.3,
+            "usage_rate": 37.5
+        },
+        {
+            "pokemon_id": 27,
+            "pokemon_name": "リザードン",
+            "type1": "ほのお",
+            "type2": null,
+            "weaknesses": [
+                "みず"
+            ],
+            "total_battles": 3,
+            "wins": 1,
+            "losses": 2,
+            "win_rate": 33.3,
+            "usage_rate": 18.8
+        },
+        {
+            "pokemon_id": 18,
+            "pokemon_name": "ボスゴドラ",
+            "type1": "はがね",
+            "type2": null,
+            "weaknesses": [
+                "とう"
+            ],
+            "total_battles": 2,
+            "wins": 2,
+            "losses": 0,
+            "win_rate": 100.0,
+            "usage_rate": 12.5
+        },
+        {
+            "pokemon_id": 2,
+            "pokemon_name": "ヒトカゲ",
+            "type1": "ほのお",
+            "type2": null,
+            "weaknesses": [
+                "みず"
+            ],
+            "total_battles": 1,
+            "wins": 1,
+            "losses": 0,
+            "win_rate": 100.0,
+            "usage_rate": 6.2
+        },
+        {
+            "pokemon_id": 6,
+            "pokemon_name": "ミュウ",
+            "type1": "ちょう",
+            "type2": null,
+            "weaknesses": [
+                "あく"
+            ],
+            "total_battles": 1,
+            "wins": 1,
+            "losses": 0,
+            "win_rate": 100.0,
+            "usage_rate": 6.2
+        },
+        {
+            "pokemon_id": 11,
+            "pokemon_name": "サンダー",
+            "type1": "かみなり",
+            "type2": null,
+            "weaknesses": [
+                "とう"
+            ],
+            "total_battles": 1,
+            "wins": 0,
+            "losses": 1,
+            "win_rate": 0.0,
+            "usage_rate": 6.2
+        },
+        {
+            "pokemon_id": 23,
+            "pokemon_name": "チルタリス",
+            "type1": "そら",
+            "type2": null,
+            "weaknesses": [
+                "みず"
+            ],
+            "total_battles": 1,
+            "wins": 0,
+            "losses": 1,
+            "win_rate": 0.0,
+            "usage_rate": 6.2
+        },
+        {
+            "pokemon_id": 26,
+            "pokemon_name": "リザード",
+            "type1": "ほのお",
+            "type2": null,
+            "weaknesses": [
+                "みず"
+            ],
+            "total_battles": 1,
+            "wins": 1,
+            "losses": 0,
+            "win_rate": 100.0,
+            "usage_rate": 6.2
+        }
+    ]
+}

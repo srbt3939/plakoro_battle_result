@@ -195,12 +195,41 @@ function renderRecentBattles(battles) {
     }).join("") : "<p>試合データがありません。</p>";
 }
 
+function renderEvolutionTransitions(transition) {
+    const section = document.getElementById("character-evolution-section");
+    const container = document.getElementById("character-evolution-transitions");
+    if (!section || !container) return;
+
+    if (!transition || !transition.end_forms?.length) {
+        container.innerHTML = "<p>対戦データがありません。</p>";
+        return;
+    }
+
+    container.innerHTML = `
+        <div class="evolution-form-list">
+            ${transition.end_forms.map(f => `
+                <div class="evolution-form-row">
+                    <span class="evolution-form-name">
+                        ${getIdentityHTML(f.end_pokemon_name, f.end_pokemon_id)}
+                        ${f.end_pokemon_id === transition.start_pokemon_id ? '<span class="evolution-badge">進化なし</span>' : ""}
+                    </span>
+                    <div class="evolution-bar-track">
+                        <div class="evolution-bar-fill" style="width: ${f.rate}%"></div>
+                    </div>
+                    <span class="evolution-form-meta">${f.battles}戦 (${Number(f.rate).toFixed(1)}%) / ${f.wins}勝${f.losses}敗 (勝率 ${Number(f.win_rate).toFixed(1)}%)</span>
+                </div>
+            `).join("")}
+        </div>
+    `;
+}
+
 async function renderSeason(season, players) {
     const characterDataPath = getCharacterDataPath(season);
-    const [battleData, matchupData, usageData] = await Promise.all([
+    const [battleData, matchupData, usageData, transitionData] = await Promise.all([
         loadJSON("battles.json", characterDataPath),
         loadJSON("matchups.json", characterDataPath),
-        loadJSON("usage.json", characterDataPath)
+        loadJSON("usage.json", characterDataPath),
+        loadJSON("evolution_transitions.json", characterDataPath).catch(() => ({ transitions: [] }))
     ]);
 
     const battles = battleData.battles.filter(battle =>
@@ -210,9 +239,13 @@ async function renderSeason(season, players) {
         matchup.pokemon1.id === characterId || matchup.pokemon2.id === characterId
     );
     const usage = usageData.pokemon.find(pokemon => pokemon.pokemon_id === characterId);
+    const transition = (transitionData.transitions || []).find(
+        t => t.start_pokemon_id === characterId
+    );
 
     renderSummary(battles, matchups, usage?.usage_count || 0);
     renderOrderStats(battles);
+    renderEvolutionTransitions(transition);
     renderPlayerRanking(battles, players);
     renderMatchups(matchups);
     renderRecentBattles(battles);

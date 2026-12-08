@@ -1,4 +1,77 @@
 {
-    "total_usage": 0,
-    "pokemon": []
+    "total_usage": 16,
+    "pokemon": [
+        {
+            "rank": 1,
+            "pokemon_id": 1,
+            "name": "フシギダネ",
+            "type1": "くさ",
+            "type2": null,
+            "weaknesses": [
+                "ほのお"
+            ],
+            "usage_count": 6,
+            "usage_rate": 37.5
+        },
+        {
+            "rank": 2,
+            "pokemon_id": 2,
+            "name": "ヒトカゲ",
+            "type1": "ほのお",
+            "type2": null,
+            "weaknesses": [
+                "みず"
+            ],
+            "usage_count": 5,
+            "usage_rate": 31.2
+        },
+        {
+            "rank": 3,
+            "pokemon_id": 18,
+            "name": "ボスゴドラ",
+            "type1": "はがね",
+            "type2": null,
+            "weaknesses": [
+                "とう"
+            ],
+            "usage_count": 2,
+            "usage_rate": 12.5
+        },
+        {
+            "rank": 4,
+            "pokemon_id": 6,
+            "name": "ミュウ",
+            "type1": "ちょう",
+            "type2": null,
+            "weaknesses": [
+                "あく"
+            ],
+            "usage_count": 1,
+            "usage_rate": 6.2
+        },
+        {
+            "rank": 5,
+            "pokemon_id": 11,
+            "name": "サンダー",
+            "type1": "かみなり",
+            "type2": null,
+            "weaknesses": [
+                "とう"
+            ],
+            "usage_count": 1,
+            "usage_rate": 6.2
+        },
+        {
+            "rank": 6,
+            "pokemon_id": 23,
+            "name": "チルタリス",
+            "type1": "そら",
+            "type2": null,
+            "weaknesses": [
+                "みず"
+            ],
+            "usage_count": 1,
+            "usage_rate": 6.2
+        }
+    ]
 }

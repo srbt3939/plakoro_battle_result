@@ -88,6 +88,12 @@ async function loadAndRenderSeason(season, pageLoadedAt) {
     const battleTrend =
         await loadJSON("battle_trend.json", season);
 
+    const evolutionStats =
+        await loadJSON("evolution_stats.json", season);
+
+    const evolutionTransitions =
+        await loadJSON("evolution_transitions.json", season);
+
     // =========================
     // 概要
     // =========================
@@ -140,6 +146,19 @@ async function loadAndRenderSeason(season, pageLoadedAt) {
 
     createFirstSecondOverall(
         stats.pokemon
+    );
+
+
+    // =========================
+    // 進化統計（終了形態別・進化先分布）
+    // =========================
+
+    renderEvolutionStats(
+        evolutionStats.pokemon || []
+    );
+
+    renderEvolutionTransitions(
+        evolutionTransitions.transitions || []
     );
 
 
@@ -1720,6 +1739,82 @@ function createMatchups(
 
     }
 
+}
+
+
+// =========================
+// 進化統計（終了形態別戦績・進化先分布）
+// =========================
+
+function renderEvolutionStats(items) {
+    const container = document.getElementById("evolution-stats");
+    if (!container) return;
+    if (!items.length) {
+        container.innerHTML = "<p>対戦データがありません。</p>";
+        return;
+    }
+
+    const maxUsageRate = Math.max(...items.map(p => p.usage_rate), 0);
+    container.innerHTML = `
+        <div class="evolution-stats-row header">
+            <span class="rank">順位</span>
+            <span class="pokemon-name">終了形態</span>
+            <span class="number">対戦数</span>
+            <span class="number">勝 - 敗</span>
+            <span class="number">勝率</span>
+            <span class="number">使用割合</span>
+        </div>
+        ${items.map((p, index) => `
+            <div class="evolution-stats-row" style="--usage-rate: ${maxUsageRate > 0 ? p.usage_rate / maxUsageRate * 100 : 0}%">
+                <span class="rank">${index + 1}</span>
+                <span class="pokemon-name">${getPokemonIdentityHTML(p.pokemon_name, p.pokemon_id)}</span>
+                <span class="number">${p.total_battles}</span>
+                <span class="number">${p.wins} - ${p.losses}</span>
+                <span class="number">${formatPercentage(p.win_rate)}%</span>
+                <span class="number">${formatPercentage(p.usage_rate)}%</span>
+            </div>
+        `).join("")}
+    `;
+}
+
+function renderEvolutionTransitions(transitions) {
+    const container = document.getElementById("evolution-transitions");
+    if (!container) return;
+
+    const evolvedTransitions = transitions.filter(
+        t => t.end_forms.some(f => f.end_pokemon_id !== t.start_pokemon_id)
+    );
+    if (!evolvedTransitions.length) {
+        container.innerHTML = "<p class=\"section-note\">このシーズンでは進化が発生した対戦記録がありません（すべて開始時のたねポケモンのまま終了）。</p>";
+        return;
+    }
+
+    container.innerHTML = `
+        <div class="evolution-transition-grid">
+            ${evolvedTransitions.map(t => `
+                <div class="evolution-transition-card">
+                    <div class="evolution-transition-header">
+                        ${getPokemonIdentityHTML(t.start_pokemon_name, t.start_pokemon_id)}
+                        <span class="evolution-transition-total">全${t.total_battles}戦</span>
+                    </div>
+                    <div class="evolution-form-list">
+                        ${t.end_forms.map(f => `
+                            <div class="evolution-form-row">
+                                <span class="evolution-form-name">
+                                    ${getPokemonIdentityHTML(f.end_pokemon_name, f.end_pokemon_id)}
+                                    ${f.end_pokemon_id === t.start_pokemon_id ? '<span class="evolution-badge">進化なし</span>' : ""}
+                                </span>
+                                <div class="evolution-bar-track">
+                                    <div class="evolution-bar-fill" style="width: ${f.rate}%"></div>
+                                </div>
+                                <span class="evolution-form-meta">${f.battles}戦 (${formatPercentage(f.rate)}%) / 勝率 ${formatPercentage(f.win_rate)}%</span>
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>
+            `).join("")}
+        </div>
+    `;
 }
 
 

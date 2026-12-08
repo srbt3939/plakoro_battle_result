@@ -14,9 +14,9 @@
     },
     "game_scopes": {
         "normal": {
-            "games": 0,
-            "wins": 0,
-            "losses": 0
+            "games": 8,
+            "wins": 5,
+            "losses": 3
         },
         "battle_challenge": {
             "games": 0,
@@ -24,14 +24,136 @@
             "losses": 0
         },
         "all": {
-            "games": 0,
-            "wins": 0,
-            "losses": 0
+            "games": 8,
+            "wins": 5,
+            "losses": 3
         }
     },
     "pokemon": {
-        "normal": [],
+        "normal": [
+            {
+                "pokemon_id": 1,
+                "name": "フシギダネ",
+                "games": 6,
+                "wins": 2,
+                "losses": 4,
+                "usage_count": 6,
+                "usage_rate": 37.5,
+                "win_rate": 33.3
+            },
+            {
+                "pokemon_id": 2,
+                "name": "ヒトカゲ",
+                "games": 5,
+                "wins": 3,
+                "losses": 2,
+                "usage_count": 5,
+                "usage_rate": 31.2,
+                "win_rate": 60.0
+            },
+            {
+                "pokemon_id": 6,
+                "name": "ミュウ",
+                "games": 1,
+                "wins": 1,
+                "losses": 0,
+                "usage_count": 1,
+                "usage_rate": 6.2,
+                "win_rate": 100.0
+            },
+            {
+                "pokemon_id": 11,
+                "name": "サンダー",
+                "games": 1,
+                "wins": 0,
+                "losses": 1,
+                "usage_count": 1,
+                "usage_rate": 6.2,
+                "win_rate": 0.0
+            },
+            {
+                "pokemon_id": 18,
+                "name": "ボスゴドラ",
+                "games": 2,
+                "wins": 2,
+                "losses": 0,
+                "usage_count": 2,
+                "usage_rate": 12.5,
+                "win_rate": 100.0
+            },
+            {
+                "pokemon_id": 23,
+                "name": "チルタリス",
+                "games": 1,
+                "wins": 0,
+                "losses": 1,
+                "usage_count": 1,
+                "usage_rate": 6.2,
+                "win_rate": 0.0
+            }
+        ],
         "battle_challenge": [],
-        "all": []
+        "all": [
+            {
+                "pokemon_id": 1,
+                "name": "フシギダネ",
+                "games": 6,
+                "wins": 2,
+                "losses": 4,
+                "usage_count": 6,
+                "usage_rate": 37.5,
+                "win_rate": 33.3
+            },
+            {
+                "pokemon_id": 2,
+                "name": "ヒトカゲ",
+                "games": 5,
+                "wins": 3,
+                "losses": 2,
+                "usage_count": 5,
+                "usage_rate": 31.2,
+                "win_rate": 60.0
+            },
+            {
+                "pokemon_id": 6,
+                "name": "ミュウ",
+                "games": 1,
+                "wins": 1,
+                "losses": 0,
+                "usage_count": 1,
+                "usage_rate": 6.2,
+                "win_rate": 100.0
+            },
+            {
+                "pokemon_id": 11,
+                "name": "サンダー",
+                "games": 1,
+                "wins": 0,
+                "losses": 1,
+                "usage_count": 1,
+                "usage_rate": 6.2,
+                "win_rate": 0.0
+            },
+            {
+                "pokemon_id": 18,
+                "name": "ボスゴドラ",
+                "games": 2,
+                "wins": 2,
+                "losses": 0,
+                "usage_count": 2,
+                "usage_rate": 12.5,
+                "win_rate": 100.0
+            },
+            {
+                "pokemon_id": 23,
+                "name": "チルタリス",
+                "games": 1,
+                "wins": 0,
+                "losses": 1,
+                "usage_count": 1,
+                "usage_rate": 6.2,
+                "win_rate": 0.0
+            }
+        ]
     }
 }
