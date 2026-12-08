@@ -3,7 +3,7 @@
 // =========================
 
 let emojiData = null;
-const DATA_VERSION = "2026-11-10-battle-challenge";
+const DATA_VERSION = "2026-12-09-season4";
 
 const typeImageNames = {
     "くさ": "grass",

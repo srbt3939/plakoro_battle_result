@@ -1,5 +1,5 @@
 const DATA_PATH = "../data";
-const DATA_VERSION = "2026-11-10-pokemon-roster";
+const DATA_VERSION = "2026-12-09-season4";
 
 
 // =========================
@@ -104,7 +104,7 @@ async function main() {
 
         const [data, battleData, emojiData] = await Promise.all([
             loadPlayers(),
-            loadJSON("season_3/battles.json"),
+            loadJSON("season_4/battles.json"),
             loadJSON("emoji.json")
         ]);
 

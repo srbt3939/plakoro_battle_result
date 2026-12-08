@@ -1,6 +1,6 @@
 const DATA_PATH = "../data";
 const ASSET_PATH = "../";
-const DATA_VERSION = "2026-11-11-battle-challenge-aggregation";
+const DATA_VERSION = "2026-12-09-season4";
 
 const typeImageNames = {
     "くさ": "grass",

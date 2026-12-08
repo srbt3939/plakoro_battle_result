@@ -5,7 +5,7 @@ const characterId = /^\d+$/.test(requestedCharacterId || "")
 let characterName = "";
 const DATA_PATH = "../data";
 const ASSET_PATH = "../";
-const DATA_VERSION = "2026-11-10-pokemon-roster";
+const DATA_VERSION = "2026-12-09-season4";
 
 const typeImageNames = {
     "くさ": "grass",
