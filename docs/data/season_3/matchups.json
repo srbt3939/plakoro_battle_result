@@ -19,11 +19,11 @@
                     "とう"
                 ]
             },
-            "battles": 27,
-            "pokemon1_wins": 19,
-            "pokemon2_wins": 8,
-            "pokemon1_win_rate": 70.4,
-            "pokemon2_win_rate": 29.6
+            "battles": 29,
+            "pokemon1_wins": 20,
+            "pokemon2_wins": 9,
+            "pokemon1_win_rate": 69.0,
+            "pokemon2_win_rate": 31.0
         },
         {
             "pokemon1": {
@@ -261,6 +261,31 @@
                 ]
             },
             "pokemon2": {
+                "id": 19,
+                "name": "ヤミラミ",
+                "type1": "あく",
+                "type2": null,
+                "weaknesses": [
+                    "ちょう"
+                ]
+            },
+            "battles": 12,
+            "pokemon1_wins": 3,
+            "pokemon2_wins": 9,
+            "pokemon1_win_rate": 25.0,
+            "pokemon2_win_rate": 75.0
+        },
+        {
+            "pokemon1": {
+                "id": 18,
+                "name": "ボスゴドラ",
+                "type1": "はがね",
+                "type2": null,
+                "weaknesses": [
+                    "とう"
+                ]
+            },
+            "pokemon2": {
                 "id": 20,
                 "name": "ラッキー",
                 "type1": "むしょく",
@@ -294,11 +319,36 @@
                     "とう"
                 ]
             },
-            "battles": 10,
+            "battles": 11,
             "pokemon1_wins": 7,
+            "pokemon2_wins": 4,
+            "pokemon1_win_rate": 63.6,
+            "pokemon2_win_rate": 36.4
+        },
+        {
+            "pokemon1": {
+                "id": 6,
+                "name": "ミュウ",
+                "type1": "ちょう",
+                "type2": null,
+                "weaknesses": [
+                    "あく"
+                ]
+            },
+            "pokemon2": {
+                "id": 16,
+                "name": "レックウザ",
+                "type1": "ドラゴン",
+                "type2": null,
+                "weaknesses": [
+                    "ドラゴン"
+                ]
+            },
+            "battles": 11,
+            "pokemon1_wins": 8,
             "pokemon2_wins": 3,
-            "pokemon1_win_rate": 70.0,
-            "pokemon2_win_rate": 30.0
+            "pokemon1_win_rate": 72.7,
+            "pokemon2_win_rate": 27.3
         },
         {
             "pokemon1": {
@@ -352,31 +402,6 @@
         },
         {
             "pokemon1": {
-                "id": 18,
-                "name": "ボスゴドラ",
-                "type1": "はがね",
-                "type2": null,
-                "weaknesses": [
-                    "とう"
-                ]
-            },
-            "pokemon2": {
-                "id": 19,
-                "name": "ヤミラミ",
-                "type1": "あく",
-                "type2": null,
-                "weaknesses": [
-                    "ちょう"
-                ]
-            },
-            "battles": 9,
-            "pokemon1_wins": 1,
-            "pokemon2_wins": 8,
-            "pokemon1_win_rate": 11.1,
-            "pokemon2_win_rate": 88.9
-        },
-        {
-            "pokemon1": {
                 "id": 5,
                 "name": "イーブイ",
                 "type1": "むしょく",
@@ -402,17 +427,17 @@
         },
         {
             "pokemon1": {
-                "id": 6,
-                "name": "ミュウ",
-                "type1": "ちょう",
+                "id": 10,
+                "name": "フリーザー",
+                "type1": "みず",
                 "type2": null,
                 "weaknesses": [
-                    "あく"
+                    "はがね"
                 ]
             },
             "pokemon2": {
-                "id": 16,
-                "name": "レックウザ",
+                "id": 22,
+                "name": "カイリュー",
                 "type1": "ドラゴン",
                 "type2": null,
                 "weaknesses": [
@@ -420,10 +445,10 @@
                 ]
             },
             "battles": 9,
-            "pokemon1_wins": 6,
-            "pokemon2_wins": 3,
-            "pokemon1_win_rate": 66.7,
-            "pokemon2_win_rate": 33.3
+            "pokemon1_wins": 5,
+            "pokemon2_wins": 4,
+            "pokemon1_win_rate": 55.6,
+            "pokemon2_win_rate": 44.4
         },
         {
             "pokemon1": {
@@ -477,6 +502,56 @@
         },
         {
             "pokemon1": {
+                "id": 3,
+                "name": "ゼニガメ",
+                "type1": "みず",
+                "type2": null,
+                "weaknesses": [
+                    "かみなり"
+                ]
+            },
+            "pokemon2": {
+                "id": 21,
+                "name": "カヌチャン",
+                "type1": "ちょう",
+                "type2": null,
+                "weaknesses": [
+                    "ほのお"
+                ]
+            },
+            "battles": 7,
+            "pokemon1_wins": 5,
+            "pokemon2_wins": 2,
+            "pokemon1_win_rate": 71.4,
+            "pokemon2_win_rate": 28.6
+        },
+        {
+            "pokemon1": {
+                "id": 9,
+                "name": "カイロス",
+                "type1": "くさ",
+                "type2": null,
+                "weaknesses": [
+                    "そら"
+                ]
+            },
+            "pokemon2": {
+                "id": 19,
+                "name": "ヤミラミ",
+                "type1": "あく",
+                "type2": null,
+                "weaknesses": [
+                    "ちょう"
+                ]
+            },
+            "battles": 7,
+            "pokemon1_wins": 5,
+            "pokemon2_wins": 2,
+            "pokemon1_win_rate": 71.4,
+            "pokemon2_win_rate": 28.6
+        },
+        {
+            "pokemon1": {
                 "id": 10,
                 "name": "フリーザー",
                 "type1": "みず",
@@ -499,31 +574,6 @@
             "pokemon2_wins": 1,
             "pokemon1_win_rate": 85.7,
             "pokemon2_win_rate": 14.3
-        },
-        {
-            "pokemon1": {
-                "id": 10,
-                "name": "フリーザー",
-                "type1": "みず",
-                "type2": null,
-                "weaknesses": [
-                    "はがね"
-                ]
-            },
-            "pokemon2": {
-                "id": 22,
-                "name": "カイリュー",
-                "type1": "ドラゴン",
-                "type2": null,
-                "weaknesses": [
-                    "ドラゴン"
-                ]
-            },
-            "battles": 7,
-            "pokemon1_wins": 3,
-            "pokemon2_wins": 4,
-            "pokemon1_win_rate": 42.9,
-            "pokemon2_win_rate": 57.1
         },
         {
             "pokemon1": {
@@ -552,21 +602,21 @@
         },
         {
             "pokemon1": {
-                "id": 9,
-                "name": "カイロス",
-                "type1": "くさ",
+                "id": 3,
+                "name": "ゼニガメ",
+                "type1": "みず",
                 "type2": null,
                 "weaknesses": [
-                    "そら"
+                    "かみなり"
                 ]
             },
             "pokemon2": {
-                "id": 19,
-                "name": "ヤミラミ",
-                "type1": "あく",
+                "id": 16,
+                "name": "レックウザ",
+                "type1": "ドラゴン",
                 "type2": null,
                 "weaknesses": [
-                    "ちょう"
+                    "ドラゴン"
                 ]
             },
             "battles": 6,
@@ -677,31 +727,6 @@
         },
         {
             "pokemon1": {
-                "id": 3,
-                "name": "ゼニガメ",
-                "type1": "みず",
-                "type2": null,
-                "weaknesses": [
-                    "かみなり"
-                ]
-            },
-            "pokemon2": {
-                "id": 21,
-                "name": "カヌチャン",
-                "type1": "ちょう",
-                "type2": null,
-                "weaknesses": [
-                    "ほのお"
-                ]
-            },
-            "battles": 5,
-            "pokemon1_wins": 3,
-            "pokemon2_wins": 2,
-            "pokemon1_win_rate": 60.0,
-            "pokemon2_win_rate": 40.0
-        },
-        {
-            "pokemon1": {
                 "id": 14,
                 "name": "メタグロス",
                 "type1": "はがね",
@@ -752,6 +777,31 @@
         },
         {
             "pokemon1": {
+                "id": 3,
+                "name": "ゼニガメ",
+                "type1": "みず",
+                "type2": null,
+                "weaknesses": [
+                    "かみなり"
+                ]
+            },
+            "pokemon2": {
+                "id": 15,
+                "name": "ルカリオ",
+                "type1": "とう",
+                "type2": null,
+                "weaknesses": [
+                    "ほのお"
+                ]
+            },
+            "battles": 5,
+            "pokemon1_wins": 4,
+            "pokemon2_wins": 1,
+            "pokemon1_win_rate": 80.0,
+            "pokemon2_win_rate": 20.0
+        },
+        {
+            "pokemon1": {
                 "id": 10,
                 "name": "フリーザー",
                 "type1": "みず",
@@ -774,6 +824,31 @@
             "pokemon2_wins": 3,
             "pokemon1_win_rate": 40.0,
             "pokemon2_win_rate": 60.0
+        },
+        {
+            "pokemon1": {
+                "id": 21,
+                "name": "カヌチャン",
+                "type1": "ちょう",
+                "type2": null,
+                "weaknesses": [
+                    "ほのお"
+                ]
+            },
+            "pokemon2": {
+                "id": 22,
+                "name": "カイリュー",
+                "type1": "ドラゴン",
+                "type2": null,
+                "weaknesses": [
+                    "ドラゴン"
+                ]
+            },
+            "battles": 5,
+            "pokemon1_wins": 3,
+            "pokemon2_wins": 2,
+            "pokemon1_win_rate": 60.0,
+            "pokemon2_win_rate": 40.0
         },
         {
             "pokemon1": {
@@ -877,31 +952,6 @@
         },
         {
             "pokemon1": {
-                "id": 3,
-                "name": "ゼニガメ",
-                "type1": "みず",
-                "type2": null,
-                "weaknesses": [
-                    "かみなり"
-                ]
-            },
-            "pokemon2": {
-                "id": 16,
-                "name": "レックウザ",
-                "type1": "ドラゴン",
-                "type2": null,
-                "weaknesses": [
-                    "ドラゴン"
-                ]
-            },
-            "battles": 4,
-            "pokemon1_wins": 3,
-            "pokemon2_wins": 1,
-            "pokemon1_win_rate": 75.0,
-            "pokemon2_win_rate": 25.0
-        },
-        {
-            "pokemon1": {
                 "id": 17,
                 "name": "ゲッコウガ",
                 "type1": "みず",
@@ -952,28 +1002,28 @@
         },
         {
             "pokemon1": {
-                "id": 3,
-                "name": "ゼニガメ",
-                "type1": "みず",
+                "id": 12,
+                "name": "ファイヤー",
+                "type1": "ほのお",
                 "type2": null,
                 "weaknesses": [
-                    "かみなり"
+                    "みず"
                 ]
             },
             "pokemon2": {
-                "id": 15,
-                "name": "ルカリオ",
-                "type1": "とう",
+                "id": 16,
+                "name": "レックウザ",
+                "type1": "ドラゴン",
                 "type2": null,
                 "weaknesses": [
-                    "ほのお"
+                    "ドラゴン"
                 ]
             },
             "battles": 4,
-            "pokemon1_wins": 3,
-            "pokemon2_wins": 1,
-            "pokemon1_win_rate": 75.0,
-            "pokemon2_win_rate": 25.0
+            "pokemon1_wins": 2,
+            "pokemon2_wins": 2,
+            "pokemon1_win_rate": 50.0,
+            "pokemon2_win_rate": 50.0
         },
         {
             "pokemon1": {
@@ -1602,31 +1652,6 @@
         },
         {
             "pokemon1": {
-                "id": 21,
-                "name": "カヌチャン",
-                "type1": "ちょう",
-                "type2": null,
-                "weaknesses": [
-                    "ほのお"
-                ]
-            },
-            "pokemon2": {
-                "id": 22,
-                "name": "カイリュー",
-                "type1": "ドラゴン",
-                "type2": null,
-                "weaknesses": [
-                    "ドラゴン"
-                ]
-            },
-            "battles": 3,
-            "pokemon1_wins": 2,
-            "pokemon2_wins": 1,
-            "pokemon1_win_rate": 66.7,
-            "pokemon2_win_rate": 33.3
-        },
-        {
-            "pokemon1": {
                 "id": 11,
                 "name": "サンダー",
                 "type1": "かみなり",
@@ -1842,31 +1867,6 @@
                 "type2": null,
                 "weaknesses": [
                     "ちょう"
-                ]
-            },
-            "battles": 2,
-            "pokemon1_wins": 2,
-            "pokemon2_wins": 0,
-            "pokemon1_win_rate": 100.0,
-            "pokemon2_win_rate": 0.0
-        },
-        {
-            "pokemon1": {
-                "id": 12,
-                "name": "ファイヤー",
-                "type1": "ほのお",
-                "type2": null,
-                "weaknesses": [
-                    "みず"
-                ]
-            },
-            "pokemon2": {
-                "id": 16,
-                "name": "レックウザ",
-                "type1": "ドラゴン",
-                "type2": null,
-                "weaknesses": [
-                    "ドラゴン"
                 ]
             },
             "battles": 2,
@@ -2452,6 +2452,81 @@
         },
         {
             "pokemon1": {
+                "id": 4,
+                "name": "ピカチュウ",
+                "type1": "かみなり",
+                "type2": null,
+                "weaknesses": [
+                    "とう"
+                ]
+            },
+            "pokemon2": {
+                "id": 23,
+                "name": "チルタリス",
+                "type1": "そら",
+                "type2": null,
+                "weaknesses": [
+                    "みず"
+                ]
+            },
+            "battles": 2,
+            "pokemon1_wins": 0,
+            "pokemon2_wins": 2,
+            "pokemon1_win_rate": 0.0,
+            "pokemon2_win_rate": 100.0
+        },
+        {
+            "pokemon1": {
+                "id": 5,
+                "name": "イーブイ",
+                "type1": "むしょく",
+                "type2": null,
+                "weaknesses": [
+                    "とう"
+                ]
+            },
+            "pokemon2": {
+                "id": 22,
+                "name": "カイリュー",
+                "type1": "ドラゴン",
+                "type2": null,
+                "weaknesses": [
+                    "ドラゴン"
+                ]
+            },
+            "battles": 2,
+            "pokemon1_wins": 0,
+            "pokemon2_wins": 2,
+            "pokemon1_win_rate": 0.0,
+            "pokemon2_win_rate": 100.0
+        },
+        {
+            "pokemon1": {
+                "id": 7,
+                "name": "ベトベター",
+                "type1": "あく",
+                "type2": null,
+                "weaknesses": [
+                    "とう"
+                ]
+            },
+            "pokemon2": {
+                "id": 15,
+                "name": "ルカリオ",
+                "type1": "とう",
+                "type2": null,
+                "weaknesses": [
+                    "ほのお"
+                ]
+            },
+            "battles": 2,
+            "pokemon1_wins": 0,
+            "pokemon2_wins": 2,
+            "pokemon1_win_rate": 0.0,
+            "pokemon2_win_rate": 100.0
+        },
+        {
+            "pokemon1": {
                 "id": 9,
                 "name": "カイロス",
                 "type1": "くさ",
@@ -2949,6 +3024,106 @@
             "pokemon2_wins": 1,
             "pokemon1_win_rate": 0.0,
             "pokemon2_win_rate": 100.0
+        },
+        {
+            "pokemon1": {
+                "id": 9,
+                "name": "カイロス",
+                "type1": "くさ",
+                "type2": null,
+                "weaknesses": [
+                    "そら"
+                ]
+            },
+            "pokemon2": {
+                "id": 10,
+                "name": "フリーザー",
+                "type1": "みず",
+                "type2": null,
+                "weaknesses": [
+                    "はがね"
+                ]
+            },
+            "battles": 1,
+            "pokemon1_wins": 1,
+            "pokemon2_wins": 0,
+            "pokemon1_win_rate": 100.0,
+            "pokemon2_win_rate": 0.0
+        },
+        {
+            "pokemon1": {
+                "id": 9,
+                "name": "カイロス",
+                "type1": "くさ",
+                "type2": null,
+                "weaknesses": [
+                    "そら"
+                ]
+            },
+            "pokemon2": {
+                "id": 23,
+                "name": "チルタリス",
+                "type1": "そら",
+                "type2": null,
+                "weaknesses": [
+                    "みず"
+                ]
+            },
+            "battles": 1,
+            "pokemon1_wins": 1,
+            "pokemon2_wins": 0,
+            "pokemon1_win_rate": 100.0,
+            "pokemon2_win_rate": 0.0
+        },
+        {
+            "pokemon1": {
+                "id": 4,
+                "name": "ピカチュウ",
+                "type1": "かみなり",
+                "type2": null,
+                "weaknesses": [
+                    "とう"
+                ]
+            },
+            "pokemon2": {
+                "id": 6,
+                "name": "ミュウ",
+                "type1": "ちょう",
+                "type2": null,
+                "weaknesses": [
+                    "あく"
+                ]
+            },
+            "battles": 1,
+            "pokemon1_wins": 1,
+            "pokemon2_wins": 0,
+            "pokemon1_win_rate": 100.0,
+            "pokemon2_win_rate": 0.0
+        },
+        {
+            "pokemon1": {
+                "id": 4,
+                "name": "ピカチュウ",
+                "type1": "かみなり",
+                "type2": null,
+                "weaknesses": [
+                    "とう"
+                ]
+            },
+            "pokemon2": {
+                "id": 10,
+                "name": "フリーザー",
+                "type1": "みず",
+                "type2": null,
+                "weaknesses": [
+                    "はがね"
+                ]
+            },
+            "battles": 1,
+            "pokemon1_wins": 1,
+            "pokemon2_wins": 0,
+            "pokemon1_win_rate": 100.0,
+            "pokemon2_win_rate": 0.0
         }
     ]
 }

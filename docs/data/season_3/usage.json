@@ -1,5 +1,5 @@
 {
-    "total_usage": 1062,
+    "total_usage": 1122,
     "pokemon": [
         {
             "rank": 1,
@@ -10,8 +10,8 @@
             "weaknesses": [
                 "ドラゴン"
             ],
-            "usage_count": 181,
-            "usage_rate": 17.0
+            "usage_count": 189,
+            "usage_rate": 16.8
         },
         {
             "rank": 2,
@@ -22,8 +22,8 @@
             "weaknesses": [
                 "とう"
             ],
-            "usage_count": 137,
-            "usage_rate": 12.9
+            "usage_count": 143,
+            "usage_rate": 12.7
         },
         {
             "rank": 3,
@@ -34,8 +34,8 @@
             "weaknesses": [
                 "ほのお"
             ],
-            "usage_count": 128,
-            "usage_rate": 12.1
+            "usage_count": 132,
+            "usage_rate": 11.8
         },
         {
             "rank": 4,
@@ -46,11 +46,23 @@
             "weaknesses": [
                 "くさ"
             ],
-            "usage_count": 105,
-            "usage_rate": 9.9
+            "usage_count": 106,
+            "usage_rate": 9.4
         },
         {
             "rank": 5,
+            "pokemon_id": 19,
+            "name": "ヤミラミ",
+            "type1": "あく",
+            "type2": null,
+            "weaknesses": [
+                "ちょう"
+            ],
+            "usage_count": 79,
+            "usage_rate": 7.0
+        },
+        {
+            "rank": 6,
             "pokemon_id": 20,
             "name": "ラッキー",
             "type1": "むしょく",
@@ -59,19 +71,7 @@
                 "とう"
             ],
             "usage_count": 77,
-            "usage_rate": 7.3
-        },
-        {
-            "rank": 6,
-            "pokemon_id": 19,
-            "name": "ヤミラミ",
-            "type1": "あく",
-            "type2": null,
-            "weaknesses": [
-                "ちょう"
-            ],
-            "usage_count": 75,
-            "usage_rate": 7.1
+            "usage_rate": 6.9
         },
         {
             "rank": 7,
@@ -82,8 +82,8 @@
             "weaknesses": [
                 "はがね"
             ],
-            "usage_count": 47,
-            "usage_rate": 4.4
+            "usage_count": 51,
+            "usage_rate": 4.5
         },
         {
             "rank": 8,
@@ -94,8 +94,8 @@
             "weaknesses": [
                 "ドラゴン"
             ],
-            "usage_count": 41,
-            "usage_rate": 3.9
+            "usage_count": 47,
+            "usage_rate": 4.2
         },
         {
             "rank": 9,
@@ -106,11 +106,59 @@
             "weaknesses": [
                 "かみなり"
             ],
-            "usage_count": 27,
-            "usage_rate": 2.5
+            "usage_count": 32,
+            "usage_rate": 2.9
         },
         {
             "rank": 10,
+            "pokemon_id": 15,
+            "name": "ルカリオ",
+            "type1": "とう",
+            "type2": null,
+            "weaknesses": [
+                "ほのお"
+            ],
+            "usage_count": 26,
+            "usage_rate": 2.3
+        },
+        {
+            "rank": 11,
+            "pokemon_id": 23,
+            "name": "チルタリス",
+            "type1": "そら",
+            "type2": null,
+            "weaknesses": [
+                "みず"
+            ],
+            "usage_count": 26,
+            "usage_rate": 2.3
+        },
+        {
+            "rank": 12,
+            "pokemon_id": 4,
+            "name": "ピカチュウ",
+            "type1": "かみなり",
+            "type2": null,
+            "weaknesses": [
+                "とう"
+            ],
+            "usage_count": 24,
+            "usage_rate": 2.1
+        },
+        {
+            "rank": 13,
+            "pokemon_id": 6,
+            "name": "ミュウ",
+            "type1": "ちょう",
+            "type2": null,
+            "weaknesses": [
+                "あく"
+            ],
+            "usage_count": 24,
+            "usage_rate": 2.1
+        },
+        {
+            "rank": 14,
             "pokemon_id": 2,
             "name": "ヒトカゲ",
             "type1": "ほのお",
@@ -119,10 +167,10 @@
                 "みず"
             ],
             "usage_count": 23,
-            "usage_rate": 2.2
+            "usage_rate": 2.0
         },
         {
-            "rank": 11,
+            "rank": 15,
             "pokemon_id": 14,
             "name": "メタグロス",
             "type1": "はがね",
@@ -131,70 +179,10 @@
                 "ほのお"
             ],
             "usage_count": 23,
-            "usage_rate": 2.2
-        },
-        {
-            "rank": 12,
-            "pokemon_id": 15,
-            "name": "ルカリオ",
-            "type1": "とう",
-            "type2": null,
-            "weaknesses": [
-                "ほのお"
-            ],
-            "usage_count": 23,
-            "usage_rate": 2.2
-        },
-        {
-            "rank": 13,
-            "pokemon_id": 23,
-            "name": "チルタリス",
-            "type1": "そら",
-            "type2": null,
-            "weaknesses": [
-                "みず"
-            ],
-            "usage_count": 23,
-            "usage_rate": 2.2
-        },
-        {
-            "rank": 14,
-            "pokemon_id": 6,
-            "name": "ミュウ",
-            "type1": "ちょう",
-            "type2": null,
-            "weaknesses": [
-                "あく"
-            ],
-            "usage_count": 21,
             "usage_rate": 2.0
         },
         {
-            "rank": 15,
-            "pokemon_id": 4,
-            "name": "ピカチュウ",
-            "type1": "かみなり",
-            "type2": null,
-            "weaknesses": [
-                "とう"
-            ],
-            "usage_count": 20,
-            "usage_rate": 1.9
-        },
-        {
             "rank": 16,
-            "pokemon_id": 5,
-            "name": "イーブイ",
-            "type1": "むしょく",
-            "type2": null,
-            "weaknesses": [
-                "とう"
-            ],
-            "usage_count": 19,
-            "usage_rate": 1.8
-        },
-        {
-            "rank": 17,
             "pokemon_id": 9,
             "name": "カイロス",
             "type1": "くさ",
@@ -202,8 +190,20 @@
             "weaknesses": [
                 "そら"
             ],
-            "usage_count": 19,
-            "usage_rate": 1.8
+            "usage_count": 22,
+            "usage_rate": 2.0
+        },
+        {
+            "rank": 17,
+            "pokemon_id": 5,
+            "name": "イーブイ",
+            "type1": "むしょく",
+            "type2": null,
+            "weaknesses": [
+                "とう"
+            ],
+            "usage_count": 21,
+            "usage_rate": 1.9
         },
         {
             "rank": 18,
@@ -214,8 +214,8 @@
             "weaknesses": [
                 "みず"
             ],
-            "usage_count": 18,
-            "usage_rate": 1.7
+            "usage_count": 20,
+            "usage_rate": 1.8
         },
         {
             "rank": 19,
@@ -227,7 +227,7 @@
                 "ほのお"
             ],
             "usage_count": 16,
-            "usage_rate": 1.5
+            "usage_rate": 1.4
         },
         {
             "rank": 20,
@@ -239,7 +239,7 @@
                 "くさ"
             ],
             "usage_count": 16,
-            "usage_rate": 1.5
+            "usage_rate": 1.4
         },
         {
             "rank": 21,
@@ -274,8 +274,8 @@
             "weaknesses": [
                 "とう"
             ],
-            "usage_count": 2,
-            "usage_rate": 0.2
+            "usage_count": 4,
+            "usage_rate": 0.4
         }
     ]
 }
