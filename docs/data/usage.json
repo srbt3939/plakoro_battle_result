@@ -1,5 +1,5 @@
 {
-    "total_usage": 2916,
+    "total_usage": 2960,
     "pokemon": [
         {
             "rank": 1,
@@ -11,22 +11,10 @@
                 "そら"
             ],
             "usage_count": 251,
-            "usage_rate": 8.6
+            "usage_rate": 8.5
         },
         {
             "rank": 2,
-            "pokemon_id": 10,
-            "name": "フリーザー",
-            "type1": "みず",
-            "type2": null,
-            "weaknesses": [
-                "はがね"
-            ],
-            "usage_count": 203,
-            "usage_rate": 7.0
-        },
-        {
-            "rank": 3,
             "pokemon_id": 3,
             "name": "ゼニガメ",
             "type1": "みず",
@@ -34,8 +22,20 @@
             "weaknesses": [
                 "かみなり"
             ],
-            "usage_count": 199,
-            "usage_rate": 6.8
+            "usage_count": 209,
+            "usage_rate": 7.1
+        },
+        {
+            "rank": 3,
+            "pokemon_id": 10,
+            "name": "フリーザー",
+            "type1": "みず",
+            "type2": null,
+            "weaknesses": [
+                "はがね"
+            ],
+            "usage_count": 205,
+            "usage_rate": 6.9
         },
         {
             "rank": 4,
@@ -47,7 +47,7 @@
                 "ドラゴン"
             ],
             "usage_count": 190,
-            "usage_rate": 6.5
+            "usage_rate": 6.4
         },
         {
             "rank": 5,
@@ -59,7 +59,7 @@
                 "とう"
             ],
             "usage_count": 173,
-            "usage_rate": 5.9
+            "usage_rate": 5.8
         },
         {
             "rank": 6,
@@ -71,7 +71,7 @@
                 "みず"
             ],
             "usage_count": 159,
-            "usage_rate": 5.5
+            "usage_rate": 5.4
         },
         {
             "rank": 7,
@@ -82,7 +82,7 @@
             "weaknesses": [
                 "あく"
             ],
-            "usage_count": 153,
+            "usage_count": 155,
             "usage_rate": 5.2
         },
         {
@@ -95,7 +95,7 @@
                 "とう"
             ],
             "usage_count": 149,
-            "usage_rate": 5.1
+            "usage_rate": 5.0
         },
         {
             "rank": 9,
@@ -119,7 +119,7 @@
                 "ちょう"
             ],
             "usage_count": 131,
-            "usage_rate": 4.5
+            "usage_rate": 4.4
         },
         {
             "rank": 11,
@@ -131,22 +131,10 @@
                 "くさ"
             ],
             "usage_count": 128,
-            "usage_rate": 4.4
+            "usage_rate": 4.3
         },
         {
             "rank": 12,
-            "pokemon_id": 14,
-            "name": "メタグロス",
-            "type1": "はがね",
-            "type2": null,
-            "weaknesses": [
-                "ほのお"
-            ],
-            "usage_count": 119,
-            "usage_rate": 4.1
-        },
-        {
-            "rank": 13,
             "pokemon_id": 2,
             "name": "ヒトカゲ",
             "type1": "ほのお",
@@ -154,23 +142,23 @@
             "weaknesses": [
                 "みず"
             ],
-            "usage_count": 115,
-            "usage_rate": 3.9
+            "usage_count": 123,
+            "usage_rate": 4.2
         },
         {
-            "rank": 14,
-            "pokemon_id": 15,
-            "name": "ルカリオ",
-            "type1": "とう",
+            "rank": 13,
+            "pokemon_id": 14,
+            "name": "メタグロス",
+            "type1": "はがね",
             "type2": null,
             "weaknesses": [
                 "ほのお"
             ],
-            "usage_count": 113,
-            "usage_rate": 3.9
+            "usage_count": 122,
+            "usage_rate": 4.1
         },
         {
-            "rank": 15,
+            "rank": 14,
             "pokemon_id": 1,
             "name": "フシギダネ",
             "type1": "くさ",
@@ -178,8 +166,20 @@
             "weaknesses": [
                 "ほのお"
             ],
-            "usage_count": 109,
-            "usage_rate": 3.7
+            "usage_count": 117,
+            "usage_rate": 4.0
+        },
+        {
+            "rank": 15,
+            "pokemon_id": 15,
+            "name": "ルカリオ",
+            "type1": "とう",
+            "type2": null,
+            "weaknesses": [
+                "ほのお"
+            ],
+            "usage_count": 115,
+            "usage_rate": 3.9
         },
         {
             "rank": 16,
@@ -190,7 +190,7 @@
             "weaknesses": [
                 "くさ"
             ],
-            "usage_count": 107,
+            "usage_count": 109,
             "usage_rate": 3.7
         },
         {
@@ -203,7 +203,7 @@
                 "とう"
             ],
             "usage_count": 95,
-            "usage_rate": 3.3
+            "usage_rate": 3.2
         },
         {
             "rank": 18,
@@ -226,8 +226,8 @@
             "weaknesses": [
                 "ちょう"
             ],
-            "usage_count": 79,
-            "usage_rate": 2.7
+            "usage_count": 82,
+            "usage_rate": 2.8
         },
         {
             "rank": 20,
@@ -251,7 +251,7 @@
                 "とう"
             ],
             "usage_count": 75,
-            "usage_rate": 2.6
+            "usage_rate": 2.5
         },
         {
             "rank": 22,
@@ -262,8 +262,8 @@
             "weaknesses": [
                 "ドラゴン"
             ],
-            "usage_count": 47,
-            "usage_rate": 1.6
+            "usage_count": 51,
+            "usage_rate": 1.7
         },
         {
             "rank": 23,
