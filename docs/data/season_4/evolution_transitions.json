@@ -3,11 +3,61 @@
         {
             "start_pokemon_id": 1,
             "start_pokemon_name": "フシギダネ",
-            "total_battles": 6,
+            "total_battles": 8,
             "end_forms": [
                 {
                     "end_pokemon_id": 25,
                     "end_pokemon_name": "フシギバナ",
+                    "battles": 8,
+                    "wins": 2,
+                    "losses": 6,
+                    "win_rate": 25.0,
+                    "rate": 100.0
+                }
+            ]
+        },
+        {
+            "start_pokemon_id": 2,
+            "start_pokemon_name": "ヒトカゲ",
+            "total_battles": 8,
+            "end_forms": [
+                {
+                    "end_pokemon_id": 27,
+                    "end_pokemon_name": "リザードン",
+                    "battles": 6,
+                    "wins": 3,
+                    "losses": 3,
+                    "win_rate": 50.0,
+                    "rate": 75.0
+                },
+                {
+                    "end_pokemon_id": 2,
+                    "end_pokemon_name": "ヒトカゲ",
+                    "battles": 1,
+                    "wins": 1,
+                    "losses": 0,
+                    "win_rate": 100.0,
+                    "rate": 12.5
+                },
+                {
+                    "end_pokemon_id": 26,
+                    "end_pokemon_name": "リザード",
+                    "battles": 1,
+                    "wins": 1,
+                    "losses": 0,
+                    "win_rate": 100.0,
+                    "rate": 12.5
+                }
+            ]
+        },
+        {
+            "start_pokemon_id": 18,
+            "start_pokemon_name": "ボスゴドラ",
+            "total_battles": 6,
+            "end_forms": [
+                {
+                    "end_pokemon_id": 18,
+                    "end_pokemon_name": "ボスゴドラ",
                     "battles": 6,
                     "wins": 2,
                     "losses": 4,
@@ -17,49 +67,15 @@
             ]
         },
         {
-            "start_pokemon_id": 2,
-            "start_pokemon_name": "ヒトカゲ",
-            "total_battles": 5,
+            "start_pokemon_id": 6,
+            "start_pokemon_name": "ミュウ",
+            "total_battles": 3,
             "end_forms": [
                 {
-                    "end_pokemon_id": 27,
-                    "end_pokemon_name": "リザードン",
+                    "end_pokemon_id": 6,
+                    "end_pokemon_name": "ミュウ",
                     "battles": 3,
-                    "wins": 1,
-                    "losses": 2,
-                    "win_rate": 33.3,
-                    "rate": 60.0
-                },
-                {
-                    "end_pokemon_id": 2,
-                    "end_pokemon_name": "ヒトカゲ",
-                    "battles": 1,
-                    "wins": 1,
-                    "losses": 0,
-                    "win_rate": 100.0,
-                    "rate": 20.0
-                },
-                {
-                    "end_pokemon_id": 26,
-                    "end_pokemon_name": "リザード",
-                    "battles": 1,
-                    "wins": 1,
-                    "losses": 0,
-                    "win_rate": 100.0,
-                    "rate": 20.0
-                }
-            ]
-        },
-        {
-            "start_pokemon_id": 18,
-            "start_pokemon_name": "ボスゴドラ",
-            "total_battles": 2,
-            "end_forms": [
-                {
-                    "end_pokemon_id": 18,
-                    "end_pokemon_name": "ボスゴドラ",
-                    "battles": 2,
-                    "wins": 2,
+                    "wins": 3,
                     "losses": 0,
                     "win_rate": 100.0,
                     "rate": 100.0
@@ -67,17 +83,17 @@
             ]
         },
         {
-            "start_pokemon_id": 6,
-            "start_pokemon_name": "ミュウ",
+            "start_pokemon_id": 3,
+            "start_pokemon_name": "ゼニガメ",
             "total_battles": 1,
             "end_forms": [
                 {
-                    "end_pokemon_id": 6,
-                    "end_pokemon_name": "ミュウ",
+                    "end_pokemon_id": 29,
+                    "end_pokemon_name": "カメックス",
                     "battles": 1,
-                    "wins": 1,
-                    "losses": 0,
-                    "win_rate": 100.0,
+                    "wins": 0,
+                    "losses": 1,
+                    "win_rate": 0.0,
                     "rate": 100.0
                 }
             ]
@@ -94,6 +110,70 @@
                     "wins": 0,
                     "losses": 1,
                     "win_rate": 0.0,
+                    "rate": 100.0
+                }
+            ]
+        },
+        {
+            "start_pokemon_id": 12,
+            "start_pokemon_name": "ファイヤー",
+            "total_battles": 1,
+            "end_forms": [
+                {
+                    "end_pokemon_id": 12,
+                    "end_pokemon_name": "ファイヤー",
+                    "battles": 1,
+                    "wins": 1,
+                    "losses": 0,
+                    "win_rate": 100.0,
+                    "rate": 100.0
+                }
+            ]
+        },
+        {
+            "start_pokemon_id": 15,
+            "start_pokemon_name": "ルカリオ",
+            "total_battles": 1,
+            "end_forms": [
+                {
+                    "end_pokemon_id": 15,
+                    "end_pokemon_name": "ルカリオ",
+                    "battles": 1,
+                    "wins": 1,
+                    "losses": 0,
+                    "win_rate": 100.0,
+                    "rate": 100.0
+                }
+            ]
+        },
+        {
+            "start_pokemon_id": 16,
+            "start_pokemon_name": "レックウザ",
+            "total_battles": 1,
+            "end_forms": [
+                {
+                    "end_pokemon_id": 16,
+                    "end_pokemon_name": "レックウザ",
+                    "battles": 1,
+                    "wins": 1,
+                    "losses": 0,
+                    "win_rate": 100.0,
+                    "rate": 100.0
+                }
+            ]
+        },
+        {
+            "start_pokemon_id": 17,
+            "start_pokemon_name": "ゲッコウガ",
+            "total_battles": 1,
+            "end_forms": [
+                {
+                    "end_pokemon_id": 17,
+                    "end_pokemon_name": "ゲッコウガ",
+                    "battles": 1,
+                    "wins": 1,
+                    "losses": 0,
+                    "win_rate": 100.0,
                     "rate": 100.0
                 }
             ]

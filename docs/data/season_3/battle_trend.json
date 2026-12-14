@@ -1,26 +1,6 @@
 {
     "days": [
         {
-            "date": "2026-11-26",
-            "battle_count": 25
-        },
-        {
-            "date": "2026-11-27",
-            "battle_count": 13
-        },
-        {
-            "date": "2026-11-28",
-            "battle_count": 5
-        },
-        {
-            "date": "2026-11-29",
-            "battle_count": 19
-        },
-        {
-            "date": "2026-11-30",
-            "battle_count": 0
-        },
-        {
             "date": "2026-12-01",
             "battle_count": 0
         },
@@ -54,6 +34,26 @@
         },
         {
             "date": "2026-12-09",
+            "battle_count": 0
+        },
+        {
+            "date": "2026-12-10",
+            "battle_count": 0
+        },
+        {
+            "date": "2026-12-11",
+            "battle_count": 0
+        },
+        {
+            "date": "2026-12-12",
+            "battle_count": 0
+        },
+        {
+            "date": "2026-12-13",
+            "battle_count": 0
+        },
+        {
+            "date": "2026-12-14",
             "battle_count": 0
         }
     ]

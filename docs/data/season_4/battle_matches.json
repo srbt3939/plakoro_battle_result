@@ -1,3 +1,124 @@
 {
-    "matches": []
+    "matches": [
+        {
+            "match_id": 6,
+            "match_type": "battle_challenge",
+            "tournament_name": "バトチャレ",
+            "opponent": null,
+            "match_date": "2026-12-05",
+            "match_result": "lose",
+            "player_score": 0,
+            "opponent_score": 3,
+            "season_id": 4,
+            "player": {
+                "id": 17,
+                "name": "ahiru"
+            },
+            "battle_message_id": 430,
+            "games": [
+                {
+                    "id": 1458,
+                    "battle_message_id": 430,
+                    "battle_number": 1,
+                    "game_number": 1,
+                    "battle_type": "challenge",
+                    "match_id": 6,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 17,
+                        "name": "ahiru",
+                        "pokemon_id": 18,
+                        "pokemon": "ボスゴドラ",
+                        "type1": "はがね",
+                        "type2": null,
+                        "weaknesses": [
+                            "とう"
+                        ],
+                        "result": "lose"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 17,
+                        "pokemon": "ゲッコウガ",
+                        "type1": "みず",
+                        "type2": null,
+                        "weaknesses": [
+                            "くさ"
+                        ],
+                        "result": "win"
+                    },
+                    "first_player": 2
+                },
+                {
+                    "id": 1459,
+                    "battle_message_id": 430,
+                    "battle_number": 2,
+                    "game_number": 2,
+                    "battle_type": "challenge",
+                    "match_id": 6,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 17,
+                        "name": "ahiru",
+                        "pokemon_id": 18,
+                        "pokemon": "ボスゴドラ",
+                        "type1": "はがね",
+                        "type2": null,
+                        "weaknesses": [
+                            "とう"
+                        ],
+                        "result": "lose"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 6,
+                        "pokemon": "ミュウ",
+                        "type1": "ちょう",
+                        "type2": null,
+                        "weaknesses": [
+                            "あく"
+                        ],
+                        "result": "win"
+                    },
+                    "first_player": 2
+                },
+                {
+                    "id": 1460,
+                    "battle_message_id": 430,
+                    "battle_number": 3,
+                    "game_number": 3,
+                    "battle_type": "challenge",
+                    "match_id": 6,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 17,
+                        "name": "ahiru",
+                        "pokemon_id": 18,
+                        "pokemon": "ボスゴドラ",
+                        "type1": "はがね",
+                        "type2": null,
+                        "weaknesses": [
+                            "とう"
+                        ],
+                        "result": "lose"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 15,
+                        "pokemon": "ルカリオ",
+                        "type1": "とう",
+                        "type2": null,
+                        "weaknesses": [
+                            "ほのお"
+                        ],
+                        "result": "win"
+                    },
+                    "first_player": 2
+                }
+            ]
+        }
+    ]
 }
