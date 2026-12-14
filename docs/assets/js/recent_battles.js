@@ -221,7 +221,7 @@ function formatBattleMatch(match) {
                 <time>${escapeHTML(match.match_date || "")}</time>
             </div>
             <div class="battle-match-result ${resultClass}">
-                <span>${escapeHTML(match.opponent || "対戦相手未記入")}</span>
+                ${match.opponent ? `<span>${escapeHTML(match.opponent)}</span>` : ""}
                 <strong>${resultLabel}</strong>
                 <b>${match.player_score} - ${match.opponent_score}</b>
             </div>
