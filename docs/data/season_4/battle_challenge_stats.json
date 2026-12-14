@@ -1,27 +1,27 @@
 {
     "series": {
-        "series_count": 1,
+        "series_count": 2,
         "wins": 0,
-        "losses": 1,
+        "losses": 2,
         "win_rate": 0.0,
         "undecided": 0
     },
     "games": {
-        "games": 3,
+        "games": 5,
         "wins": 0,
-        "losses": 3,
+        "losses": 5,
         "win_rate": 0.0
     },
     "game_scopes": {
         "normal": {
-            "games": 35,
+            "games": 33,
             "wins": 14,
-            "losses": 21
+            "losses": 19
         },
         "battle_challenge": {
-            "games": 3,
+            "games": 5,
             "wins": 0,
-            "losses": 3
+            "losses": 5
         },
         "all": {
             "games": 38,
@@ -34,12 +34,12 @@
             {
                 "pokemon_id": 1,
                 "name": "フシギダネ",
-                "games": 16,
+                "games": 14,
                 "wins": 3,
-                "losses": 13,
-                "usage_count": 16,
-                "usage_rate": 22.9,
-                "win_rate": 18.8
+                "losses": 11,
+                "usage_count": 14,
+                "usage_rate": 21.2,
+                "win_rate": 21.4
             },
             {
                 "pokemon_id": 2,
@@ -48,7 +48,7 @@
                 "wins": 7,
                 "losses": 9,
                 "usage_count": 16,
-                "usage_rate": 22.9,
+                "usage_rate": 24.2,
                 "win_rate": 43.8
             },
             {
@@ -58,7 +58,7 @@
                 "wins": 6,
                 "losses": 5,
                 "usage_count": 11,
-                "usage_rate": 15.7,
+                "usage_rate": 16.7,
                 "win_rate": 54.5
             },
             {
@@ -68,7 +68,7 @@
                 "wins": 4,
                 "losses": 0,
                 "usage_count": 4,
-                "usage_rate": 5.7,
+                "usage_rate": 6.1,
                 "win_rate": 100.0
             },
             {
@@ -78,7 +78,7 @@
                 "wins": 2,
                 "losses": 0,
                 "usage_count": 2,
-                "usage_rate": 2.9,
+                "usage_rate": 3.0,
                 "win_rate": 100.0
             },
             {
@@ -88,18 +88,8 @@
                 "wins": 0,
                 "losses": 1,
                 "usage_count": 1,
-                "usage_rate": 1.4,
+                "usage_rate": 1.5,
                 "win_rate": 0.0
-            },
-            {
-                "pokemon_id": 12,
-                "name": "ファイヤー",
-                "games": 1,
-                "wins": 1,
-                "losses": 0,
-                "usage_count": 1,
-                "usage_rate": 1.4,
-                "win_rate": 100.0
             },
             {
                 "pokemon_id": 14,
@@ -108,7 +98,7 @@
                 "wins": 1,
                 "losses": 2,
                 "usage_count": 3,
-                "usage_rate": 4.3,
+                "usage_rate": 4.5,
                 "win_rate": 33.3
             },
             {
@@ -118,18 +108,8 @@
                 "wins": 0,
                 "losses": 2,
                 "usage_count": 2,
-                "usage_rate": 2.9,
+                "usage_rate": 3.0,
                 "win_rate": 0.0
-            },
-            {
-                "pokemon_id": 16,
-                "name": "レックウザ",
-                "games": 1,
-                "wins": 1,
-                "losses": 0,
-                "usage_count": 1,
-                "usage_rate": 1.4,
-                "win_rate": 100.0
             },
             {
                 "pokemon_id": 17,
@@ -138,7 +118,7 @@
                 "wins": 2,
                 "losses": 0,
                 "usage_count": 2,
-                "usage_rate": 2.9,
+                "usage_rate": 3.0,
                 "win_rate": 100.0
             },
             {
@@ -148,7 +128,7 @@
                 "wins": 2,
                 "losses": 1,
                 "usage_count": 3,
-                "usage_rate": 4.3,
+                "usage_rate": 4.5,
                 "win_rate": 66.7
             },
             {
@@ -158,7 +138,7 @@
                 "wins": 2,
                 "losses": 1,
                 "usage_count": 3,
-                "usage_rate": 4.3,
+                "usage_rate": 4.5,
                 "win_rate": 66.7
             },
             {
@@ -168,7 +148,7 @@
                 "wins": 4,
                 "losses": 0,
                 "usage_count": 4,
-                "usage_rate": 5.7,
+                "usage_rate": 6.1,
                 "win_rate": 100.0
             },
             {
@@ -178,11 +158,21 @@
                 "wins": 0,
                 "losses": 1,
                 "usage_count": 1,
-                "usage_rate": 1.4,
+                "usage_rate": 1.5,
                 "win_rate": 0.0
             }
         ],
         "battle_challenge": [
+            {
+                "pokemon_id": 1,
+                "name": "フシギダネ",
+                "games": 2,
+                "wins": 0,
+                "losses": 2,
+                "usage_count": 2,
+                "usage_rate": 20.0,
+                "win_rate": 0.0
+            },
             {
                 "pokemon_id": 6,
                 "name": "ミュウ",
@@ -190,7 +180,17 @@
                 "wins": 1,
                 "losses": 0,
                 "usage_count": 1,
-                "usage_rate": 16.7,
+                "usage_rate": 10.0,
+                "win_rate": 100.0
+            },
+            {
+                "pokemon_id": 12,
+                "name": "ファイヤー",
+                "games": 1,
+                "wins": 1,
+                "losses": 0,
+                "usage_count": 1,
+                "usage_rate": 10.0,
                 "win_rate": 100.0
             },
             {
@@ -200,7 +200,17 @@
                 "wins": 1,
                 "losses": 0,
                 "usage_count": 1,
-                "usage_rate": 16.7,
+                "usage_rate": 10.0,
+                "win_rate": 100.0
+            },
+            {
+                "pokemon_id": 16,
+                "name": "レックウザ",
+                "games": 1,
+                "wins": 1,
+                "losses": 0,
+                "usage_count": 1,
+                "usage_rate": 10.0,
                 "win_rate": 100.0
             },
             {
@@ -210,7 +220,7 @@
                 "wins": 1,
                 "losses": 0,
                 "usage_count": 1,
-                "usage_rate": 16.7,
+                "usage_rate": 10.0,
                 "win_rate": 100.0
             },
             {
@@ -220,7 +230,7 @@
                 "wins": 0,
                 "losses": 3,
                 "usage_count": 3,
-                "usage_rate": 50.0,
+                "usage_rate": 30.0,
                 "win_rate": 0.0
             }
         ],

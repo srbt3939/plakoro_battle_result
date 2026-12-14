@@ -257,12 +257,14 @@ async function main() {
         <span>ゲーム ${games.games}戦 ${games.wins}勝 ${games.losses}敗（勝率 ${games.win_rate}%）</span>`;
 
     const entries = [
-        ...battlesData.battles.map(battle => ({
-            kind: "normal",
-            sortId: battle.battle_message_id,
-            itemId: battle.battle_number,
-            battle,
-        })),
+        ...battlesData.battles
+            .filter(battle => battle.match_id == null && battle.battle_type !== "challenge")
+            .map(battle => ({
+                kind: "normal",
+                sortId: battle.battle_message_id,
+                itemId: battle.battle_number,
+                battle,
+            })),
         ...matchesData.matches.map(match => ({
             kind: "challenge",
             sortId: match.battle_message_id,

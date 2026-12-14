@@ -119,6 +119,96 @@
                     "first_player": 2
                 }
             ]
+        },
+        {
+            "match_id": -429,
+            "match_type": "battle_challenge",
+            "tournament_name": "バトルチャレンジ",
+            "opponent": null,
+            "match_date": "2026-12-05",
+            "match_result": "lose",
+            "player_score": 0,
+            "opponent_score": 2,
+            "season_id": 4,
+            "player": {
+                "id": 26,
+                "name": "ちお"
+            },
+            "battle_message_id": 429,
+            "games": [
+                {
+                    "id": 1456,
+                    "battle_message_id": 429,
+                    "battle_number": 4,
+                    "game_number": 1,
+                    "battle_type": "challenge",
+                    "match_id": -429,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 26,
+                        "name": "ちお",
+                        "pokemon_id": 1,
+                        "pokemon": "フシギダネ",
+                        "type1": "くさ",
+                        "type2": null,
+                        "weaknesses": [
+                            "ほのお"
+                        ],
+                        "result": "lose",
+                        "end_pokemon_id": 25,
+                        "end_pokemon": "フシギバナ"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 12,
+                        "pokemon": "ファイヤー",
+                        "type1": "ほのお",
+                        "type2": null,
+                        "weaknesses": [
+                            "みず"
+                        ],
+                        "result": "win"
+                    },
+                    "first_player": 1
+                },
+                {
+                    "id": 1457,
+                    "battle_message_id": 429,
+                    "battle_number": 5,
+                    "game_number": 2,
+                    "battle_type": "challenge",
+                    "match_id": -429,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 26,
+                        "name": "ちお",
+                        "pokemon_id": 1,
+                        "pokemon": "フシギダネ",
+                        "type1": "くさ",
+                        "type2": null,
+                        "weaknesses": [
+                            "ほのお"
+                        ],
+                        "result": "lose",
+                        "end_pokemon_id": 25,
+                        "end_pokemon": "フシギバナ"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 16,
+                        "pokemon": "レックウザ",
+                        "type1": "ドラゴン",
+                        "type2": null,
+                        "weaknesses": [
+                            "ドラゴン"
+                        ],
+                        "result": "win"
+                    },
+                    "first_player": 2
+                }
+            ]
         }
     ]
 }
