@@ -46295,7 +46295,9 @@
                 "weaknesses": [
                     "みず"
                 ],
-                "result": "win"
+                "result": "win",
+                "end_pokemon_id": 26,
+                "end_pokemon": "リザード"
             },
             "player2": {
                 "id": null,
@@ -46327,7 +46329,9 @@
                 "weaknesses": [
                     "みず"
                 ],
-                "result": "lose"
+                "result": "lose",
+                "end_pokemon_id": 27,
+                "end_pokemon": "リザードン"
             },
             "player2": {
                 "id": null,
@@ -46359,7 +46363,9 @@
                 "weaknesses": [
                     "ほのお"
                 ],
-                "result": "lose"
+                "result": "lose",
+                "end_pokemon_id": 25,
+                "end_pokemon": "フシギバナ"
             },
             "player2": {
                 "id": 11,
@@ -46371,7 +46377,9 @@
                 "weaknesses": [
                     "ほのお"
                 ],
-                "result": "win"
+                "result": "win",
+                "end_pokemon_id": 25,
+                "end_pokemon": "フシギバナ"
             },
             "first_player": 1,
             "battle_type": "normal",
@@ -46391,7 +46399,9 @@
                 "weaknesses": [
                     "ほのお"
                 ],
-                "result": "win"
+                "result": "win",
+                "end_pokemon_id": 25,
+                "end_pokemon": "フシギバナ"
             },
             "player2": {
                 "id": 11,
@@ -46403,7 +46413,9 @@
                 "weaknesses": [
                     "ほのお"
                 ],
-                "result": "lose"
+                "result": "lose",
+                "end_pokemon_id": 25,
+                "end_pokemon": "フシギバナ"
             },
             "first_player": 2,
             "battle_type": "normal",
@@ -46435,7 +46447,9 @@
                 "weaknesses": [
                     "ほのお"
                 ],
-                "result": "lose"
+                "result": "lose",
+                "end_pokemon_id": 25,
+                "end_pokemon": "フシギバナ"
             },
             "first_player": 2,
             "battle_type": "normal",
@@ -46467,7 +46481,9 @@
                 "weaknesses": [
                     "みず"
                 ],
-                "result": "lose"
+                "result": "lose",
+                "end_pokemon_id": 27,
+                "end_pokemon": "リザードン"
             },
             "first_player": 2,
             "battle_type": "normal",
@@ -46487,7 +46503,9 @@
                 "weaknesses": [
                     "ほのお"
                 ],
-                "result": "lose"
+                "result": "lose",
+                "end_pokemon_id": 25,
+                "end_pokemon": "フシギバナ"
             },
             "player2": {
                 "id": 11,
@@ -46499,7 +46517,9 @@
                 "weaknesses": [
                     "みず"
                 ],
-                "result": "win"
+                "result": "win",
+                "end_pokemon_id": 27,
+                "end_pokemon": "リザードン"
             },
             "first_player": 2,
             "battle_type": "normal",
@@ -46519,7 +46539,9 @@
                 "weaknesses": [
                     "みず"
                 ],
-                "result": "win"
+                "result": "win",
+                "end_pokemon_id": 27,
+                "end_pokemon": "リザードン"
             },
             "player2": {
                 "id": null,
@@ -46551,7 +46573,9 @@
                 "weaknesses": [
                     "みず"
                 ],
-                "result": "lose"
+                "result": "lose",
+                "end_pokemon_id": 27,
+                "end_pokemon": "リザードン"
             },
             "player2": {
                 "id": null,
@@ -46583,7 +46607,9 @@
                 "weaknesses": [
                     "みず"
                 ],
-                "result": "win"
+                "result": "win",
+                "end_pokemon_id": 27,
+                "end_pokemon": "リザードン"
             },
             "player2": {
                 "id": null,
@@ -46595,7 +46621,9 @@
                 "weaknesses": [
                     "かみなり"
                 ],
-                "result": "lose"
+                "result": "lose",
+                "end_pokemon_id": 29,
+                "end_pokemon": "カメックス"
             },
             "first_player": 1,
             "battle_type": "normal",
@@ -46615,7 +46643,9 @@
                 "weaknesses": [
                     "ほのお"
                 ],
-                "result": "lose"
+                "result": "lose",
+                "end_pokemon_id": 25,
+                "end_pokemon": "フシギバナ"
             },
             "player2": {
                 "id": null,
@@ -46647,7 +46677,9 @@
                 "weaknesses": [
                     "ほのお"
                 ],
-                "result": "lose"
+                "result": "lose",
+                "end_pokemon_id": 25,
+                "end_pokemon": "フシギバナ"
             },
             "player2": {
                 "id": null,
@@ -46796,7 +46828,9 @@
                 "weaknesses": [
                     "ほのお"
                 ],
-                "result": "lose"
+                "result": "lose",
+                "end_pokemon_id": 25,
+                "end_pokemon": "フシギバナ"
             },
             "player2": {
                 "id": 3,
@@ -46828,7 +46862,9 @@
                 "weaknesses": [
                     "ほのお"
                 ],
-                "result": "lose"
+                "result": "lose",
+                "end_pokemon_id": 25,
+                "end_pokemon": "フシギバナ"
             },
             "player2": {
                 "id": 3,
@@ -46872,7 +46908,9 @@
                 "weaknesses": [
                     "かみなり"
                 ],
-                "result": "win"
+                "result": "win",
+                "end_pokemon_id": 28,
+                "end_pokemon": "カメール"
             },
             "first_player": 2,
             "battle_type": "normal",
@@ -46936,7 +46974,9 @@
                 "weaknesses": [
                     "かみなり"
                 ],
-                "result": "win"
+                "result": "win",
+                "end_pokemon_id": 29,
+                "end_pokemon": "カメックス"
             },
             "first_player": 1,
             "battle_type": "normal",
@@ -46956,7 +46996,9 @@
                 "weaknesses": [
                     "ほのお"
                 ],
-                "result": "lose"
+                "result": "lose",
+                "end_pokemon_id": 25,
+                "end_pokemon": "フシギバナ"
             },
             "player2": {
                 "id": 3,
@@ -46988,7 +47030,9 @@
                 "weaknesses": [
                     "ほのお"
                 ],
-                "result": "lose"
+                "result": "lose",
+                "end_pokemon_id": 25,
+                "end_pokemon": "フシギバナ"
             },
             "player2": {
                 "id": 3,
@@ -47020,7 +47064,9 @@
                 "weaknesses": [
                     "ほのお"
                 ],
-                "result": "lose"
+                "result": "lose",
+                "end_pokemon_id": 25,
+                "end_pokemon": "フシギバナ"
             },
             "player2": {
                 "id": 8,
@@ -47032,7 +47078,9 @@
                 "weaknesses": [
                     "かみなり"
                 ],
-                "result": "win"
+                "result": "win",
+                "end_pokemon_id": 29,
+                "end_pokemon": "カメックス"
             },
             "first_player": 1,
             "battle_type": "normal",
@@ -47052,7 +47100,9 @@
                 "weaknesses": [
                     "ほのお"
                 ],
-                "result": "win"
+                "result": "win",
+                "end_pokemon_id": 25,
+                "end_pokemon": "フシギバナ"
             },
             "player2": {
                 "id": 8,
@@ -47064,7 +47114,9 @@
                 "weaknesses": [
                     "かみなり"
                 ],
-                "result": "lose"
+                "result": "lose",
+                "end_pokemon_id": 28,
+                "end_pokemon": "カメール"
             },
             "first_player": 2,
             "battle_type": "normal",
@@ -47084,7 +47136,9 @@
                 "weaknesses": [
                     "みず"
                 ],
-                "result": "lose"
+                "result": "lose",
+                "end_pokemon_id": 27,
+                "end_pokemon": "リザードン"
             },
             "player2": {
                 "id": 8,
@@ -47148,7 +47202,9 @@
                 "weaknesses": [
                     "かみなり"
                 ],
-                "result": "win"
+                "result": "win",
+                "end_pokemon_id": 29,
+                "end_pokemon": "カメックス"
             },
             "player2": {
                 "id": 8,
@@ -47160,7 +47216,9 @@
                 "weaknesses": [
                     "ほのお"
                 ],
-                "result": "lose"
+                "result": "lose",
+                "end_pokemon_id": 25,
+                "end_pokemon": "フシギバナ"
             },
             "first_player": 2,
             "battle_type": "normal",
@@ -47180,7 +47238,9 @@
                 "weaknesses": [
                     "かみなり"
                 ],
-                "result": "win"
+                "result": "win",
+                "end_pokemon_id": 29,
+                "end_pokemon": "カメックス"
             },
             "player2": {
                 "id": 8,
@@ -47192,7 +47252,9 @@
                 "weaknesses": [
                     "ほのお"
                 ],
-                "result": "lose"
+                "result": "lose",
+                "end_pokemon_id": 25,
+                "end_pokemon": "フシギバナ"
             },
             "first_player": 1,
             "battle_type": "normal",
@@ -47276,7 +47338,9 @@
                 "weaknesses": [
                     "かみなり"
                 ],
-                "result": "win"
+                "result": "win",
+                "end_pokemon_id": 28,
+                "end_pokemon": "カメール"
             },
             "player2": {
                 "id": 3,
@@ -47384,7 +47448,9 @@
                 "weaknesses": [
                     "みず"
                 ],
-                "result": "lose"
+                "result": "lose",
+                "end_pokemon_id": 26,
+                "end_pokemon": "リザード"
             },
             "first_player": 1,
             "battle_type": "normal",
@@ -47416,7 +47482,9 @@
                 "weaknesses": [
                     "みず"
                 ],
-                "result": "lose"
+                "result": "lose",
+                "end_pokemon_id": 26,
+                "end_pokemon": "リザード"
             },
             "first_player": 2,
             "battle_type": "normal",

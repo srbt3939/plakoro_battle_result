@@ -5,7 +5,7 @@ const characterId = /^\d+$/.test(requestedCharacterId || "")
 let characterName = "";
 const DATA_PATH = "../data";
 const ASSET_PATH = "../";
-const DATA_VERSION = "2026-12-09-season4";
+const DATA_VERSION = "2026-12-14-evolution-display";
 
 const typeImageNames = {
     "くさ": "grass",
@@ -66,11 +66,57 @@ function getPokemonDisplayHTML(pokemon) {
         + `${weaknessHTML ? `<span class="pokemon-meta"><span class="pokemon-meta-label">弱点：</span>${weaknessHTML}</span>` : ""}`;
 }
 
+function sideMatchesCharacter(side) {
+    return side.pokemon_id === characterId || side.end_pokemon_id === characterId;
+}
+
 function getCharacterSide(battle) {
-    if (battle.player1.pokemon_id === characterId) {
+    if (sideMatchesCharacter(battle.player1)) {
         return { player: battle.player1, opponent: battle.player2, isFirst: battle.first_player === 1 };
     }
     return { player: battle.player2, opponent: battle.player1, isFirst: battle.first_player === 2 };
+}
+
+function buildEvolvedMatchups(battles) {
+    const byOpp = new Map();
+    battles.forEach(battle => {
+        const { player, opponent } = getCharacterSide(battle);
+        const oppId = opponent.end_pokemon_id || opponent.pokemon_id;
+        const oppName = opponent.end_pokemon || opponent.pokemon;
+        if (!byOpp.has(oppId)) {
+            byOpp.set(oppId, {
+                pokemon1: {
+                    id: characterId,
+                    name: characterName,
+                    type1: player.type1,
+                    type2: player.type2,
+                    weaknesses: player.weaknesses || []
+                },
+                pokemon2: {
+                    id: oppId,
+                    name: oppName,
+                    type1: opponent.type1,
+                    type2: opponent.type2,
+                    weaknesses: opponent.weaknesses || []
+                },
+                battles: 0,
+                pokemon1_wins: 0,
+                pokemon2_wins: 0
+            });
+        }
+        const entry = byOpp.get(oppId);
+        entry.battles += 1;
+        if (player.result === "win") {
+            entry.pokemon1_wins += 1;
+        } else {
+            entry.pokemon2_wins += 1;
+        }
+    });
+    return [...byOpp.values()].map(m => ({
+        ...m,
+        pokemon1_win_rate: m.battles ? Math.round(m.pokemon1_wins / m.battles * 1000) / 10 : 0,
+        pokemon2_win_rate: m.battles ? Math.round(m.pokemon2_wins / m.battles * 1000) / 10 : 0
+    })).sort((a, b) => b.battles - a.battles || a.pokemon2.id - b.pokemon2.id);
 }
 
 function formatRate(wins, battles) {
@@ -191,7 +237,9 @@ function renderRecentBattles(battles) {
         const record = getCharacterSide(battle);
         const result = record.player.result === "win" ? "WIN" : "LOSE";
         const resultClass = record.player.result === "win" ? "is-win" : "is-lose";
-        return `<div class="character-recent-row"><span class="recent-battle-number">第${battle.id}戦</span><span class="recent-result ${resultClass}">${result}</span>${getIdentityHTML(record.opponent.pokemon, record.opponent.pokemon_id)}<span class="recent-opponent-type">${getTypeHTML([record.opponent.type1, record.opponent.type2])}</span><span class="recent-order">${record.isFirst ? "先攻" : "後攻"}</span></div>`;
+        const oppName = record.opponent.end_pokemon || record.opponent.pokemon;
+        const oppId = record.opponent.end_pokemon_id || record.opponent.pokemon_id;
+        return `<div class="character-recent-row"><span class="recent-battle-number">第${battle.id}戦</span><span class="recent-result ${resultClass}">${result}</span>${getIdentityHTML(oppName, oppId)}<span class="recent-opponent-type">${getTypeHTML([record.opponent.type1, record.opponent.type2])}</span><span class="recent-order">${record.isFirst ? "先攻" : "後攻"}</span></div>`;
     }).join("") : "<p>試合データがありません。</p>";
 }
 
@@ -233,17 +281,18 @@ async function renderSeason(season, players) {
     ]);
 
     const battles = battleData.battles.filter(battle =>
-        battle.player1.pokemon_id === characterId || battle.player2.pokemon_id === characterId
+        sideMatchesCharacter(battle.player1) || sideMatchesCharacter(battle.player2)
     );
-    const matchups = matchupData.matchups.filter(matchup =>
+    const rawMatchups = matchupData.matchups.filter(matchup =>
         matchup.pokemon1.id === characterId || matchup.pokemon2.id === characterId
     );
+    const matchups = rawMatchups.length ? rawMatchups : buildEvolvedMatchups(battles);
     const usage = usageData.pokemon.find(pokemon => pokemon.pokemon_id === characterId);
     const transition = (transitionData.transitions || []).find(
         t => t.start_pokemon_id === characterId
     );
 
-    renderSummary(battles, matchups, usage?.usage_count || 0);
+    renderSummary(battles, matchups, usage ? usage.usage_count : battles.length);
     renderOrderStats(battles);
     renderEvolutionTransitions(transition);
     renderPlayerRanking(battles, players);

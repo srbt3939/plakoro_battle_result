@@ -1,6 +1,6 @@
 const DATA_PATH = "../data";
 const ASSET_PATH = "../";
-const DATA_VERSION = "2026-12-09-season4";
+const DATA_VERSION = "2026-12-14-evolution-display";
 
 const typeImageNames = {
     "くさ": "grass",
@@ -309,7 +309,7 @@ function formatBattleEntry(record) {
         <div class="recent-battle-player ${side.result === "win" ? "is-win" : "is-lose"}">
             <span class="recent-battle-result">${side.result === "win" ? "WIN" : "LOSE"}</span>
             ` + // ${side.name ? `<span class="recent-battle-name">${side.name}</span>` : ""}
-            `${getIdentityHTML(side.pokemon, side.pokemon_id)}
+            `${getIdentityHTML(side.end_pokemon || side.pokemon, side.end_pokemon_id || side.pokemon_id)}
             <span class="pokemon-type">${getTypeHTML([side.type1, side.type2])}</span>
             <span class="recent-battle-order">${isSideFirst ? "先攻" : "後攻"}</span>
         </div>`;
