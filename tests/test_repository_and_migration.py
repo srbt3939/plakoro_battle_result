@@ -79,7 +79,7 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIsNone(b["player1_id"])
         self.assertIsNone(b["player2_id"])
 
-        # 3. BO3 decisive game rejection & duplicate BO3 check
+        # 3. Battle challenge validation (>3 games rejected), 3-game registration (including 0-2 -> 1-2), & duplicate check
         with self.assertRaises(ValueError):
             repo.create_battle_match(
                 battle_message_id=1,
@@ -90,6 +90,7 @@ class RepositoryContractTests(unittest.TestCase):
                 player_id=1,
                 games=[
                     {"player1_pokemon_id": 1, "player2_pokemon_id": 2, "player1_result": "win", "first_player": 1},
+                    {"player1_pokemon_id": 1, "player2_pokemon_id": 2, "player1_result": "lose", "first_player": 2},
                     {"player1_pokemon_id": 1, "player2_pokemon_id": 2, "player1_result": "win", "first_player": 1},
                     {"player1_pokemon_id": 1, "player2_pokemon_id": 2, "player1_result": "lose", "first_player": 2},
                 ],
@@ -102,9 +103,9 @@ class RepositoryContractTests(unittest.TestCase):
             match_date="2026-11-10",
             player_id=1,
             games=[
-                {"player1_pokemon_id": 1, "player2_pokemon_id": 2, "player1_result": "win", "first_player": 1},
                 {"player1_pokemon_id": 1, "player2_pokemon_id": 2, "player1_result": "lose", "first_player": 2},
-                {"player1_pokemon_id": 1, "player2_pokemon_id": 2, "player1_result": "win", "first_player": 1},
+                {"player1_pokemon_id": 1, "player2_pokemon_id": 2, "player1_result": "lose", "first_player": 2},
+                {"player1_pokemon_id": 1, "player2_pokemon_id": 2, "player1_result": "win", "first_player": 2},
             ],
         )
         with self.assertRaises(DuplicateError):
@@ -269,6 +270,40 @@ class MigrationIntegrityAndRollbackTests(unittest.TestCase):
             expected = extract_and_transform(rollback_db, sidecar=sidecar_data)
             verify_res = verify_against_dynamodb(ddb2, "remig_", expected)
             self.assertFalse(verify_res["ok"])
+
+    def test_insert_app_direct_launch_from_app_dir(self) -> None:
+        import subprocess
+        import sys
+
+        repo_root = Path(__file__).resolve().parent.parent
+
+        # Direct launch from app/ directory (matches `cd app && python3 insert_app.py`)
+        proc_app_dir = subprocess.run(
+            [sys.executable, "-c", "import insert_app; assert insert_app.app is not None"],
+            cwd=repo_root / "app",
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(
+            proc_app_dir.returncode,
+            0,
+            msg=f"Direct import from app/ failed: {proc_app_dir.stderr}",
+        )
+
+        # Package import from repo root
+        proc_root = subprocess.run(
+            [sys.executable, "-c", "import app.insert_app as m; assert m.app is not None"],
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(
+            proc_root.returncode,
+            0,
+            msg=f"Package import from repo root failed: {proc_root.stderr}",
+        )
 
 
 if __name__ == "__main__":

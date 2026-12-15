@@ -16,9 +16,9 @@
     </style>
 </head>
 <body>
-    <p class="notice"><strong>接続先：{{ repo_backend_label }}</strong></p>
+    {% include "_connection_banner.html" %}
     <h1>バトルチャレンジ（BO3）登録</h1>
-    <p>GAME 1から順に入力してください。大会名・対戦相手は任意です。2勝が決まった後のゲームは登録できません。</p>
+    <p>GAME 1から順に入力してください。大会名・対戦相手は任意です。</p>
 
     <form method="get">
         <label for="message-select">元メッセージ</label>
@@ -88,20 +88,38 @@
             <legend>GAME {{ loop.index }}</legend>
             <div class="game-fields">
                 <div>
-                    <label for="player1-{{ loop.index }}">自分のポケモン</label>
-                    <select id="player1-{{ loop.index }}" name="player1_pokemon_id_{{ loop.index }}">
+                    <label for="player1-{{ loop.index }}">自分の開始時ポケモン（たね）</label>
+                    <select id="player1-{{ loop.index }}" class="start-pokemon-select" data-end-target="player1_end_pokemon_id_{{ loop.index }}" name="player1_pokemon_id_{{ loop.index }}">
                         <option value="">未入力</option>
-                        {% for item in pokemon %}
+                        {% for item in basic_pokemon %}
                         <option value="{{ item.id }}" {% if game.player1_pokemon_id == item.id %}selected{% endif %}>{{ item.name }}</option>
                         {% endfor %}
                     </select>
                 </div>
                 <div>
-                    <label for="player2-{{ loop.index }}">相手のポケモン</label>
-                    <select id="player2-{{ loop.index }}" name="player2_pokemon_id_{{ loop.index }}">
+                    <label for="player1-end-{{ loop.index }}">自分の終了時ポケモン</label>
+                    <select id="player1-end-{{ loop.index }}" name="player1_end_pokemon_id_{{ loop.index }}" data-initial-end="{{ game.player1_end_pokemon_id or game.player1_pokemon_id or '' }}">
                         <option value="">未入力</option>
                         {% for item in pokemon %}
+                        <option value="{{ item.id }}" {% if (game.player1_end_pokemon_id or game.player1_pokemon_id) == item.id %}selected{% endif %}>{{ item.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label for="player2-{{ loop.index }}">相手の開始時ポケモン（たね）</label>
+                    <select id="player2-{{ loop.index }}" class="start-pokemon-select" data-end-target="player2_end_pokemon_id_{{ loop.index }}" name="player2_pokemon_id_{{ loop.index }}">
+                        <option value="">未入力</option>
+                        {% for item in basic_pokemon %}
                         <option value="{{ item.id }}" {% if game.player2_pokemon_id == item.id %}selected{% endif %}>{{ item.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label for="player2-end-{{ loop.index }}">相手の終了時ポケモン</label>
+                    <select id="player2-end-{{ loop.index }}" name="player2_end_pokemon_id_{{ loop.index }}" data-initial-end="{{ game.player2_end_pokemon_id or game.player2_pokemon_id or '' }}">
+                        <option value="">未入力</option>
+                        {% for item in pokemon %}
+                        <option value="{{ item.id }}" {% if (game.player2_end_pokemon_id or game.player2_pokemon_id) == item.id %}selected{% endif %}>{{ item.name }}</option>
                         {% endfor %}
                     </select>
                 </div>
@@ -130,5 +148,47 @@
     {% endif %}
     {% endif %}
     <p><a href="/">管理画面へ戻る</a></p>
+    <script>
+        const evolutionOptions = {{ evolution_options | tojson }};
+        const pokemonNameById = Object.fromEntries(
+            {{ pokemon | tojson }}.map((p) => [String(p.id), p.name])
+        );
+
+        function syncChallengeEndSelect(startSelect, preferredEndId = null) {
+            const endSelect = document.querySelector(`select[name="${startSelect.dataset.endTarget}"]`);
+            if (!endSelect) return;
+            const startId = startSelect.value;
+            const currentVal = preferredEndId || endSelect.value;
+            endSelect.replaceChildren();
+
+            const emptyOpt = document.createElement("option");
+            emptyOpt.value = "";
+            emptyOpt.textContent = "未入力";
+            endSelect.append(emptyOpt);
+
+            if (!startId) {
+                endSelect.value = "";
+                return;
+            }
+            const allowedIds = evolutionOptions[startId] || [Number(startId)];
+            allowedIds.forEach((pid) => {
+                const opt = document.createElement("option");
+                opt.value = String(pid);
+                opt.textContent = String(pid) === startId
+                    ? `${pokemonNameById[String(pid)] || pid}（進化なし）`
+                    : (pokemonNameById[String(pid)] || String(pid));
+                endSelect.append(opt);
+            });
+            endSelect.value = allowedIds.map(String).includes(String(currentVal))
+                ? String(currentVal)
+                : startId;
+        }
+
+        document.querySelectorAll(".start-pokemon-select").forEach((sel) => {
+            const endSel = document.querySelector(`select[name="${sel.dataset.endTarget}"]`);
+            syncChallengeEndSelect(sel, endSel?.dataset.initialEnd || null);
+            sel.addEventListener("change", () => syncChallengeEndSelect(sel));
+        });
+    </script>
 </body>
 </html>

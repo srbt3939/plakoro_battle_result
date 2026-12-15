@@ -27,7 +27,10 @@ def build_season_cells(battles: list[dict]) -> dict[CellKey, int]:
         fp = int(fp_raw) if fp_raw in (1, 2, "1", "2") else None
         r1 = str(battle["player1_result"])
         r2 = str(battle["player2_result"])
-        is_challenge = battle.get("match_id") is not None
+        is_challenge = (
+            battle.get("match_id") is not None
+            or battle.get("battle_type") == "challenge"
+        )
         counts[(p1_pid, p2_pid, fp, r1, r2, is_challenge)] += 1
     return dict(counts)
 

@@ -12,7 +12,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from ..dynamodb_serde import deserialize_item, from_attr, serialize_item
+from ..aws_utils import allocate_counter
+from ..dynamodb_serde import deserialize_item, serialize_item
 from .cache import log_event
 from .crypto import decrypt_access_token, encrypt_access_token
 from .errors import ApiError
@@ -260,15 +261,9 @@ class AuthService:
         if acc is not None:
             return int(acc["playerId"])
 
-        cnt_resp = self.dynamodb.update_item(
-            TableName=f"{self.prefix}Counters",
-            Key={"counterName": {"S": "playerId"}},
-            UpdateExpression="ADD #v :one",
-            ExpressionAttributeNames={"#v": "value"},
-            ExpressionAttributeValues={":one": {"N": "1"}},
-            ReturnValues="UPDATED_NEW",
-        )
-        new_player_id = int(from_attr(cnt_resp["Attributes"]["value"]))
+        new_player_id = allocate_counter(
+            self.dynamodb, f"{self.prefix}Counters", "playerId"
+        )[0]
         now_iso = self._now_iso()
 
         try:

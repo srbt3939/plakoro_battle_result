@@ -5,10 +5,17 @@ from __future__ import annotations
 from typing import Any
 
 
+def _side_matches_character(side: dict[str, Any], character_id: int) -> bool:
+    return (
+        int(side["pokemon_id"]) == character_id
+        or (side.get("end_pokemon_id") is not None and int(side["end_pokemon_id"]) == character_id)
+    )
+
+
 def _extract_character_side(battle: dict[str, Any], character_id: int) -> dict[str, Any]:
     """Match character.js getCharacterSide() (checks player1 first even in mirrors)."""
     fp = battle.get("first_player")
-    if battle["player1"]["pokemon_id"] == character_id:
+    if _side_matches_character(battle["player1"], character_id):
         order_bucket = "first" if fp == 1 else ("second" if fp == 2 else "unknown")
         return {
             "battle": battle,
@@ -25,6 +32,58 @@ def _extract_character_side(battle: dict[str, Any], character_id: int) -> dict[s
     }
 
 
+def _build_evolved_matchups(
+    pokemon: dict[str, Any],
+    records: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    cid = int(pokemon["id"])
+    by_opp: dict[int, dict[str, Any]] = {}
+    for rec in records:
+        opp = rec["opponent"]
+        opp_id = int(opp.get("end_pokemon_id") or opp["pokemon_id"])
+        opp_name = opp.get("end_pokemon") or opp["pokemon"]
+        entry = by_opp.setdefault(
+            opp_id,
+            {
+                "pokemon1": {
+                    "id": cid,
+                    "name": pokemon["name"],
+                    "type1": pokemon.get("type1"),
+                    "type2": pokemon.get("type2"),
+                    "weaknesses": pokemon.get("weaknesses") or [],
+                },
+                "pokemon2": {
+                    "id": opp_id,
+                    "name": opp_name,
+                    "type1": opp.get("type1"),
+                    "type2": opp.get("type2"),
+                    "weaknesses": opp.get("weaknesses") or [],
+                },
+                "battles": 0,
+                "pokemon1_wins": 0,
+                "pokemon2_wins": 0,
+            },
+        )
+        entry["battles"] += 1
+        if rec["player"]["result"] == "win":
+            entry["pokemon1_wins"] += 1
+        else:
+            entry["pokemon2_wins"] += 1
+
+    result = []
+    for m in by_opp.values():
+        b_cnt = m["battles"]
+        result.append(
+            {
+                **m,
+                "pokemon1_win_rate": round(m["pokemon1_wins"] / b_cnt * 100, 1) if b_cnt else 0,
+                "pokemon2_win_rate": round(m["pokemon2_wins"] / b_cnt * 100, 1) if b_cnt else 0,
+            }
+        )
+    result.sort(key=lambda x: (-x["battles"], x["pokemon2"]["id"]))
+    return result
+
+
 def compute_character_detail(
     pokemon: dict[str, Any],
     formatted_battles: list[dict[str, Any]],
@@ -36,20 +95,23 @@ def compute_character_detail(
     char_battles = [
         b
         for b in formatted_battles
-        if b["player1"]["pokemon_id"] == cid or b["player2"]["pokemon_id"] == cid
+        if _side_matches_character(b["player1"], cid) or _side_matches_character(b["player2"], cid)
     ]
     records = [_extract_character_side(b, cid) for b in char_battles]
 
     wins = sum(1 for r in records if r["player"]["result"] == "win")
     usage_entry = next((u for u in usage_pokemon if int(u["pokemon_id"]) == cid), None)
-    usage_count = int(usage_entry["usage_count"]) if usage_entry else 0
+    usage_count = int(usage_entry["usage_count"]) if usage_entry else len(records)
 
     char_matchups = [
         m
         for m in matchups
         if int(m["pokemon1"]["id"]) == cid or int(m["pokemon2"]["id"]) == cid
     ]
-    char_matchups_sorted = sorted(char_matchups, key=lambda m: m["battles"], reverse=True)
+    if not char_matchups and records:
+        char_matchups_sorted = _build_evolved_matchups(pokemon, records)
+    else:
+        char_matchups_sorted = sorted(char_matchups, key=lambda m: m["battles"], reverse=True)
     top_matchup = char_matchups_sorted[0] if char_matchups_sorted else None
     top_opponent = None
     if top_matchup is not None:

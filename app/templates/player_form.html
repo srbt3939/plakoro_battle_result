@@ -5,14 +5,6 @@
     <meta charset="UTF-8">
     <title>Player登録・Discord ID紐づけ</title>
     <style>
-        .connection-banner {
-            padding: 8px 14px;
-            margin-bottom: 16px;
-            border-radius: 6px;
-            font-weight: bold;
-            background: {% if repo_is_dynamodb %}#fff3cd{% else %}#e7f2f5{% endif %};
-            border: 1px solid {% if repo_is_dynamodb %}#ffecb5{% else %}#b6d8e2{% endif %};
-        }
         .section-box {
             padding: 16px;
             margin-bottom: 20px;
@@ -24,12 +16,10 @@
 
 <body>
 
-<div class="connection-banner">
-    接続先：{{ repo_backend_label }}
-</div>
+{% include "_connection_banner.html" %}
 
 <h1>Player登録・Discord ID紐づけ</h1>
-
+ Qu'est ce turny muscle
 <div class="section-box">
     <h2>新規Player登録</h2>
     <form method="post">

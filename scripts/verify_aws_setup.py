@@ -16,95 +16,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
-EXPECTED_TABLES: dict[str, dict[str, Any]] = {
-    "Players": {
-        "pk": ("playerId", "N"),
-        "sk": None,
-        "gsis": {},
-        "ttl": None,
-    },
-    "DiscordAccounts": {
-        "pk": ("discordUserId", "S"),
-        "sk": None,
-        "gsis": {},
-        "ttl": None,
-    },
-    "Pokemon": {
-        "pk": ("pokemonId", "N"),
-        "sk": None,
-        "gsis": {},
-        "ttl": None,
-    },
-    "Seasons": {
-        "pk": ("seasonId", "N"),
-        "sk": None,
-        "gsis": {},
-        "ttl": None,
-    },
-    "BattleMessages": {
-        "pk": ("messageId", "N"),
-        "sk": None,
-        "gsis": {
-            "season-index": {"pk": ("seasonId", "N"), "sk": ("messageId", "N")},
-        },
-        "ttl": None,
-    },
-    "DiscordMessages": {
-        "pk": ("discordMessageId", "S"),
-        "sk": None,
-        "gsis": {},
-        "ttl": None,
-    },
-    "Battles": {
-        "pk": ("battleId", "N"),
-        "sk": None,
-        "gsis": {
-            "season-index": {"pk": ("seasonId", "N"), "sk": ("battleId", "N")},
-        },
-        "ttl": None,
-    },
-    "BattleMatches": {
-        "pk": ("matchId", "N"),
-        "sk": None,
-        "gsis": {
-            "season-index": {"pk": ("seasonId", "N"), "sk": ("matchId", "N")},
-        },
-        "ttl": None,
-    },
-    "Counters": {
-        "pk": ("counterName", "S"),
-        "sk": None,
-        "gsis": {},
-        "ttl": None,
-    },
-    "Sessions": {
-        "pk": ("sessionId", "S"),
-        "sk": None,
-        "gsis": {},
-        "ttl": "expiresAt",
-    },
-    "ResetRequests": {
-        "pk": ("requestId", "N"),
-        "sk": None,
-        "gsis": {
-            "status-index": {"pk": ("status", "S"), "sk": ("requestedAt", "S")},
-            "player-index": {"pk": ("playerId", "N"), "sk": ("requestedAt", "S")},
-        },
-        "ttl": None,
-    },
-    "ResetHistory": {
-        "pk": ("playerId", "N"),
-        "sk": ("resetAt", "S"),
-        "gsis": {},
-        "ttl": None,
-    },
-    "BattleAuditLogs": {
-        "pk": ("targetKey", "S"),
-        "sk": ("loggedAt", "S"),
-        "gsis": {},
-        "ttl": None,
-    },
-}
+from app.aws_utils import create_boto3_client  # noqa: E402
+from app.dynamodb_schema import EXPECTED_TABLES  # noqa: E402, F401
 
 
 def verify_tables(
@@ -196,14 +109,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--skip-pitr-check", action="store_true")
     args = parser.parse_args(argv)
 
-    import boto3
-
-    session = (
-        boto3.Session(profile_name=args.profile, region_name=args.region)
-        if args.profile
-        else boto3.Session(region_name=args.region)
-    )
-    client = session.client("dynamodb")
+    client = create_boto3_client("dynamodb", region_name=args.region, profile_name=args.profile)
     errors = verify_tables(
         client,
         args.prefix,

@@ -1,68 +1,16 @@
 const ASSET_PATH = "../";
-const DATA_VERSION = "aws-v1";
-
-const typeImageNames = {
-    "くさ": "grass",
-    "ほのお": "fire",
-    "みず": "water",
-    "かみなり": "electric",
-    "ちょう": "psychic",
-    "とう": "fighting",
-    "あく": "dark",
-    "はがね": "steel",
-    "ドラゴン": "dragon",
-    "そら": "flying",
-    "むしょく": "normal"
-};
-
-let emojiData = null;
 let playerId = null;
 
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, ch => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;",
-    })[ch]);
-}
-
-async function loadEmojiData() {
-    const response = await fetch(`${ASSET_PATH}data/emoji.json?v=${DATA_VERSION}`);
-    if (response.ok) {
-        emojiData = await response.json();
-    }
-}
-
-function getEmoji(pokemonId) {
-    return emojiData?.pokemon?.find(p => p.id === pokemonId);
-}
-
 function getIdentityHTML(name, pokemonId, className = "") {
-    const emoji = getEmoji(pokemonId);
-    const imageMatch = emoji?.emoji?.match(/<:([^:]+):(\d+)>/);
-    const image = imageMatch
-        ? `<img src="${ASSET_PATH}assets/images/emoji_images/${imageMatch[2]}.webp" alt="${escapeHTML(name)}" class="pokemon-emoji" onerror="this.style.display='none'">`
-        : "";
-    return `<span class="pokemon-name-bold ${className}">${image}<span>${escapeHTML(name)}</span></span>`;
+    return getPokemonIdentityHTML(name, pokemonId, {
+        assetPrefix: ASSET_PATH,
+        asLink: false,
+        className,
+    });
 }
 
 function getTypeHTML(types) {
-    return [...new Set(types.filter(Boolean))].map(type => {
-        const imageName = typeImageNames[type];
-        return imageName
-            ? `<img src="${ASSET_PATH}assets/images/type_images/${imageName}.webp" alt="${type}" class="type-emoji">`
-            : "";
-    }).join("");
-}
-
-function formatRate(wins, battles) {
-    return battles ? (wins / battles * 100).toFixed(1) : "0.0";
-}
-
-function formatPercentage(value) {
-    return Number(value || 0).toFixed(1);
+    return getTypeImagesHTML(types, { assetPrefix: ASSET_PATH, wrapItem: false });
 }
 
 function setPlayerName(name) {
@@ -94,22 +42,6 @@ function renderRecentWinRate(recent) {
     document.getElementById("player-recent-record").textContent = `${battles}戦中 ${wins}勝 ${battles - wins}敗`;
 }
 
-function renderOrderStats(order) {
-    const groups = [
-        { label: "先攻", data: order.first },
-        { label: "後攻", data: order.second },
-    ];
-    if (order.unknown && order.unknown.battles > 0) {
-        groups.push({ label: "不明", data: order.unknown });
-    }
-    document.getElementById("player-order-stats").innerHTML = groups.map(group => {
-        const b = group.data.battles;
-        const w = group.data.wins;
-        const rate = formatRate(w, b);
-        return `<div class="order-stat"><div class="order-stat-top"><strong>${group.label}</strong><b>${rate}%</b></div><div class="detail-meter"><span style="width:${rate}%"></span></div><span>${b}戦 ${w}勝 ${b - w}敗</span></div>`;
-    }).join("");
-}
-
 function renderPokemonUsage(pokemonUsage) {
     document.getElementById("player-pokemon-usage").innerHTML = pokemonUsage.length
         ? pokemonUsage.map(entry => {
@@ -124,25 +56,21 @@ function formatBattleEntry(battle) {
     const isSelfP1 = battle.player1.id === playerId;
     const self = isSelfP1 ? battle.player1 : battle.player2;
     const opponent = isSelfP1 ? battle.player2 : battle.player1;
-    const selfOrder = battle.first_player == null
-        ? "不明"
-        : ((isSelfP1 && battle.first_player === 1) || (!isSelfP1 && battle.first_player === 2) ? "先攻" : "後攻");
-    const oppOrder = battle.first_player == null
-        ? "不明"
-        : (selfOrder === "先攻" ? "後攻" : "先攻");
+    const selfOrder = formatTurnOrder(battle.first_player, isSelfP1);
+    const oppOrder = formatTurnOrder(battle.first_player, !isSelfP1);
 
     const battleTypeLabel = battle.battle_type === "challenge"
         ? [
             battle.tournament_name || "バトルチャレンジ",
             battle.game_number ? `GAME ${battle.game_number}` : "",
-            battle.player_score != null ? `${battle.player_score} - ${battle.opponent_score}` : ""
+            battle.player_score != null ? `${battle.player_score} - ${battle.opponent_score}` : "",
         ].filter(Boolean).join(" · ")
         : "通常対戦";
 
     const sideHTML = (side, orderLabel) => `
         <div class="recent-battle-player ${side.result === "win" ? "is-win" : "is-lose"}">
             <span class="recent-battle-result">${side.result === "win" ? "WIN" : "LOSE"}</span>
-            ${getIdentityHTML(side.pokemon, side.pokemon_id)}
+            ${getIdentityHTML(side.end_pokemon || side.pokemon, side.end_pokemon_id || side.pokemon_id)}
             <span class="pokemon-type">${getTypeHTML([side.type1, side.type2])}</span>
             <span class="recent-battle-order">${orderLabel}</span>
         </div>`;
@@ -168,7 +96,7 @@ async function loadAndRender(season, battleType) {
         setPlayerName(data.player.name);
         renderSummary(data.summary);
         renderRecentWinRate(data.recent);
-        renderOrderStats(data.order);
+        document.getElementById("player-order-stats").innerHTML = renderOrderStatsHTML(data.order);
         renderPokemonUsage(data.pokemon_usage);
         document.getElementById("player-recent-battles").innerHTML = data.recent_battles.length
             ? data.recent_battles.map(formatBattleEntry).join("")
@@ -181,10 +109,10 @@ async function loadAndRender(season, battleType) {
 async function main() {
     playerId = Number(new URLSearchParams(location.search).get("id"));
     if (!playerId) {
-        document.querySelector("main").innerHTML = "<p class=\"load-error\">プレイヤーが指定されていません。</p>";
+        document.querySelector("main").innerHTML = '<p class="load-error">プレイヤーが指定されていません。</p>';
         return;
     }
-    await Promise.all([loadEmojiData(), initMemberBar("../")]);
+    await Promise.all([loadEmojiData(ASSET_PATH), initMemberBar(ASSET_PATH)]);
     const seasonSelect = document.getElementById("season-select");
     const battleTypeSelect = document.getElementById("battle-type-select");
     const reload = () => loadAndRender(

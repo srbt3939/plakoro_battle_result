@@ -1513,3 +1513,122 @@ main {
         font-size: 13px;
     }
 }
+
+
+/* =========================
+ * 進化統計（終了形態別・進化先分布）
+ * ========================= */
+
+.evolution-stats-row {
+    display: grid;
+    grid-template-columns: 44px minmax(140px, 1.5fr) 70px 90px 76px 86px;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    background: linear-gradient(
+        to right,
+        var(--usage-bar) 0%,
+        var(--usage-bar) var(--usage-rate, 0%),
+        transparent var(--usage-rate, 0%),
+        transparent 100%
+    );
+}
+
+.evolution-stats-row.header {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--muted);
+    background: var(--surface-muted);
+    border-radius: 8px 8px 0 0;
+}
+
+.evolution-stats-row .number {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.evolution-transition-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px;
+}
+
+.evolution-transition-card {
+    padding: 16px;
+    background: var(--surface-muted);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.evolution-transition-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 700;
+}
+
+.evolution-transition-total {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.evolution-form-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.evolution-form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.evolution-form-name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.evolution-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.evolution-bar-track {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--meter-track);
+    overflow: hidden;
+}
+
+.evolution-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+}
+
+.evolution-form-meta {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+    .evolution-stats-row {
+        grid-template-columns: 32px minmax(105px, 1.3fr) 48px 66px 58px 64px;
+        gap: 4px;
+        padding: 8px 6px;
+        font-size: 0.82rem;
+    }
+}

@@ -10,6 +10,7 @@ import time
 from typing import Any, Callable
 
 from ..aggregation.cells import CellKey, build_season_cells
+from ..aws_utils import query_all, scan_all
 from ..dynamodb_serde import deserialize_item, from_attr
 from .errors import ApiError
 
@@ -20,8 +21,7 @@ RETRY_BACKOFFS = (0.3, 0.6, 1.2)
 
 
 def log_event(event_name: str, **fields: Any) -> None:
-    payload = {"event": event_name, **fields}
-    logger.info(json.dumps(payload, ensure_ascii=False))
+    logger.info(json.dumps({"event": event_name, **fields}, ensure_ascii=False))
 
 
 @dataclass
@@ -69,27 +69,40 @@ class SeasonDataCache:
         self._confirmed.clear()
         self._provisional.clear()
 
-    def _scan_all(self, dynamodb_client: Any, table_name: str) -> list[dict[str, Any]]:
-        items: list[dict[str, Any]] = []
-        kwargs: dict[str, Any] = {"TableName": table_name}
-        while True:
-            try:
-                resp = dynamodb_client.scan(**kwargs)
-            except Exception as exc:
-                raise ApiError(
-                    503,
-                    "TEMPORARILY_UNAVAILABLE",
-                    "データの読み込みに失敗しました。しばらくしてからやり直してください。",
-                    retry_after=3,
-                ) from exc
-            for raw in resp.get("Items", []):
-                parsed = deserialize_item(raw)
-                if parsed is not None:
-                    items.append(parsed)
-            if not resp.get("LastEvaluatedKey"):
-                break
-            kwargs["ExclusiveStartKey"] = resp["LastEvaluatedKey"]
-        return items
+    @staticmethod
+    def _safe_scan_all(dynamodb_client: Any, table_name: str) -> list[dict[str, Any]]:
+        try:
+            return scan_all(dynamodb_client, table_name)
+        except Exception as exc:
+            raise ApiError(
+                503,
+                "TEMPORARILY_UNAVAILABLE",
+                "データの読み込みに失敗しました。しばらくしてからやり直してください。",
+                retry_after=3,
+            ) from exc
+
+    @staticmethod
+    def _safe_query_season(
+        dynamodb_client: Any,
+        table_name: str,
+        season_id: int,
+    ) -> tuple[list[dict[str, Any]], int]:
+        try:
+            return query_all(
+                dynamodb_client,
+                table_name,
+                index_name="season-index",
+                key_condition="seasonId = :sid",
+                attr_values={":sid": {"N": str(season_id)}},
+                scan_index_forward=True,
+            )
+        except Exception as exc:
+            raise ApiError(
+                503,
+                "TEMPORARILY_UNAVAILABLE",
+                "データの取得中に一時的な障害が発生しました。",
+                retry_after=3,
+            ) from exc
 
     def get_masters(
         self,
@@ -105,9 +118,9 @@ class SeasonDataCache:
         current_mv = int(from_attr(raw_item["value"])) if raw_item and "value" in raw_item else 1
 
         if self._master_version != current_mv or not self._pokemon_by_id:
-            raw_pokemon = self._scan_all(dynamodb_client, f"{table_prefix}Pokemon")
-            raw_players = self._scan_all(dynamodb_client, f"{table_prefix}Players")
-            raw_seasons = self._scan_all(dynamodb_client, f"{table_prefix}Seasons")
+            raw_pokemon = self._safe_scan_all(dynamodb_client, f"{table_prefix}Pokemon")
+            raw_players = self._safe_scan_all(dynamodb_client, f"{table_prefix}Players")
+            raw_seasons = self._safe_scan_all(dynamodb_client, f"{table_prefix}Seasons")
 
             self._pokemon_by_id = {
                 int(p["pokemonId"]): {
@@ -147,42 +160,6 @@ class SeasonDataCache:
 
         return current_mv, self._pokemon_by_id, self._players_by_id, self._seasons_list
 
-    def _query_season_all_pages(
-        self,
-        dynamodb_client: Any,
-        table_name: str,
-        season_id: int,
-    ) -> tuple[list[dict[str, Any]], int]:
-        items: list[dict[str, Any]] = []
-        pages = 0
-        kwargs: dict[str, Any] = {
-            "TableName": table_name,
-            "IndexName": "season-index",
-            "KeyConditionExpression": "seasonId = :sid",
-            "ExpressionAttributeValues": {":sid": {"N": str(season_id)}},
-            "ScanIndexForward": True,
-        }
-        while True:
-            try:
-                resp = dynamodb_client.query(**kwargs)
-            except Exception as exc:
-                raise ApiError(
-                    503,
-                    "TEMPORARILY_UNAVAILABLE",
-                    "データの取得中に一時的な障害が発生しました。",
-                    retry_after=3,
-                ) from exc
-            pages += 1
-            for raw in resp.get("Items", []):
-                parsed = deserialize_item(raw)
-                if parsed is not None:
-                    items.append(parsed)
-            last_key = resp.get("LastEvaluatedKey")
-            if not last_key:
-                break
-            kwargs["ExclusiveStartKey"] = last_key
-        return items, pages
-
     @staticmethod
     def _battle_item_to_snake(item: dict[str, Any]) -> dict[str, Any]:
         return {
@@ -193,6 +170,16 @@ class SeasonDataCache:
             "player2_id": int(item["player2Id"]) if item.get("player2Id") is not None else None,
             "player1_pokemon_id": int(item["player1PokemonId"]),
             "player2_pokemon_id": int(item["player2PokemonId"]),
+            "player1_end_pokemon_id": (
+                int(item["player1EndPokemonId"])
+                if item.get("player1EndPokemonId") is not None
+                else int(item["player1PokemonId"])
+            ),
+            "player2_end_pokemon_id": (
+                int(item["player2EndPokemonId"])
+                if item.get("player2EndPokemonId") is not None
+                else int(item["player2PokemonId"])
+            ),
             "first_player": int(item["firstPlayer"]) if item.get("firstPlayer") is not None else None,
             "player1_result": item["player1Result"],
             "player2_result": item["player2Result"],
@@ -254,10 +241,9 @@ class SeasonDataCache:
             return confirmed, False
 
         prov = self._provisional.get(season_id)
-        now_mono = self._monotonic()
         if (
             prov is not None
-            and prov.expires_at_mono > now_mono
+            and prov.expires_at_mono > self._monotonic()
             and prov.snapshot.data_version == data_version
             and prov.snapshot.master_version == master_version
         ):
@@ -271,10 +257,10 @@ class SeasonDataCache:
         total_pages = 0
 
         for attempt in range(len(RETRY_BACKOFFS) + 1):
-            raw_battles, b_pages = self._query_season_all_pages(
+            raw_battles, b_pages = self._safe_query_season(
                 dynamodb_client, f"{table_prefix}Battles", season_id
             )
-            raw_matches, m_pages = self._query_season_all_pages(
+            raw_matches, m_pages = self._safe_query_season(
                 dynamodb_client, f"{table_prefix}BattleMatches", season_id
             )
             total_pages = b_pages + m_pages
@@ -318,11 +304,12 @@ class SeasonDataCache:
             retried=retried,
         )
 
-        snake_battles = [self._battle_item_to_snake(b) for b in raw_battles]
-        snake_matches = [self._match_item_to_snake(m) for m in raw_matches]
-        active_battles = [b for b in snake_battles if not b["is_deleted"]]
-        active_matches = [m for m in snake_matches if not m["is_deleted"]]
-
+        active_battles = [
+            b for b in (self._battle_item_to_snake(raw) for raw in raw_battles) if not b["is_deleted"]
+        ]
+        active_matches = [
+            m for m in (self._match_item_to_snake(raw) for raw in raw_matches) if not m["is_deleted"]
+        ]
         snapshot = SeasonSnapshot(
             season_id=season_id,
             data_version=data_version,
@@ -339,8 +326,7 @@ class SeasonDataCache:
                 changed_dt = datetime.fromisoformat(data_changed_at_str.replace("Z", "+00:00"))
                 if changed_dt.tzinfo is None:
                     changed_dt = changed_dt.replace(tzinfo=timezone.utc)
-                age_sec = (self._now_utc() - changed_dt).total_seconds()
-                is_recent_change = age_sec < PROVISIONAL_TTL_SECONDS
+                is_recent_change = (self._now_utc() - changed_dt).total_seconds() < PROVISIONAL_TTL_SECONDS
             except ValueError:
                 is_recent_change = False
 

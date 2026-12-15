@@ -266,9 +266,7 @@
 
 <body>
 
-<p style="padding: 8px 14px; border-radius: 6px; font-weight: bold; background: {% if repo_is_dynamodb %}#fff3cd{% else %}#e7f2f5{% endif %};">
-    接続先：{{ repo_backend_label }}
-</p>
+{% include "_connection_banner.html" %}
 
 <h1>Battle登録</h1>
 
@@ -351,12 +349,12 @@
             <h2>試合 {{ loop.index }}</h2>
             <div class="battle-fields">
                 <div class="battle-field">
-                    <label>Player 1 Pokémon</label>
-                    <select class="emoji-select" name="player1_pokemon_id" required>
+                    <label>Player 1 開始時ポケモン（たね）</label>
+                    <select class="emoji-select start-pokemon-select" data-end-target="player1_end_pokemon_id" name="player1_pokemon_id" required>
                         <option value="" {% if not battle.player1_pokemon_id %}selected{% endif %} disabled>
                             選択してください
                         </option>
-                        {% for p in pokemon %}
+                        {% for p in basic_pokemon %}
                         <option value="{{ p.id }}" data-emoji-id="{{ pokemon_emoji_ids[p.id] }}"
                             {% if battle.player1_pokemon_id == p.id %}selected{% endif %}>
                             {{ p.name }}
@@ -365,14 +363,40 @@
                     </select>
                 </div>
                 <div class="battle-field">
-                    <label>Player 2 Pokémon</label>
-                    <select class="emoji-select" name="player2_pokemon_id" required>
+                    <label>Player 2 開始時ポケモン（たね）</label>
+                    <select class="emoji-select start-pokemon-select" data-end-target="player2_end_pokemon_id" name="player2_pokemon_id" required>
                         <option value="" {% if not battle.player2_pokemon_id %}selected{% endif %} disabled>
                             選択してください
                         </option>
-                        {% for p in pokemon %}
+                        {% for p in basic_pokemon %}
                         <option value="{{ p.id }}" data-emoji-id="{{ pokemon_emoji_ids[p.id] }}"
                             {% if battle.player2_pokemon_id == p.id %}selected{% endif %}>
+                            {{ p.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="battle-field">
+                    <label>Player 1 終了時ポケモン</label>
+                    <select class="end-pokemon-select" name="player1_end_pokemon_id" data-preview-slot="player1_pokemon_id" data-initial-end="{{ battle.player1_end_pokemon_id or battle.player1_pokemon_id or '' }}" required>
+                        <option value="" {% if not battle.player1_pokemon_id %}selected{% endif %} disabled>
+                            開始時を選択してください
+                        </option>
+                        {% for p in pokemon %}
+                        <option value="{{ p.id }}" data-emoji-id="{{ pokemon_emoji_ids[p.id] }}" {% if (battle.player1_end_pokemon_id or battle.player1_pokemon_id) == p.id %}selected{% endif %}>
+                            {{ p.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="battle-field">
+                    <label>Player 2 終了時ポケモン</label>
+                    <select class="end-pokemon-select" name="player2_end_pokemon_id" data-preview-slot="player2_pokemon_id" data-initial-end="{{ battle.player2_end_pokemon_id or battle.player2_pokemon_id or '' }}" required>
+                        <option value="" {% if not battle.player2_pokemon_id %}selected{% endif %} disabled>
+                            開始時を選択してください
+                        </option>
+                        {% for p in pokemon %}
+                        <option value="{{ p.id }}" data-emoji-id="{{ pokemon_emoji_ids[p.id] }}" {% if (battle.player2_end_pokemon_id or battle.player2_pokemon_id) == p.id %}selected{% endif %}>
                             {{ p.name }}
                         </option>
                         {% endfor %}
@@ -429,21 +453,33 @@
         <h2></h2>
         <div class="battle-fields">
             <div class="battle-field">
-                <label>Player 1 Pokémon</label>
-                <select class="emoji-select" name="player1_pokemon_id" required>
+                <label>Player 1 開始時ポケモン（たね）</label>
+                <select class="emoji-select start-pokemon-select" data-end-target="player1_end_pokemon_id" name="player1_pokemon_id" required>
                     <option value="" selected disabled>選択してください</option>
-                    {% for p in pokemon %}
+                    {% for p in basic_pokemon %}
                     <option value="{{ p.id }}" data-emoji-id="{{ pokemon_emoji_ids[p.id] }}">{{ p.name }}</option>
                     {% endfor %}
                 </select>
             </div>
             <div class="battle-field">
-                <label>Player 2 Pokémon</label>
-                <select class="emoji-select" name="player2_pokemon_id" required>
+                <label>Player 2 開始時ポケモン（たね）</label>
+                <select class="emoji-select start-pokemon-select" data-end-target="player2_end_pokemon_id" name="player2_pokemon_id" required>
                     <option value="" selected disabled>選択してください</option>
-                    {% for p in pokemon %}
+                    {% for p in basic_pokemon %}
                     <option value="{{ p.id }}" data-emoji-id="{{ pokemon_emoji_ids[p.id] }}">{{ p.name }}</option>
                     {% endfor %}
+                </select>
+            </div>
+            <div class="battle-field">
+                <label>Player 1 終了時ポケモン</label>
+                <select class="end-pokemon-select" name="player1_end_pokemon_id" data-preview-slot="player1_pokemon_id" required>
+                    <option value="" selected disabled>開始時を選択してください</option>
+                </select>
+            </div>
+            <div class="battle-field">
+                <label>Player 2 終了時ポケモン</label>
+                <select class="end-pokemon-select" name="player2_end_pokemon_id" data-preview-slot="player2_pokemon_id" required>
+                    <option value="" selected disabled>開始時を選択してください</option>
                 </select>
             </div>
             <div class="battle-field">
@@ -484,23 +520,74 @@
     const battleEntries = document.getElementById("battle-entries");
     const battleTemplate = document.getElementById("battle-entry-template");
     const emojiImagePath = {{ url_for('static', filename='images/emoji_images/') | tojson }};
+    const evolutionOptions = {{ evolution_options | tojson }};
+    const pokemonEmojiIds = {{ pokemon_emoji_ids | tojson }};
+    const pokemonNameById = Object.fromEntries(
+        {{ pokemon | tojson }}.map((p) => [String(p.id), p.name])
+    );
 
     function updateEmojiPreview(select) {
+        const slotName = select.dataset.previewSlot || select.name;
         const preview = select.closest(".battle-entry")
-            .querySelector(`[data-emoji-slot="${select.name}"]`);
+            ?.querySelector(`[data-emoji-slot="${slotName}"]`);
+        if (!preview) return;
         const option = select.selectedOptions[0];
-        const emojiId = option?.dataset.emojiId;
+        const emojiId = option?.dataset.emojiId || pokemonEmojiIds[select.value];
         preview.replaceChildren();
 
         if (emojiId) {
             const image = document.createElement("img");
             image.src = `${emojiImagePath}${emojiId}.webp`;
-            image.alt = option.textContent.trim();
+            image.alt = option ? option.textContent.trim() : "";
             preview.append(image);
         }
     }
 
+    function syncEndPokemonSelect(startSelect, preferredEndId = null) {
+        const entry = startSelect.closest(".battle-entry");
+        const targetName = startSelect.dataset.endTarget;
+        const endSelect = entry?.querySelector(`select[name="${targetName}"]`);
+        if (!endSelect) return;
+
+        const startId = startSelect.value;
+        const allowedIds = startId ? (evolutionOptions[startId] || [Number(startId)]) : [];
+        const currentVal = preferredEndId || endSelect.value;
+
+        endSelect.replaceChildren();
+        if (!startId) {
+            const placeholder = document.createElement("option");
+            placeholder.value = "";
+            placeholder.textContent = "開始時を選択してください";
+            placeholder.selected = true;
+            placeholder.disabled = true;
+            endSelect.append(placeholder);
+            updateEmojiPreview(endSelect);
+            return;
+        }
+
+        allowedIds.forEach((pid) => {
+            const opt = document.createElement("option");
+            opt.value = String(pid);
+            if (pokemonEmojiIds[String(pid)]) {
+                opt.dataset.emojiId = pokemonEmojiIds[String(pid)];
+            }
+            opt.textContent = String(pid) === startId
+                ? `${pokemonNameById[String(pid)] || pid}（進化なし）`
+                : (pokemonNameById[String(pid)] || String(pid));
+            endSelect.append(opt);
+        });
+
+        endSelect.value = allowedIds.map(String).includes(String(currentVal))
+            ? String(currentVal)
+            : startId;
+        updateEmojiPreview(endSelect);
+    }
+
     battleEntries.querySelectorAll(".emoji-select").forEach(updateEmojiPreview);
+    battleEntries.querySelectorAll(".start-pokemon-select").forEach((sel) => {
+        const endSel = sel.closest(".battle-entry")?.querySelector(`select[name="${sel.dataset.endTarget}"]`);
+        syncEndPokemonSelect(sel, endSel?.dataset.initialEnd || null);
+    });
 
     function updateBattleNumbers() {
         battleEntries.querySelectorAll(".battle-entry h2").forEach((heading, index) => {
@@ -521,7 +608,11 @@
     });
 
     battleEntries.addEventListener("change", (event) => {
-        if (event.target.matches(".emoji-select")) {
+        if (event.target.matches(".start-pokemon-select")) {
+            syncEndPokemonSelect(event.target);
+        } else if (event.target.matches(".end-pokemon-select")) {
+            updateEmojiPreview(event.target);
+        } else if (event.target.matches(".emoji-select")) {
             updateEmojiPreview(event.target);
         }
     });

@@ -397,3 +397,137 @@ def compute_battle_challenge_stats(
         },
         "pokemon": pokemon_scopes,
     }
+
+
+def compute_evolution_stats(
+    battles: list[dict],
+    pokemon_by_id: dict[int, dict],
+    allowed_pokemon_ids: set[int] | tuple[int, ...] | list[int],
+) -> dict:
+    """Aggregate win/loss/usage rates by end-of-battle pokemon form (§5.2-5.4 / §6.1)."""
+    allowed = {int(x) for x in allowed_pokemon_ids}
+    by_end: dict[int, dict[str, int]] = {}
+
+    for battle in battles:
+        if is_battle_deleted(battle):
+            continue
+        p1_start = int(battle["player1_pokemon_id"])
+        p2_start = int(battle["player2_pokemon_id"])
+        if p1_start not in allowed or p2_start not in allowed:
+            continue
+
+        p1_end_raw = battle.get("player1_end_pokemon_id")
+        p2_end_raw = battle.get("player2_end_pokemon_id")
+        p1_end = int(p1_end_raw) if p1_end_raw is not None else p1_start
+        p2_end = int(p2_end_raw) if p2_end_raw is not None else p2_start
+
+        for end_id, result in (
+            (p1_end, battle["player1_result"]),
+            (p2_end, battle["player2_result"]),
+        ):
+            if end_id not in allowed or end_id not in pokemon_by_id:
+                continue
+            entry = by_end.setdefault(
+                end_id, {"total_battles": 0, "wins": 0, "losses": 0}
+            )
+            entry["total_battles"] += 1
+            if result == "win":
+                entry["wins"] += 1
+            elif result == "lose":
+                entry["losses"] += 1
+
+    grand_total = sum(entry["total_battles"] for entry in by_end.values())
+    ranked = sorted(
+        by_end.items(),
+        key=lambda item: (-item[1]["total_battles"], item[0]),
+    )
+
+    pokemon_list = []
+    for pid, st in ranked:
+        total_b = st["total_battles"]
+        pokemon_list.append(
+            {
+                "pokemon_id": pid,
+                "pokemon_name": pokemon_by_id[pid]["name"],
+                **pokemon_details(pokemon_by_id[pid]),
+                "total_battles": total_b,
+                "wins": st["wins"],
+                "losses": st["losses"],
+                "win_rate": round(st["wins"] / total_b * 100, 1) if total_b else 0,
+                "usage_rate": round(total_b / grand_total * 100, 1) if grand_total else 0,
+            }
+        )
+
+    return {
+        "total_battles": grand_total,
+        "pokemon": pokemon_list,
+    }
+
+
+def compute_evolution_transitions(
+    battles: list[dict],
+    pokemon_by_id: dict[int, dict],
+    allowed_pokemon_ids: set[int] | tuple[int, ...] | list[int],
+) -> dict:
+    """Aggregate end-form distribution per starting basic pokemon (§5.2 / §5.4 / §6.2)."""
+    allowed = {int(x) for x in allowed_pokemon_ids}
+    by_start: dict[int, dict[int, dict[str, int]]] = {}
+
+    for battle in battles:
+        if is_battle_deleted(battle):
+            continue
+        p1_start = int(battle["player1_pokemon_id"])
+        p2_start = int(battle["player2_pokemon_id"])
+        if p1_start not in allowed or p2_start not in allowed:
+            continue
+
+        p1_end_raw = battle.get("player1_end_pokemon_id")
+        p2_end_raw = battle.get("player2_end_pokemon_id")
+        p1_end = int(p1_end_raw) if p1_end_raw is not None else p1_start
+        p2_end = int(p2_end_raw) if p2_end_raw is not None else p2_start
+
+        for start_id, end_id, result in (
+            (p1_start, p1_end, battle["player1_result"]),
+            (p2_start, p2_end, battle["player2_result"]),
+        ):
+            if start_id not in pokemon_by_id or end_id not in allowed or end_id not in pokemon_by_id:
+                continue
+            end_map = by_start.setdefault(start_id, {})
+            entry = end_map.setdefault(end_id, {"battles": 0, "wins": 0, "losses": 0})
+            entry["battles"] += 1
+            if result == "win":
+                entry["wins"] += 1
+            elif result == "lose":
+                entry["losses"] += 1
+
+    transitions = []
+    for start_id, end_map in by_start.items():
+        start_total = sum(e["battles"] for e in end_map.values())
+        end_forms = []
+        for end_id, st in sorted(
+            end_map.items(),
+            key=lambda item: (-item[1]["battles"], item[0]),
+        ):
+            b_cnt = st["battles"]
+            end_forms.append(
+                {
+                    "end_pokemon_id": end_id,
+                    "end_pokemon_name": pokemon_by_id[end_id]["name"],
+                    "battles": b_cnt,
+                    "wins": st["wins"],
+                    "losses": st["losses"],
+                    "win_rate": round(st["wins"] / b_cnt * 100, 1) if b_cnt else 0,
+                    "rate": round(b_cnt / start_total * 100, 1) if start_total else 0,
+                }
+            )
+        transitions.append(
+            {
+                "start_pokemon_id": start_id,
+                "start_pokemon_name": pokemon_by_id[start_id]["name"],
+                "total_battles": start_total,
+                "end_forms": end_forms,
+            }
+        )
+
+    transitions.sort(key=lambda t: (-t["total_battles"], t["start_pokemon_id"]))
+    return {"transitions": transitions}

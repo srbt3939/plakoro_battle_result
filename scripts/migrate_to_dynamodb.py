@@ -24,10 +24,16 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
+from app.aws_utils import (  # noqa: E402
+    create_boto3_client,
+    is_conditional_check_failed,
+    scan_all,
+    utc_now_iso,
+)
 from app.battle_matches import calculate_series_result, is_battle_challenge_message  # noqa: E402
+from app.dynamodb_schema import EXPECTED_TABLES  # noqa: E402
 from app.dynamodb_serde import deserialize_item, serialize_item  # noqa: E402
 from scripts.output_result import SEASON_ALLOWED_POKEMON_IDS, parse_weaknesses  # noqa: E402
-from scripts.verify_aws_setup import EXPECTED_TABLES  # noqa: E402
 
 MAX_ITEM_BYTES = 400 * 1024
 REGISTRATION_ORDER = (
@@ -40,10 +46,6 @@ REGISTRATION_ORDER = (
     "BattleMatches",
     "Battles",
 )
-
-
-def _now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat()
 
 
 def sha256_file(path: Path) -> str:
@@ -67,7 +69,7 @@ def extract_and_transform(
     migrated_at: str | None = None,
     sidecar: dict[str, Any] | None = None,
 ) -> dict[str, list[dict[str, Any]]]:
-    ts = migrated_at or _now_iso()
+    ts = migrated_at or utc_now_iso()
     sidecar = sidecar or {}
     player_overrides: dict[int, dict[str, Any]] = {
         int(k): v for k, v in (sidecar.get("players_meta") or {}).items()
@@ -203,11 +205,17 @@ def extract_and_transform(
         )
         embedded_games = []
         for g in raw_games:
+            g_p1_start = int(g["player1_pokemon_id"])
+            g_p2_start = int(g["player2_pokemon_id"])
+            g_p1_end = int(g["player1_end_pokemon_id"]) if g.get("player1_end_pokemon_id") is not None else g_p1_start
+            g_p2_end = int(g["player2_end_pokemon_id"]) if g.get("player2_end_pokemon_id") is not None else g_p2_start
             emb: dict[str, Any] = {
                 "battleId": int(g["id"]),
                 "gameNumber": int(g["game_number"]),
-                "player1PokemonId": int(g["player1_pokemon_id"]),
-                "player2PokemonId": int(g["player2_pokemon_id"]),
+                "player1PokemonId": g_p1_start,
+                "player2PokemonId": g_p2_start,
+                "player1EndPokemonId": g_p1_end,
+                "player2EndPokemonId": g_p2_end,
                 "player1Result": g["player1_result"],
             }
             if g.get("first_player") is not None:
@@ -261,12 +269,26 @@ def extract_and_transform(
             or ""
         ).strip()
 
+        p1_start_id = int(b["player1_pokemon_id"])
+        p2_start_id = int(b["player2_pokemon_id"])
+        p1_end_id = (
+            int(b["player1_end_pokemon_id"])
+            if b.get("player1_end_pokemon_id") is not None
+            else p1_start_id
+        )
+        p2_end_id = (
+            int(b["player2_end_pokemon_id"])
+            if b.get("player2_end_pokemon_id") is not None
+            else p2_start_id
+        )
         b_item: dict[str, Any] = {
             "battleId": bid,
             "messageId": msg_id,
             "battleNumber": int(b["battle_number"]),
-            "player1PokemonId": int(b["player1_pokemon_id"]),
-            "player2PokemonId": int(b["player2_pokemon_id"]),
+            "player1PokemonId": p1_start_id,
+            "player2PokemonId": p2_start_id,
+            "player1EndPokemonId": p1_end_id,
+            "player2EndPokemonId": p2_end_id,
             "player1Result": b["player1_result"],
             "player2Result": b["player2_result"],
             "battleType": b.get("battle_type") or "normal",
@@ -428,8 +450,7 @@ def _put_item_idempotent(
             )
             return "inserted"
         except Exception as exc:
-            code = getattr(exc, "response", {}).get("Error", {}).get("Code", "")
-            if code == "ConditionalCheckFailedException" or exc.__class__.__name__ == "ConditionalCheckFailedException":
+            if is_conditional_check_failed(exc):
                 key = {pk_name: serialized[pk_name]}
                 if sk_name:
                     key[sk_name] = serialized[sk_name]
@@ -469,17 +490,7 @@ def verify_against_dynamodb(
         pk_name, _ = spec["pk"]
         sk_name = spec["sk"][0] if spec["sk"] else None
 
-        actual_items: list[dict[str, Any]] = []
-        kwargs: dict[str, Any] = {"TableName": full_name}
-        while True:
-            resp = dynamodb_client.scan(**kwargs)
-            for raw in resp.get("Items", []):
-                parsed = deserialize_item(raw)
-                if parsed is not None:
-                    actual_items.append(parsed)
-            if not resp.get("LastEvaluatedKey"):
-                break
-            kwargs["ExclusiveStartKey"] = resp["LastEvaluatedKey"]
+        actual_items = scan_all(dynamodb_client, full_name)
 
         if table_name == "Counters":
             actual_filtered = [x for x in actual_items if x["counterName"] != "migration"]
@@ -552,7 +563,7 @@ def execute_migration(
     if sha256_file(backup_path) != sha_before:
         raise RuntimeError("バックアップファイルのSHA-256が元DBと一致しません。")
 
-    migrated_at = _now_iso()
+    migrated_at = utc_now_iso()
     items_by_table = extract_and_transform(db_path, migrated_at=migrated_at, sidecar=sidecar)
     offline_errors = validate_offline(items_by_table)
     if offline_errors:
@@ -601,7 +612,7 @@ def execute_migration(
         "counterName": "migration",
         "value": 1,
         "status": "completed",
-        "completedAt": _now_iso(),
+        "completedAt": utc_now_iso(),
         "sourceSha256": sha_before,
         "counts": {t: len(items_by_table[t]) for t in REGISTRATION_ORDER},
     }
@@ -653,14 +664,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(summary, ensure_ascii=False, indent=2))
         return 0 if not errors else 1
 
-    import boto3
-
-    session = (
-        boto3.Session(profile_name=args.profile, region_name=args.region)
-        if args.profile
-        else boto3.Session(region_name=args.region)
-    )
-    client = session.client("dynamodb")
+    client = create_boto3_client("dynamodb", region_name=args.region, profile_name=args.profile)
 
     if args.verify:
         items_by_table = extract_and_transform(args.db, sidecar=sidecar_data)

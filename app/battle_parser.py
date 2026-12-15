@@ -4,6 +4,11 @@ import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 
+if __package__:
+    from .evolutions import resolve_start_and_end_pokemon
+else:
+    from evolutions import resolve_start_and_end_pokemon
+
 
 # ============================================================
 # パス設定
@@ -18,6 +23,18 @@ BATTLE_CHALLENGE_PATTERN = re.compile(r"バト(?:ル)?チャレ(?:ンジ)?")
 BATTLE_TYPE_HEADER_PATTERN = re.compile(
     r"(?im)^[ \t]*(?:【\s*)?(バトルチャレンジ|通常対戦)(?:\s*】)?[ \t]*$"
 )
+
+
+LEGACY_POKEMON_EMOJI_ID_MAP = {
+    "1555182462135705610": 1,  # フシギダネ (旧絵文字)
+    "1555182483522322462": 2,  # ヒトカゲ (旧絵文字)
+    "1555182502803406951": 3,  # ゼニガメ (旧絵文字)
+}
+LEGACY_POKEMON_EMOJI_NAME_MAP = {
+    "emoji_23": 1,  # フシギダネ (旧絵文字名)
+    "emoji_24": 2,  # ヒトカゲ (旧絵文字名)
+    "emoji_25": 3,  # ゼニガメ (旧絵文字名)
+}
 
 
 def normalize_emoji_name(name: str) -> str:
@@ -96,12 +113,23 @@ def build_emoji_maps():
         for pokemon in data["pokemon"]
     }
     pokemon_by_id = {
-        CUSTOM_EMOJI_PATTERN.fullmatch(emoji).group(2): pokemon_id
-        for emoji, pokemon_id in pokemon_by_emoji.items()
+        **LEGACY_POKEMON_EMOJI_ID_MAP,
+        **{
+            CUSTOM_EMOJI_PATTERN.fullmatch(emoji).group(2): pokemon_id
+            for emoji, pokemon_id in pokemon_by_emoji.items()
+        },
     }
+    name_counts: dict[str, int] = {}
+    for emoji in pokemon_by_emoji:
+        norm = normalize_emoji_name(CUSTOM_EMOJI_PATTERN.fullmatch(emoji).group(1))
+        name_counts[norm] = name_counts.get(norm, 0) + 1
     pokemon_by_name = {
-        normalize_emoji_name(CUSTOM_EMOJI_PATTERN.fullmatch(emoji).group(1)): pokemon_id
-        for emoji, pokemon_id in pokemon_by_emoji.items()
+        **LEGACY_POKEMON_EMOJI_NAME_MAP,
+        **{
+            normalize_emoji_name(CUSTOM_EMOJI_PATTERN.fullmatch(emoji).group(1)): pokemon_id
+            for emoji, pokemon_id in pokemon_by_emoji.items()
+            if name_counts[normalize_emoji_name(CUSTOM_EMOJI_PATTERN.fullmatch(emoji).group(1))] == 1
+        },
     }
     first_or_second_by_id = {
         CUSTOM_EMOJI_PATTERN.fullmatch(symbols["first"]).group(2): 1,
@@ -543,45 +571,87 @@ def register_battles(
 
         registered_ids = []
 
+        has_end_cols = {
+            "player1_end_pokemon_id",
+            "player2_end_pokemon_id",
+        }.issubset(columns)
+
         for battle_number, battle in enumerate(
             battles,
             start=1
         ):
 
-            cursor.execute(
-                """
-                INSERT INTO battles (
-                    battle_message_id,
-                    battle_number,
-                    player1_id,
-                    player2_id,
-                    player1_pokemon_id,
-                    player2_pokemon_id,
-                    first_player,
-                    player1_result,
-                    player2_result,
-                    battle_type
+            if has_end_cols:
+                p1_start, p1_end = resolve_start_and_end_pokemon(battle["player1_pokemon_id"])
+                p2_start, p2_end = resolve_start_and_end_pokemon(battle["player2_pokemon_id"])
+                cursor.execute(
+                    """
+                    INSERT INTO battles (
+                        battle_message_id,
+                        battle_number,
+                        player1_id,
+                        player2_id,
+                        player1_pokemon_id,
+                        player2_pokemon_id,
+                        player1_end_pokemon_id,
+                        player2_end_pokemon_id,
+                        first_player,
+                        player1_result,
+                        player2_result,
+                        battle_type
+                    )
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        battle_message_id,
+                        battle_number,
+                        player1_id,
+                        player2_id,
+                        p1_start,
+                        p2_start,
+                        p1_end,
+                        p2_end,
+                        battle["first_player"],
+                        battle["player1_result"],
+                        battle["player2_result"],
+                        battle.get("battle_type", "normal"),
+                    )
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    battle_message_id,
+            else:
+                cursor.execute(
+                    """
+                    INSERT INTO battles (
+                        battle_message_id,
+                        battle_number,
+                        player1_id,
+                        player2_id,
+                        player1_pokemon_id,
+                        player2_pokemon_id,
+                        first_player,
+                        player1_result,
+                        player2_result,
+                        battle_type
+                    )
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        battle_message_id,
 
-                    battle_number,
+                        battle_number,
 
-                    player1_id,
-                    player2_id,
+                        player1_id,
+                        player2_id,
 
-                    battle["player1_pokemon_id"],
-                    battle["player2_pokemon_id"],
+                        battle["player1_pokemon_id"],
+                        battle["player2_pokemon_id"],
 
-                    battle["first_player"],
+                        battle["first_player"],
 
-                    battle["player1_result"],
-                    battle["player2_result"],
-                    battle.get("battle_type", "normal"),
+                        battle["player1_result"],
+                        battle["player2_result"],
+                        battle.get("battle_type", "normal"),
+                    )
                 )
-            )
 
             registered_ids.append(
                 cursor.lastrowid

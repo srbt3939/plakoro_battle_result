@@ -35,6 +35,9 @@ class BattleRepository(ABC):
     def list_pokemon(self) -> list[dict]:
         raise NotImplementedError
 
+    def list_evolutions(self) -> list[dict]:
+        return []
+
     @abstractmethod
     def list_players(self, order: str = "id", include_accounts: bool = False) -> list[dict]:
         raise NotImplementedError

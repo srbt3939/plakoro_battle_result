@@ -24,6 +24,18 @@ def tournament_name_from_message(content: str | None) -> str:
 def parse_tournament_games(content: str) -> list[dict]:
     if not is_battle_challenge_message(content):
         return []
+
+    # If the message has a dedicated battle-challenge section header (e.g. "バトチャレ")
+    # mixed with earlier casual games (e.g. "交流会"), prefer the games under the
+    # battle-challenge header so BO3 prefill picks the right games.
+    lines = content.splitlines()
+    for idx, line in enumerate(lines):
+        stripped = line.strip()
+        if stripped and BATTLE_CHALLENGE_PATTERN.search(stripped) and "<:" not in stripped:
+            section_text = "\n".join(lines[idx:])
+            section_games = parse_discord_message(section_text)
+            if section_games:
+                return section_games
     return parse_discord_message(content)
 
 
@@ -54,9 +66,17 @@ def prepare_battle_match(games: list[dict]) -> dict:
             first_player = int(first_player)
             if first_player not in (1, 2):
                 raise ValueError("first_player must be 1, 2, or None.")
+        p1_start = int(game["player1_pokemon_id"])
+        p2_start = int(game["player2_pokemon_id"])
+        p1_end_raw = game.get("player1_end_pokemon_id")
+        p2_end_raw = game.get("player2_end_pokemon_id")
+        p1_end = int(p1_end_raw) if p1_end_raw not in (None, "") else p1_start
+        p2_end = int(p2_end_raw) if p2_end_raw not in (None, "") else p2_start
         normalized_games.append({
-            "player1_pokemon_id": int(game["player1_pokemon_id"]),
-            "player2_pokemon_id": int(game["player2_pokemon_id"]),
+            "player1_pokemon_id": p1_start,
+            "player2_pokemon_id": p2_start,
+            "player1_end_pokemon_id": p1_end,
+            "player2_end_pokemon_id": p2_end,
             "player1_result": result,
             "player2_result": {"win": "lose", "lose": "win"}[result],
             "first_player": first_player,
@@ -64,15 +84,6 @@ def prepare_battle_match(games: list[dict]) -> dict:
 
     results = [game["player1_result"] for game in normalized_games]
     match_result, player_score, opponent_score = calculate_series_result(results)
-    if player_score >= 2 or opponent_score >= 2:
-        decisive_game = next(
-            index
-            for index in range(len(results))
-            if results[:index + 1].count("win") >= 2
-            or results[:index + 1].count("lose") >= 2
-        )
-        if decisive_game != len(normalized_games) - 1:
-            raise ValueError("シリーズ決着後のゲームは登録できません。")
 
     return {
         "match_result": match_result,
@@ -150,25 +161,58 @@ def create_battle_match(
         WHERE battle_message_id = ?
     """, (battle_message_id,)).fetchone()[0]
 
+    battle_cols = {
+        row[1] for row in conn.execute("PRAGMA table_info(battles)").fetchall()
+    }
+    has_end_cols = {
+        "player1_end_pokemon_id",
+        "player2_end_pokemon_id",
+    }.issubset(battle_cols)
+
     for game_number, game in enumerate(normalized_games, start=1):
-        conn.execute("""
-            INSERT INTO battles (
-                battle_message_id, battle_number, player1_id, player2_id,
-                player1_pokemon_id, player2_pokemon_id, first_player,
-                player1_result, player2_result, battle_type, match_id, game_number
-            )
-            VALUES (?, ?, ?, NULL, ?, ?, ?, ?, ?, 'challenge', ?, ?)
-        """, (
-            battle_message_id,
-            next_battle_number + game_number - 1,
-            player_id,
-            game["player1_pokemon_id"],
-            game["player2_pokemon_id"],
-            game["first_player"],
-            game["player1_result"],
-            game["player2_result"],
-            match_id,
-            game_number,
-        ))
+        if has_end_cols:
+            conn.execute("""
+                INSERT INTO battles (
+                    battle_message_id, battle_number, player1_id, player2_id,
+                    player1_pokemon_id, player2_pokemon_id,
+                    player1_end_pokemon_id, player2_end_pokemon_id,
+                    first_player, player1_result, player2_result,
+                    battle_type, match_id, game_number
+                )
+                VALUES (?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, ?, 'challenge', ?, ?)
+            """, (
+                battle_message_id,
+                next_battle_number + game_number - 1,
+                player_id,
+                game["player1_pokemon_id"],
+                game["player2_pokemon_id"],
+                game["player1_end_pokemon_id"],
+                game["player2_end_pokemon_id"],
+                game["first_player"],
+                game["player1_result"],
+                game["player2_result"],
+                match_id,
+                game_number,
+            ))
+        else:
+            conn.execute("""
+                INSERT INTO battles (
+                    battle_message_id, battle_number, player1_id, player2_id,
+                    player1_pokemon_id, player2_pokemon_id, first_player,
+                    player1_result, player2_result, battle_type, match_id, game_number
+                )
+                VALUES (?, ?, ?, NULL, ?, ?, ?, ?, ?, 'challenge', ?, ?)
+            """, (
+                battle_message_id,
+                next_battle_number + game_number - 1,
+                player_id,
+                game["player1_pokemon_id"],
+                game["player2_pokemon_id"],
+                game["first_player"],
+                game["player1_result"],
+                game["player2_result"],
+                match_id,
+                game_number,
+            ))
 
     return match_id

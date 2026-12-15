@@ -20,9 +20,9 @@ OUTPUT_DIR = BASE_DIR / "docs" / "data"
 SEASON_ALLOWED_POKEMON_IDS = {
     1: tuple(range(1, 13)),
     2: tuple(range(1, 16)),
-    # Season 3 characters are not finalized yet. Keep the existing roster
-    # available so the season can start collecting battles immediately.
-    3: tuple(range(1, 24))
+    3: tuple(range(1, 24)),
+    # Season 4 roster (existing 1-23 + starter evolutions 24-29).
+    4: tuple(range(1, 30)),
 }
 
 SEASONS_TO_EXPORT = list(SEASON_ALLOWED_POKEMON_IDS.keys()) + ["all"]
@@ -142,6 +142,39 @@ def save_json(filename, data):
 def export_battles(conn):
 
     season_clause, season_params = get_season_filter_sql()
+    battle_cols = {
+        row["name"] for row in conn.execute("PRAGMA table_info(battles)").fetchall()
+    }
+    has_end_cols = {
+        "player1_end_pokemon_id",
+        "player2_end_pokemon_id",
+    }.issubset(battle_cols)
+    end_select = (
+        """
+            COALESCE(b.player1_end_pokemon_id, b.player1_pokemon_id) AS player1_end_pokemon_id,
+            p1e.name AS player1_end_pokemon,
+            COALESCE(b.player2_end_pokemon_id, b.player2_pokemon_id) AS player2_end_pokemon_id,
+            p2e.name AS player2_end_pokemon,
+        """
+        if has_end_cols
+        else """
+            b.player1_pokemon_id AS player1_end_pokemon_id,
+            p1.name AS player1_end_pokemon,
+            b.player2_pokemon_id AS player2_end_pokemon_id,
+            p2.name AS player2_end_pokemon,
+        """
+    )
+    end_joins = (
+        """
+        LEFT JOIN pokemon AS p1e
+            ON COALESCE(b.player1_end_pokemon_id, b.player1_pokemon_id) = p1e.id
+
+        LEFT JOIN pokemon AS p2e
+            ON COALESCE(b.player2_end_pokemon_id, b.player2_pokemon_id) = p2e.id
+        """
+        if has_end_cols
+        else ""
+    )
 
     rows = conn.execute("""
         SELECT
@@ -166,6 +199,8 @@ def export_battles(conn):
             p2.type1 AS player2_type1,
             p2.type2 AS player2_type2,
             p2.weaknesses AS player2_weaknesses,
+
+            {end_select}
 
             b.first_player,
 
@@ -196,6 +231,8 @@ def export_battles(conn):
         JOIN pokemon AS p2
             ON b.player2_pokemon_id = p2.id
 
+        {end_joins}
+
         LEFT JOIN players AS pl1
             ON b.player1_id = pl1.id
 
@@ -209,7 +246,12 @@ def export_battles(conn):
         ORDER BY
             b.battle_message_id,
             b.battle_number
-    """.format(ph=ACTIVE_POKEMON_PLACEHOLDERS, season_clause=season_clause), (
+    """.format(
+        end_select=end_select,
+        end_joins=end_joins,
+        ph=ACTIVE_POKEMON_PLACEHOLDERS,
+        season_clause=season_clause,
+    ), (
         *ACTIVE_POKEMON_IDS,
         *ACTIVE_POKEMON_IDS,
         *season_params
@@ -220,33 +262,43 @@ def export_battles(conn):
 
     for row in rows:
 
+        p1_side = {
+            "id": row["player1_id"],
+            "name": row["player1_name"],
+            "pokemon_id": row["player1_pokemon_id"],
+            "pokemon": row["player1_pokemon"],
+            "type1": row["player1_type1"],
+            "type2": row["player1_type2"],
+            "weaknesses": parse_weaknesses(row["player1_weaknesses"]),
+            "result": row["player1_result"]
+        }
+        if row["player1_end_pokemon_id"] != row["player1_pokemon_id"]:
+            p1_side["end_pokemon_id"] = row["player1_end_pokemon_id"]
+            p1_side["end_pokemon"] = row["player1_end_pokemon"]
+
+        p2_side = {
+            "id": row["player2_id"],
+            "name": row["player2_name"],
+            "pokemon_id": row["player2_pokemon_id"],
+            "pokemon": row["player2_pokemon"],
+            "type1": row["player2_type1"],
+            "type2": row["player2_type2"],
+            "weaknesses": parse_weaknesses(row["player2_weaknesses"]),
+            "result": row["player2_result"]
+        }
+        if row["player2_end_pokemon_id"] != row["player2_pokemon_id"]:
+            p2_side["end_pokemon_id"] = row["player2_end_pokemon_id"]
+            p2_side["end_pokemon"] = row["player2_end_pokemon"]
+
         battle = {
             "id": row["id"],
 
             "battle_message_id": row["battle_message_id"],
             "battle_number": row["battle_number"],
 
-            "player1": {
-                "id": row["player1_id"],
-                "name": row["player1_name"],
-                "pokemon_id": row["player1_pokemon_id"],
-                "pokemon": row["player1_pokemon"],
-                "type1": row["player1_type1"],
-                "type2": row["player1_type2"],
-                "weaknesses": parse_weaknesses(row["player1_weaknesses"]),
-                "result": row["player1_result"]
-            },
+            "player1": p1_side,
 
-            "player2": {
-                "id": row["player2_id"],
-                "name": row["player2_name"],
-                "pokemon_id": row["player2_pokemon_id"],
-                "pokemon": row["player2_pokemon"],
-                "type1": row["player2_type1"],
-                "type2": row["player2_type2"],
-                "weaknesses": parse_weaknesses(row["player2_weaknesses"]),
-                "result": row["player2_result"]
-            },
+            "player2": p2_side,
 
             "first_player": row["first_player"],
             "battle_type": row["battle_type"] or "normal",
@@ -375,6 +427,142 @@ def export_battle_matches(conn):
             "battle_message_id": row["battle_message_id"],
             "games": games,
         })
+
+    # Also include challenge battles registered via /battle (battle_type='challenge', match_id IS NULL)
+    # including 1-game or 2-game battle challenges.
+    battle_cols = {
+        row["name"] for row in conn.execute("PRAGMA table_info(battles)").fetchall()
+    }
+    has_end_cols = {
+        "player1_end_pokemon_id",
+        "player2_end_pokemon_id",
+    }.issubset(battle_cols)
+    end_select = (
+        """
+            COALESCE(b.player1_end_pokemon_id, b.player1_pokemon_id) AS player1_end_pokemon_id,
+            p1e.name AS player1_end_pokemon,
+            COALESCE(b.player2_end_pokemon_id, b.player2_pokemon_id) AS player2_end_pokemon_id,
+            p2e.name AS player2_end_pokemon,
+        """
+        if has_end_cols
+        else """
+            b.player1_pokemon_id AS player1_end_pokemon_id,
+            p1.name AS player1_end_pokemon,
+            b.player2_pokemon_id AS player2_end_pokemon_id,
+            p2.name AS player2_end_pokemon,
+        """
+    )
+    end_joins = (
+        """
+        LEFT JOIN pokemon AS p1e
+            ON COALESCE(b.player1_end_pokemon_id, b.player1_pokemon_id) = p1e.id
+        LEFT JOIN pokemon AS p2e
+            ON COALESCE(b.player2_end_pokemon_id, b.player2_pokemon_id) = p2e.id
+        """
+        if has_end_cols
+        else ""
+    )
+    standalone_season_clause = "" if ACTIVE_SEASON_ID == "all" else "AND bm.season_id = ?"
+    standalone_rows = conn.execute(f"""
+        SELECT
+            b.id, b.battle_message_id, b.battle_number,
+            b.player1_id, b.player2_id,
+            b.player1_pokemon_id, p1.name AS player1_pokemon,
+            p1.type1 AS player1_type1, p1.type2 AS player1_type2,
+            p1.weaknesses AS player1_weaknesses,
+            b.player2_pokemon_id, p2.name AS player2_pokemon,
+            p2.type1 AS player2_type1, p2.type2 AS player2_type2,
+            p2.weaknesses AS player2_weaknesses,
+            {end_select}
+            b.first_player, b.player1_result, b.player2_result,
+            bm.season_id, bm.battle_date,
+            player1.name AS player1_name, player2.name AS player2_name
+        FROM battles AS b
+        JOIN battle_messages AS bm ON bm.id = b.battle_message_id
+        JOIN pokemon AS p1 ON p1.id = b.player1_pokemon_id
+        JOIN pokemon AS p2 ON p2.id = b.player2_pokemon_id
+        {end_joins}
+        LEFT JOIN players AS player1 ON player1.id = b.player1_id
+        LEFT JOIN players AS player2 ON player2.id = b.player2_id
+        WHERE b.match_id IS NULL
+            AND b.battle_type = 'challenge'
+            {standalone_season_clause}
+        ORDER BY b.battle_message_id, b.battle_number
+    """, season_params).fetchall()
+
+    standalone_by_msg = {}
+    for row in standalone_rows:
+        msg_id = row["battle_message_id"]
+        entry = standalone_by_msg.setdefault(msg_id, {
+            "battle_message_id": msg_id,
+            "season_id": row["season_id"],
+            "match_date": row["battle_date"],
+            "player_id": row["player1_id"],
+            "player_name": row["player1_name"],
+            "opponent": row["player2_name"],
+            "games": [],
+        })
+        game_number = len(entry["games"]) + 1
+        p1_side = {
+            "id": row["player1_id"],
+            "name": row["player1_name"],
+            "pokemon_id": row["player1_pokemon_id"],
+            "pokemon": row["player1_pokemon"],
+            "type1": row["player1_type1"],
+            "type2": row["player1_type2"],
+            "weaknesses": parse_weaknesses(row["player1_weaknesses"]),
+            "result": row["player1_result"],
+        }
+        if row["player1_end_pokemon_id"] != row["player1_pokemon_id"]:
+            p1_side["end_pokemon_id"] = row["player1_end_pokemon_id"]
+            p1_side["end_pokemon"] = row["player1_end_pokemon"]
+        p2_side = {
+            "id": row["player2_id"],
+            "name": row["player2_name"],
+            "pokemon_id": row["player2_pokemon_id"],
+            "pokemon": row["player2_pokemon"],
+            "type1": row["player2_type1"],
+            "type2": row["player2_type2"],
+            "weaknesses": parse_weaknesses(row["player2_weaknesses"]),
+            "result": row["player2_result"],
+        }
+        if row["player2_end_pokemon_id"] != row["player2_pokemon_id"]:
+            p2_side["end_pokemon_id"] = row["player2_end_pokemon_id"]
+            p2_side["end_pokemon"] = row["player2_end_pokemon"]
+        entry["games"].append({
+            "id": row["id"],
+            "battle_message_id": msg_id,
+            "battle_number": row["battle_number"],
+            "game_number": game_number,
+            "battle_type": "challenge",
+            "match_id": -msg_id,
+            "season_id": row["season_id"],
+            "player1": p1_side,
+            "player2": p2_side,
+            "first_player": row["first_player"],
+        })
+
+    for msg_id, entry in standalone_by_msg.items():
+        games = entry["games"]
+        result, player_score, opponent_score = calculate_series_result(
+            [g["player1"]["result"] for g in games]
+        )
+        matches.append({
+            "match_id": -msg_id,
+            "match_type": "battle_challenge",
+            "tournament_name": "バトルチャレンジ",
+            "opponent": entry["opponent"],
+            "match_date": entry["match_date"],
+            "match_result": result,
+            "player_score": player_score,
+            "opponent_score": opponent_score,
+            "season_id": entry["season_id"],
+            "player": {"id": entry["player_id"], "name": entry["player_name"]},
+            "battle_message_id": msg_id,
+            "games": games,
+        })
+
+    matches.sort(key=lambda m: (m["match_date"] or "", m["battle_message_id"] or 0), reverse=True)
     save_json("battle_matches.json", {"matches": matches})
     return matches
 
@@ -386,7 +574,7 @@ def export_battle_challenge_stats(conn, matches):
     )
     rows = conn.execute("""
         SELECT
-            b.match_id, b.player1_pokemon_id, b.player2_pokemon_id,
+            b.match_id, b.battle_type, b.player1_pokemon_id, b.player2_pokemon_id,
             b.player1_result, b.player2_result
         FROM battles AS b
         JOIN battle_messages AS bm ON bm.id = b.battle_message_id
@@ -397,7 +585,7 @@ def export_battle_challenge_stats(conn, matches):
             {season_clause}
         UNION ALL
         SELECT
-            b.match_id, b.player1_pokemon_id, b.player2_pokemon_id,
+            b.match_id, b.battle_type, b.player1_pokemon_id, b.player2_pokemon_id,
             b.player1_result, b.player2_result
         FROM battles AS b
         JOIN battle_matches AS m ON m.match_id = b.match_id
@@ -421,8 +609,14 @@ def export_battle_challenge_stats(conn, matches):
             "losses": sum(row["player1_result"] == "lose" for row in game_rows),
         }
 
-    tournament_games = [row for row in rows if row["match_id"] is not None]
-    normal_games = [row for row in rows if row["match_id"] is None]
+    tournament_games = [
+        row for row in rows
+        if row["match_id"] is not None or row["battle_type"] == "challenge"
+    ]
+    normal_games = [
+        row for row in rows
+        if row["match_id"] is None and row["battle_type"] != "challenge"
+    ]
     scopes = {
         "normal": normal_games,
         "battle_challenge": tournament_games,
@@ -1203,6 +1397,168 @@ def export_matchups(conn):
 
 
 # =========================
+# ⑤ 進化統計（終了形態別戦績・進化先分布）
+# =========================
+
+def _fetch_evolution_battle_rows(conn):
+    season_clause, season_params = get_season_filter_sql()
+    battle_cols = {
+        row["name"] for row in conn.execute("PRAGMA table_info(battles)").fetchall()
+    }
+    has_end_cols = {
+        "player1_end_pokemon_id",
+        "player2_end_pokemon_id",
+    }.issubset(battle_cols)
+    p1_end_expr = (
+        "COALESCE(b.player1_end_pokemon_id, b.player1_pokemon_id)"
+        if has_end_cols
+        else "b.player1_pokemon_id"
+    )
+    p2_end_expr = (
+        "COALESCE(b.player2_end_pokemon_id, b.player2_pokemon_id)"
+        if has_end_cols
+        else "b.player2_pokemon_id"
+    )
+
+    pokemon_by_id = {
+        row["id"]: dict(row)
+        for row in conn.execute(
+            "SELECT id, name, type1, type2, weaknesses FROM pokemon"
+        ).fetchall()
+    }
+    rows = conn.execute("""
+        SELECT
+            b.player1_pokemon_id,
+            b.player2_pokemon_id,
+            {p1_end_expr} AS player1_end_pokemon_id,
+            {p2_end_expr} AS player2_end_pokemon_id,
+            b.player1_result,
+            b.player2_result
+        FROM battles AS b
+        JOIN battle_messages AS bm
+            ON b.battle_message_id = bm.id
+        LEFT JOIN battle_matches AS m
+            ON b.match_id = m.match_id
+        WHERE b.player1_pokemon_id IN ({ph})
+            AND b.player2_pokemon_id IN ({ph})
+            {season_clause}
+    """.format(
+        p1_end_expr=p1_end_expr,
+        p2_end_expr=p2_end_expr,
+        ph=ACTIVE_POKEMON_PLACEHOLDERS,
+        season_clause=season_clause,
+    ), (
+        *ACTIVE_POKEMON_IDS,
+        *ACTIVE_POKEMON_IDS,
+        *season_params,
+    )).fetchall()
+    return rows, pokemon_by_id
+
+
+def export_evolution_stats(conn):
+    rows, pokemon_by_id = _fetch_evolution_battle_rows(conn)
+    allowed = set(ACTIVE_POKEMON_IDS)
+    by_end = {}
+
+    for row in rows:
+        for end_id, result in (
+            (row["player1_end_pokemon_id"], row["player1_result"]),
+            (row["player2_end_pokemon_id"], row["player2_result"]),
+        ):
+            if end_id not in allowed or end_id not in pokemon_by_id:
+                continue
+            entry = by_end.setdefault(
+                end_id, {"total_battles": 0, "wins": 0, "losses": 0}
+            )
+            entry["total_battles"] += 1
+            if result == "win":
+                entry["wins"] += 1
+            elif result == "lose":
+                entry["losses"] += 1
+
+    grand_total = sum(entry["total_battles"] for entry in by_end.values())
+    ranked = sorted(
+        by_end.items(),
+        key=lambda item: (-item[1]["total_battles"], item[0]),
+    )
+    pokemon_list = []
+    for pid, st in ranked:
+        total_b = st["total_battles"]
+        pokemon_list.append({
+            "pokemon_id": pid,
+            "pokemon_name": pokemon_by_id[pid]["name"],
+            **pokemon_details(pokemon_by_id[pid]),
+            "total_battles": total_b,
+            "wins": st["wins"],
+            "losses": st["losses"],
+            "win_rate": round(st["wins"] / total_b * 100, 1) if total_b else 0,
+            "usage_rate": round(total_b / grand_total * 100, 1) if grand_total else 0,
+        })
+
+    save_json(
+        "evolution_stats.json",
+        {
+            "total_battles": grand_total,
+            "pokemon": pokemon_list,
+        }
+    )
+
+
+def export_evolution_transitions(conn):
+    rows, pokemon_by_id = _fetch_evolution_battle_rows(conn)
+    allowed = set(ACTIVE_POKEMON_IDS)
+    by_start = {}
+
+    for row in rows:
+        for start_id, end_id, result in (
+            (row["player1_pokemon_id"], row["player1_end_pokemon_id"], row["player1_result"]),
+            (row["player2_pokemon_id"], row["player2_end_pokemon_id"], row["player2_result"]),
+        ):
+            if start_id not in pokemon_by_id or end_id not in allowed or end_id not in pokemon_by_id:
+                continue
+            end_map = by_start.setdefault(start_id, {})
+            entry = end_map.setdefault(end_id, {"battles": 0, "wins": 0, "losses": 0})
+            entry["battles"] += 1
+            if result == "win":
+                entry["wins"] += 1
+            elif result == "lose":
+                entry["losses"] += 1
+
+    transitions = []
+    for start_id, end_map in by_start.items():
+        start_total = sum(e["battles"] for e in end_map.values())
+        end_forms = []
+        for end_id, st in sorted(
+            end_map.items(),
+            key=lambda item: (-item[1]["battles"], item[0]),
+        ):
+            b_cnt = st["battles"]
+            end_forms.append({
+                "end_pokemon_id": end_id,
+                "end_pokemon_name": pokemon_by_id[end_id]["name"],
+                "battles": b_cnt,
+                "wins": st["wins"],
+                "losses": st["losses"],
+                "win_rate": round(st["wins"] / b_cnt * 100, 1) if b_cnt else 0,
+                "rate": round(b_cnt / start_total * 100, 1) if start_total else 0,
+            })
+        transitions.append({
+            "start_pokemon_id": start_id,
+            "start_pokemon_name": pokemon_by_id[start_id]["name"],
+            "total_battles": start_total,
+            "end_forms": end_forms,
+        })
+
+    transitions.sort(key=lambda t: (-t["total_battles"], t["start_pokemon_id"]))
+    save_json(
+        "evolution_transitions.json",
+        {
+            "transitions": transitions,
+        }
+    )
+
+
+# =========================
 # Player一覧
 # （seasonに紐づかないため、season別フォルダではなく
 #  docs/data/ 直下に1つだけ出力する）
@@ -1275,6 +1631,10 @@ def main():
             export_pokemon_stats(conn)
 
             export_matchups(conn)
+
+            export_evolution_stats(conn)
+
+            export_evolution_transitions(conn)
 
             if season_id == "all":
                 shutil.copyfile(

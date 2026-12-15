@@ -15,8 +15,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
+from app.aws_utils import create_boto3_client, scan_all, utc_now_iso  # noqa: E402
 from app.battle_matches import calculate_series_result  # noqa: E402
-from scripts.check_integrity import _scan_table  # noqa: E402
+from app.evolutions import DEFAULT_EVOLUTION_EDGES  # noqa: E402
 
 
 SQLITE_SCHEMA = """
@@ -40,6 +41,12 @@ CREATE TABLE pokemon (
     type1 TEXT NOT NULL,
     type2 TEXT,
     weaknesses TEXT NOT NULL
+);
+CREATE TABLE pokemon_evolutions (
+    from_pokemon_id INTEGER NOT NULL REFERENCES pokemon(id),
+    to_pokemon_id INTEGER NOT NULL REFERENCES pokemon(id),
+    PRIMARY KEY (from_pokemon_id, to_pokemon_id),
+    CHECK (from_pokemon_id != to_pokemon_id)
 );
 CREATE TABLE battle_messages (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -75,6 +82,8 @@ CREATE TABLE battles (
     player2_id INTEGER,
     player1_pokemon_id INTEGER NOT NULL,
     player2_pokemon_id INTEGER NOT NULL,
+    player1_end_pokemon_id INTEGER REFERENCES pokemon(id),
+    player2_end_pokemon_id INTEGER REFERENCES pokemon(id),
     first_player INTEGER,
     player1_result TEXT NOT NULL,
     player2_result TEXT NOT NULL,
@@ -104,16 +113,16 @@ def export_dynamodb_to_sqlite(
     if output_sidecar_path.exists():
         raise FileExistsError(f"Output sidecar JSON already exists: {output_sidecar_path}")
 
-    seasons = sorted(_scan_table(dynamodb_client, f"{table_prefix}Seasons"), key=lambda x: int(x["seasonId"]))
-    players = sorted(_scan_table(dynamodb_client, f"{table_prefix}Players"), key=lambda x: int(x["playerId"]))
-    discord_accounts = _scan_table(dynamodb_client, f"{table_prefix}DiscordAccounts")
-    pokemon = sorted(_scan_table(dynamodb_client, f"{table_prefix}Pokemon"), key=lambda x: int(x["pokemonId"]))
-    messages = sorted(_scan_table(dynamodb_client, f"{table_prefix}BattleMessages"), key=lambda x: int(x["messageId"]))
-    matches = sorted(_scan_table(dynamodb_client, f"{table_prefix}BattleMatches"), key=lambda x: int(x["matchId"]))
-    battles = sorted(_scan_table(dynamodb_client, f"{table_prefix}Battles"), key=lambda x: int(x["battleId"]))
-    reset_requests = _scan_table(dynamodb_client, f"{table_prefix}ResetRequests")
-    reset_history = _scan_table(dynamodb_client, f"{table_prefix}ResetHistory")
-    audit_logs = _scan_table(dynamodb_client, f"{table_prefix}BattleAuditLogs")
+    seasons = sorted(scan_all(dynamodb_client, f"{table_prefix}Seasons"), key=lambda x: int(x["seasonId"]))
+    players = sorted(scan_all(dynamodb_client, f"{table_prefix}Players"), key=lambda x: int(x["playerId"]))
+    discord_accounts = scan_all(dynamodb_client, f"{table_prefix}DiscordAccounts")
+    pokemon = sorted(scan_all(dynamodb_client, f"{table_prefix}Pokemon"), key=lambda x: int(x["pokemonId"]))
+    messages = sorted(scan_all(dynamodb_client, f"{table_prefix}BattleMessages"), key=lambda x: int(x["messageId"]))
+    matches = sorted(scan_all(dynamodb_client, f"{table_prefix}BattleMatches"), key=lambda x: int(x["matchId"]))
+    battles = sorted(scan_all(dynamodb_client, f"{table_prefix}Battles"), key=lambda x: int(x["battleId"]))
+    reset_requests = scan_all(dynamodb_client, f"{table_prefix}ResetRequests")
+    reset_history = scan_all(dynamodb_client, f"{table_prefix}ResetHistory")
+    audit_logs = scan_all(dynamodb_client, f"{table_prefix}BattleAuditLogs")
 
     active_matches = [m for m in matches if not m.get("isDeleted")]
     deleted_matches = [m for m in matches if m.get("isDeleted")]
@@ -176,6 +185,14 @@ def export_dynamodb_to_sqlite(
                 ),
             )
 
+        pokemon_ids_set = {int(pk["pokemonId"]) for pk in pokemon}
+        for src, dst in DEFAULT_EVOLUTION_EDGES:
+            if src in pokemon_ids_set and dst in pokemon_ids_set:
+                conn.execute(
+                    "INSERT OR IGNORE INTO pokemon_evolutions (from_pokemon_id, to_pokemon_id) VALUES (?, ?)",
+                    (src, dst),
+                )
+
         for m in messages:
             conn.execute(
                 """
@@ -219,14 +236,20 @@ def export_dynamodb_to_sqlite(
             )
 
         for b in active_battles:
+            p1_start = int(b["player1PokemonId"])
+            p2_start = int(b["player2PokemonId"])
+            p1_end = int(b["player1EndPokemonId"]) if b.get("player1EndPokemonId") is not None else p1_start
+            p2_end = int(b["player2EndPokemonId"]) if b.get("player2EndPokemonId") is not None else p2_start
             conn.execute(
                 """
                 INSERT INTO battles (
                     id, battle_message_id, battle_number, player1_id, player2_id,
-                    player1_pokemon_id, player2_pokemon_id, first_player,
-                    player1_result, player2_result, battle_type, match_id, game_number
+                    player1_pokemon_id, player2_pokemon_id,
+                    player1_end_pokemon_id, player2_end_pokemon_id,
+                    first_player, player1_result, player2_result,
+                    battle_type, match_id, game_number
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     int(b["battleId"]),
@@ -234,8 +257,10 @@ def export_dynamodb_to_sqlite(
                     int(b["battleNumber"]),
                     int(b["player1Id"]) if b.get("player1Id") is not None else None,
                     int(b["player2Id"]) if b.get("player2Id") is not None else None,
-                    int(b["player1PokemonId"]),
-                    int(b["player2PokemonId"]),
+                    p1_start,
+                    p2_start,
+                    p1_end,
+                    p2_end,
                     int(b["firstPlayer"]) if b.get("firstPlayer") is not None else None,
                     b["player1Result"],
                     b["player2Result"],
@@ -261,7 +286,7 @@ def export_dynamodb_to_sqlite(
         if acc["discordUserId"] != primary_by_player.get(int(acc["playerId"]))
     ]
     sidecar_payload = {
-        "exportedAt": datetime.now(timezone.utc).isoformat(),
+        "exportedAt": utc_now_iso(),
         "tablePrefix": table_prefix,
         "players_meta": players_meta,
         "extra_discord_accounts": extra_discord_accounts,
@@ -343,14 +368,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output-sidecar", type=Path, default=BASE_DIR / f"rollback_sidecar_{ts}.json")
     args = parser.parse_args(argv)
 
-    import boto3
-
-    session = (
-        boto3.Session(profile_name=args.profile, region_name=args.region)
-        if args.profile
-        else boto3.Session(region_name=args.region)
-    )
-    client = session.client("dynamodb")
+    client = create_boto3_client("dynamodb", region_name=args.region, profile_name=args.profile)
     report = export_dynamodb_to_sqlite(client, args.prefix, args.output_db, args.output_sidecar)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0

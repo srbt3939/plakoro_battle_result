@@ -24,7 +24,8 @@
             <select id="season-select">
                 <option value="season_1">シーズン1</option>
                 <option value="season_2">シーズン2</option>
-                <option value="season_3" selected>シーズン3</option>
+                <option value="season_3">シーズン3</option>
+                <option value="season_4" selected>シーズン4</option>
                 <option value="all">全シーズン</option>
             </select>
         </label>
@@ -84,6 +85,18 @@
     </section>
 
     <section class="card">
+        <h2>🧬 終了形態別戦績</h2>
+        <p class="section-note">対戦終了時のポケモン形態を基準に、全開始ポケモンを横断して集計しています（進化なしは開始時のたねポケモンで集計）。</p>
+        <div id="evolution-stats"></div>
+    </section>
+
+    <section class="card">
+        <h2>🔄 進化先分布</h2>
+        <p class="section-note">開始時ポケモンごとの終了形態の内訳と勝率です。</p>
+        <div id="evolution-transitions"></div>
+    </section>
+
+    <section class="card">
         <h2>🔥 対戦成績</h2>
         <div class="matchup-filter">
             <label for="matchup-pokemon">ポケモンを選択</label>
@@ -103,6 +116,7 @@
     </div>
 </footer>
 </main>
+<script src="assets/js/common.js"></script>
 <script src="assets/js/api.js"></script>
 <script src="assets/js/app.js"></script>
 </body>

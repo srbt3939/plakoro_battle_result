@@ -2,54 +2,17 @@ const requestedCharacterId = new URLSearchParams(window.location.search).get("id
 const characterId = /^\d+$/.test(requestedCharacterId || "") ? Number(requestedCharacterId) : null;
 let characterName = "";
 const ASSET_PATH = "../";
-const DATA_VERSION = "aws-v1";
-
-const typeImageNames = {
-    "くさ": "grass",
-    "ほのお": "fire",
-    "みず": "water",
-    "かみなり": "electric",
-    "ちょう": "psychic",
-    "とう": "fighting",
-    "あく": "dark",
-    "はがね": "steel",
-    "ドラゴン": "dragon",
-    "そら": "flying",
-    "むしょく": "normal"
-};
-
-let emojiData = null;
-
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, ch => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;",
-    })[ch]);
-}
-
-function getEmoji(pokemonId) {
-    return emojiData?.pokemon?.find(p => p.id === pokemonId);
-}
 
 function getIdentityHTML(name, pokemonId, className = "") {
-    const emoji = getEmoji(pokemonId);
-    const imageMatch = emoji?.emoji?.match(/<:([^:]+):(\d+)>/);
-    const image = imageMatch
-        ? `<img src="${ASSET_PATH}assets/images/emoji_images/${imageMatch[2]}.webp" alt="${escapeHTML(name)}" class="pokemon-emoji" onerror="this.style.display='none'">`
-        : "";
-    return `<span class="pokemon-name-bold ${className}">${image}<span>${escapeHTML(name)}</span></span>`;
+    return getPokemonIdentityHTML(name, pokemonId, {
+        assetPrefix: ASSET_PATH,
+        asLink: false,
+        className,
+    });
 }
 
 function getTypeHTML(types) {
-    return [...new Set(types.filter(Boolean))].map(type => {
-        const imageName = typeImageNames[type];
-        return imageName
-            ? `<span class="type-item"><img src="${ASSET_PATH}assets/images/type_images/${imageName}.webp" alt="${type}" class="type-emoji" onerror="this.style.display='none'"></span>`
-            : "";
-    }).join("");
+    return getTypeImagesHTML(types, { assetPrefix: ASSET_PATH, wrapItem: true });
 }
 
 function getPokemonDisplayHTML(pokemon) {
@@ -58,14 +21,6 @@ function getPokemonDisplayHTML(pokemon) {
     return `${getIdentityHTML(pokemon.name, pokemon.id)}`
         + `${typeHTML ? `<span class="pokemon-meta">${typeHTML}</span>` : ""}`
         + `${weaknessHTML ? `<span class="pokemon-meta"><span class="pokemon-meta-label">弱点：</span>${weaknessHTML}</span>` : ""}`;
-}
-
-function formatRate(wins, battles) {
-    return battles ? (wins / battles * 100).toFixed(1) : "0.0";
-}
-
-function formatPercentage(value) {
-    return Number(value || 0).toFixed(1);
 }
 
 function setCharacterNames() {
@@ -89,22 +44,6 @@ function renderSummary(summary, usageCount) {
         topOpponent ? `${topOpponent.battles}戦` : "-";
     document.getElementById("character-identity").innerHTML =
         getIdentityHTML(characterName, characterId, "detail-pokemon-name");
-}
-
-function renderOrderStats(order) {
-    const groups = [
-        { label: "先攻", data: order.first },
-        { label: "後攻", data: order.second },
-    ];
-    if (order.unknown && order.unknown.battles > 0) {
-        groups.push({ label: "不明", data: order.unknown });
-    }
-    document.getElementById("character-order-stats").innerHTML = groups.map(group => {
-        const b = group.data.battles;
-        const w = group.data.wins;
-        const rate = formatRate(w, b);
-        return `<div class="order-stat"><div class="order-stat-top"><strong>${group.label}</strong><b>${rate}%</b></div><div class="detail-meter"><span style="width:${rate}%"></span></div><span>${b}戦 ${w}勝 ${b - w}敗</span></div>`;
-    }).join("");
 }
 
 function renderPlayerRanking(playerUsage) {
@@ -148,16 +87,43 @@ function renderMatchups(matchups) {
 
 function renderRecentBattles(recentBattles) {
     document.getElementById("character-recent-battles").innerHTML = recentBattles.length ? recentBattles.map(battle => {
-        const isP1 = battle.player1.pokemon_id === characterId;
+        const isP1 = battle.player1.pokemon_id === characterId || battle.player1.end_pokemon_id === characterId;
         const player = isP1 ? battle.player1 : battle.player2;
         const opponent = isP1 ? battle.player2 : battle.player1;
-        const orderLabel = battle.first_player == null
-            ? "不明"
-            : ((isP1 && battle.first_player === 1) || (!isP1 && battle.first_player === 2) ? "先攻" : "後攻");
+        const orderLabel = formatTurnOrder(battle.first_player, isP1);
         const result = player.result === "win" ? "WIN" : "LOSE";
         const resultClass = player.result === "win" ? "is-win" : "is-lose";
-        return `<div class="character-recent-row"><span class="recent-battle-number">第${battle.id}戦</span><span class="recent-result ${resultClass}">${result}</span>${getIdentityHTML(opponent.pokemon, opponent.pokemon_id)}<span class="recent-opponent-type">${getTypeHTML([opponent.type1, opponent.type2])}</span><span class="recent-order">${orderLabel}</span></div>`;
+        const oppName = opponent.end_pokemon || opponent.pokemon;
+        const oppId = opponent.end_pokemon_id || opponent.pokemon_id;
+        return `<div class="character-recent-row"><span class="recent-battle-number">第${battle.id}戦</span><span class="recent-result ${resultClass}">${result}</span>${getIdentityHTML(oppName, oppId)}<span class="recent-opponent-type">${getTypeHTML([opponent.type1, opponent.type2])}</span><span class="recent-order">${orderLabel}</span></div>`;
     }).join("") : "<p>試合データがありません。</p>";
+}
+
+function renderEvolutionTransitions(transition) {
+    const container = document.getElementById("character-evolution-transitions");
+    if (!container) return;
+
+    if (!transition || !transition.end_forms?.length) {
+        container.innerHTML = "<p>対戦データがありません。</p>";
+        return;
+    }
+
+    container.innerHTML = `
+        <div class="evolution-form-list">
+            ${transition.end_forms.map(f => `
+                <div class="evolution-form-row">
+                    <span class="evolution-form-name">
+                        ${getIdentityHTML(f.end_pokemon_name, f.end_pokemon_id)}
+                        ${f.end_pokemon_id === transition.start_pokemon_id ? '<span class="evolution-badge">進化なし</span>' : ""}
+                    </span>
+                    <div class="evolution-bar-track">
+                        <div class="evolution-bar-fill" style="width: ${f.rate}%"></div>
+                    </div>
+                    <span class="evolution-form-meta">${f.battles}戦 (${Number(f.rate).toFixed(1)}%) / ${f.wins}勝${f.losses}敗 (勝率 ${Number(f.win_rate).toFixed(1)}%)</span>
+                </div>
+            `).join("")}
+        </div>
+    `;
 }
 
 async function renderSeason(season) {
@@ -169,7 +135,8 @@ async function renderSeason(season) {
         characterName = data.pokemon.name;
         setCharacterNames();
         renderSummary(data.summary, data.usage_count);
-        renderOrderStats(data.order);
+        document.getElementById("character-order-stats").innerHTML = renderOrderStatsHTML(data.order);
+        renderEvolutionTransitions(data.evolution_transition);
         renderPlayerRanking(data.player_usage);
         renderMatchups(data.matchups);
         renderRecentBattles(data.recent_battles);
@@ -183,11 +150,7 @@ async function main() {
         document.querySelector("main").innerHTML = '<p class="load-error">キャラクターIDが指定されていません。</p>';
         return;
     }
-    const emojiResp = await fetch(`${ASSET_PATH}data/emoji.json?v=${DATA_VERSION}`);
-    if (emojiResp.ok) {
-        emojiData = await emojiResp.json();
-    }
-    await initMemberBar("../");
+    await Promise.all([loadEmojiData(ASSET_PATH), initMemberBar(ASSET_PATH)]);
     const seasonSelect = document.getElementById("season-select");
     await renderSeason(seasonSelect.value);
     seasonSelect.addEventListener("change", () => renderSeason(seasonSelect.value));

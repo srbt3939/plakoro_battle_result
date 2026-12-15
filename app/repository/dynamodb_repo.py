@@ -2,43 +2,31 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
 import hashlib
 import json
 import os
 import secrets
 from typing import Any
 
+from ..aws_utils import (
+    allocate_counter,
+    create_boto3_client,
+    extract_cancellation_reasons,
+    is_conditional_check_failed,
+    is_transaction_canceled,
+    normalize_first_player,
+    query_all,
+    scan_all,
+    utc_now_iso,
+)
 from ..battle_matches import is_battle_challenge_message, prepare_battle_match
-from ..dynamodb_serde import deserialize_item, from_attr, serialize_item, to_attr
+from ..dynamodb_serde import deserialize_item, serialize_item, to_attr
+from ..evolutions import DEFAULT_EVOLUTION_EDGES, validate_battle_pokemon_pair
 from .base import BattleRepository, ConflictError, DuplicateError, NotFoundError
 
 
-def _now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat()
-
-
 def _client_token(request_id: str, attempt: int) -> str:
-    digest = hashlib.sha256(f"{request_id}:{attempt}".encode("utf-8")).hexdigest()
-    return digest[:32]
-
-
-def _extract_cancel_reasons(exc: Exception) -> list[str]:
-    response = getattr(exc, "response", None) or {}
-    reasons = response.get("CancellationReasons") or []
-    return [r.get("Code", "None") for r in reasons]
-
-
-def _is_transaction_canceled(exc: Exception) -> bool:
-    response = getattr(exc, "response", None) or {}
-    code = response.get("Error", {}).get("Code", "")
-    return code == "TransactionCanceledException" or exc.__class__.__name__ == "TransactionCanceledException"
-
-
-def _is_conditional_failed(exc: Exception) -> bool:
-    response = getattr(exc, "response", None) or {}
-    code = response.get("Error", {}).get("Code", "")
-    return code == "ConditionalCheckFailedException" or exc.__class__.__name__ == "ConditionalCheckFailedException"
+    return hashlib.sha256(f"{request_id}:{attempt}".encode("utf-8")).hexdigest()[:32]
 
 
 class DynamoDBBattleRepository(BattleRepository):
@@ -62,36 +50,28 @@ class DynamoDBBattleRepository(BattleRepository):
         self._dynamodb = dynamodb_client
         self._sts = sts_client
         self._region_name = region_name or os.environ.get("AWS_REGION", "ap-northeast-1")
-        self._profile_name = profile_name or os.environ.get("AWS_PROFILE")
+        self._profile_name = profile_name if profile_name is not None else os.environ.get("AWS_PROFILE")
         self._caller_arn: str | None = None
 
     def _client(self) -> Any:
         if self._dynamodb is None:
-            import boto3
-
-            session = (
-                boto3.Session(profile_name=self._profile_name, region_name=self._region_name)
-                if self._profile_name
-                else boto3.Session(region_name=self._region_name)
+            self._dynamodb = create_boto3_client(
+                "dynamodb",
+                region_name=self._region_name,
+                profile_name=self._profile_name,
             )
-            self._dynamodb = session.client("dynamodb")
         return self._dynamodb
 
     def _get_caller_arn(self) -> str:
         if self._caller_arn is not None:
             return self._caller_arn
-        if self._sts is not None:
-            self._caller_arn = self._sts.get_caller_identity().get("Arn", "unknown")
-            return self._caller_arn
         try:
-            import boto3
-
-            session = (
-                boto3.Session(profile_name=self._profile_name, region_name=self._region_name)
-                if self._profile_name
-                else boto3.Session(region_name=self._region_name)
+            sts = self._sts or create_boto3_client(
+                "sts",
+                region_name=self._region_name,
+                profile_name=self._profile_name,
             )
-            self._caller_arn = session.client("sts").get_caller_identity().get("Arn", "unknown")
+            self._caller_arn = sts.get_caller_identity().get("Arn", "unknown")
         except Exception:
             self._caller_arn = "local-dynamodb"
         return self._caller_arn
@@ -99,35 +79,19 @@ class DynamoDBBattleRepository(BattleRepository):
     def table_name(self, logical_name: str) -> str:
         return f"{self.table_prefix}{logical_name}"
 
-    def _allocate_ids(self, counter_name: str, count: int = 1) -> list[int]:
-        resp = self._client().update_item(
-            TableName=self.table_name("Counters"),
-            Key={"counterName": {"S": counter_name}},
-            UpdateExpression="ADD #v :inc",
-            ExpressionAttributeNames={"#v": "value"},
-            ExpressionAttributeValues={":inc": {"N": str(count)}},
-            ReturnValues="UPDATED_NEW",
+    def _get_item(self, logical_name: str, key: dict[str, Any], *, consistent: bool = True) -> dict[str, Any] | None:
+        resp = self._client().get_item(
+            TableName=self.table_name(logical_name),
+            Key=key,
+            ConsistentRead=consistent,
         )
-        end_value = int(from_attr(resp["Attributes"]["value"]))
-        start_value = end_value - count + 1
-        return list(range(start_value, end_value + 1))
+        return deserialize_item(resp.get("Item"))
 
-    def _scan_all(self, logical_name: str) -> list[dict]:
-        client = self._client()
-        table = self.table_name(logical_name)
-        items: list[dict] = []
-        kwargs: dict[str, Any] = {"TableName": table}
-        while True:
-            resp = client.scan(**kwargs)
-            for raw in resp.get("Items", []):
-                parsed = deserialize_item(raw)
-                if parsed is not None:
-                    items.append(parsed)
-            last_key = resp.get("LastEvaluatedKey")
-            if not last_key:
-                break
-            kwargs["ExclusiveStartKey"] = last_key
-        return items
+    def _allocate_ids(self, counter_name: str, count: int = 1) -> list[int]:
+        return allocate_counter(self._client(), self.table_name("Counters"), counter_name, count)
+
+    def _scan_all(self, logical_name: str) -> list[dict[str, Any]]:
+        return scan_all(self._client(), self.table_name(logical_name))
 
     def _query_season_index(
         self,
@@ -136,30 +100,73 @@ class DynamoDBBattleRepository(BattleRepository):
         *,
         descending: bool = True,
         limit: int | None = None,
-    ) -> list[dict]:
-        client = self._client()
-        table = self.table_name(logical_name)
-        items: list[dict] = []
-        kwargs: dict[str, Any] = {
-            "TableName": table,
-            "IndexName": "season-index",
-            "KeyConditionExpression": "seasonId = :sid",
-            "ExpressionAttributeValues": {":sid": {"N": str(season_id)}},
-            "ScanIndexForward": not descending,
-        }
-        while True:
-            resp = client.query(**kwargs)
-            for raw in resp.get("Items", []):
-                parsed = deserialize_item(raw)
-                if parsed is not None:
-                    items.append(parsed)
-                    if limit is not None and len(items) >= limit:
-                        return items
-            last_key = resp.get("LastEvaluatedKey")
-            if not last_key:
-                break
-            kwargs["ExclusiveStartKey"] = last_key
+    ) -> list[dict[str, Any]]:
+        items, _ = query_all(
+            self._client(),
+            self.table_name(logical_name),
+            index_name="season-index",
+            key_condition="seasonId = :sid",
+            attr_values={":sid": {"N": str(season_id)}},
+            scan_index_forward=not descending,
+            limit=limit,
+        )
         return items
+
+    def _season_version_update(
+        self,
+        season_id: int,
+        now: str,
+        *,
+        battle_delta: int = 0,
+        match_delta: int = 0,
+    ) -> dict[str, Any]:
+        add_parts = ["dataVersion :one"]
+        values: dict[str, Any] = {":one": {"N": "1"}, ":now": {"S": now}}
+        if battle_delta:
+            add_parts.append("battleCount :bd")
+            values[":bd"] = {"N": str(battle_delta)}
+        if match_delta:
+            add_parts.append("matchCount :md")
+            values[":md"] = {"N": str(match_delta)}
+        return {
+            "Update": {
+                "TableName": self.table_name("Seasons"),
+                "Key": {"seasonId": {"N": str(int(season_id))}},
+                "UpdateExpression": f"ADD {', '.join(add_parts)} SET dataChangedAt = :now",
+                "ExpressionAttributeValues": values,
+            }
+        }
+
+    def _audit_log_put(
+        self,
+        *,
+        target_key: str,
+        now: str,
+        audit_id: str,
+        action: str,
+        performer: str,
+        reason: str,
+        before: dict[str, Any],
+        after: dict[str, Any],
+    ) -> dict[str, Any]:
+        return {
+            "Put": {
+                "TableName": self.table_name("BattleAuditLogs"),
+                "Item": serialize_item(
+                    {
+                        "targetKey": target_key,
+                        "loggedAt": f"{now}#{audit_id}",
+                        "auditId": audit_id,
+                        "action": action,
+                        "performedBy": performer,
+                        "reason": reason,
+                        "before": before,
+                        "after": after,
+                    }
+                ),
+                "ConditionExpression": "attribute_not_exists(targetKey) AND attribute_not_exists(loggedAt)",
+            }
+        }
 
     @staticmethod
     def _season_to_snake(item: dict) -> dict:
@@ -175,14 +182,13 @@ class DynamoDBBattleRepository(BattleRepository):
 
     @staticmethod
     def _pokemon_to_snake(item: dict) -> dict:
-        weaknesses = item.get("weaknesses", [])
         return {
             "id": item["pokemonId"],
             "name": item["name"],
             "emoji_id": item.get("emojiId"),
             "type1": item.get("type1"),
             "type2": item.get("type2"),
-            "weaknesses": json.dumps(weaknesses, ensure_ascii=False),
+            "weaknesses": json.dumps(item.get("weaknesses", []), ensure_ascii=False),
         }
 
     @staticmethod
@@ -215,22 +221,27 @@ class DynamoDBBattleRepository(BattleRepository):
         }
 
     def list_seasons(self) -> list[dict]:
-        items = self._scan_all("Seasons")
-        items.sort(key=lambda x: x["seasonId"])
+        items = sorted(self._scan_all("Seasons"), key=lambda x: x["seasonId"])
         return [self._season_to_snake(item) for item in items]
 
     def list_pokemon(self) -> list[dict]:
-        items = self._scan_all("Pokemon")
-        items.sort(key=lambda x: x["pokemonId"])
+        items = sorted(self._scan_all("Pokemon"), key=lambda x: x["pokemonId"])
         return [self._pokemon_to_snake(item) for item in items]
+
+    def list_evolutions(self) -> list[dict]:
+        pokemon_ids = {int(p["id"]) for p in self.list_pokemon()}
+        return [
+            {"from_pokemon_id": src, "to_pokemon_id": dst}
+            for src, dst in DEFAULT_EVOLUTION_EDGES
+            if src in pokemon_ids and dst in pokemon_ids
+        ]
 
     def list_players(self, order: str = "id", include_accounts: bool = False) -> list[dict]:
         items = self._scan_all("Players")
         accounts_by_player: dict[int, list[dict]] = {}
         if include_accounts:
             for acc in self._scan_all("DiscordAccounts"):
-                pid = acc["playerId"]
-                accounts_by_player.setdefault(pid, []).append(
+                accounts_by_player.setdefault(acc["playerId"], []).append(
                     {
                         "discord_user_id": acc["discordUserId"],
                         "label": acc.get("label"),
@@ -253,17 +264,11 @@ class DynamoDBBattleRepository(BattleRepository):
             for item in items
         ]
 
-    def list_messages(
-        self,
-        limit: int | None = None,
-        challenge_only: bool = False,
-    ) -> list[dict]:
-        seasons = self._scan_all("Seasons")
-        season_ids = sorted((s["seasonId"] for s in seasons), reverse=True)
+    def list_messages(self, limit: int | None = None, challenge_only: bool = False) -> list[dict]:
+        season_ids = sorted((s["seasonId"] for s in self._scan_all("Seasons")), reverse=True)
         merged: list[dict] = []
         for sid in season_ids:
-            season_items = self._query_season_index("BattleMessages", sid, descending=True)
-            for item in season_items:
+            for item in self._query_season_index("BattleMessages", sid, descending=True):
                 if challenge_only and not item.get("isBattleChallenge"):
                     continue
                 merged.append(item)
@@ -273,12 +278,7 @@ class DynamoDBBattleRepository(BattleRepository):
         return [self._message_to_snake(item) for item in merged]
 
     def get_message(self, message_id: int) -> dict | None:
-        resp = self._client().get_item(
-            TableName=self.table_name("BattleMessages"),
-            Key={"messageId": {"N": str(int(message_id))}},
-            ConsistentRead=True,
-        )
-        item = deserialize_item(resp.get("Item"))
+        item = self._get_item("BattleMessages", {"messageId": {"N": str(int(message_id))}})
         return self._message_to_snake(item) if item is not None else None
 
     def get_latest_message(self) -> dict | None:
@@ -286,12 +286,7 @@ class DynamoDBBattleRepository(BattleRepository):
         return messages[0] if messages else None
 
     def get_battle(self, battle_id: int) -> dict | None:
-        resp = self._client().get_item(
-            TableName=self.table_name("Battles"),
-            Key={"battleId": {"N": str(int(battle_id))}},
-            ConsistentRead=True,
-        )
-        item = deserialize_item(resp.get("Item"))
+        item = self._get_item("Battles", {"battleId": {"N": str(int(battle_id))}})
         if item is None or item.get("isDeleted"):
             return None
         pokemon_map = {p["id"]: p["name"] for p in self.list_pokemon()}
@@ -317,12 +312,7 @@ class DynamoDBBattleRepository(BattleRepository):
         }
 
     def get_match(self, match_id: int) -> dict | None:
-        resp = self._client().get_item(
-            TableName=self.table_name("BattleMatches"),
-            Key={"matchId": {"N": str(int(match_id))}},
-            ConsistentRead=True,
-        )
-        item = deserialize_item(resp.get("Item"))
+        item = self._get_item("BattleMatches", {"matchId": {"N": str(int(match_id))}})
         if item is None or item.get("isDeleted"):
             return None
         pokemon_map = {p["id"]: p["name"] for p in self.list_pokemon()}
@@ -358,12 +348,10 @@ class DynamoDBBattleRepository(BattleRepository):
         limit: int = 50,
         include_ids: list[int] | None = None,
     ) -> list[dict]:
-        seasons = self._scan_all("Seasons")
-        season_ids = sorted((s["seasonId"] for s in seasons), reverse=True)
+        season_ids = sorted((s["seasonId"] for s in self._scan_all("Seasons")), reverse=True)
         by_id: dict[int, dict] = {}
         for sid in season_ids:
-            items = self._query_season_index("Battles", sid, descending=True)
-            for item in items:
+            for item in self._query_season_index("Battles", sid, descending=True):
                 if not item.get("isDeleted"):
                     by_id[item["battleId"]] = item
 
@@ -418,14 +406,14 @@ class DynamoDBBattleRepository(BattleRepository):
         clean_discord_id = (discord_message_id or "").strip()
         if not clean_discord_id:
             raise ValueError("Discord Message IDを入力してください。")
-        ts = created_at or _now_iso()
+        ts = created_at or utc_now_iso()
         message_id = self._allocate_ids("messageId", 1)[0]
         msg_item: dict[str, Any] = {
             "messageId": message_id,
             "discordMessageId": clean_discord_id,
             "seasonId": int(season_id),
             "battleDate": (battle_date or "").strip() or None,
-            "rawContent": raw_content if raw_content else None,
+            "rawContent": raw_content or None,
             "createdAt": ts,
             "lastBattleNumber": 0,
         }
@@ -439,10 +427,7 @@ class DynamoDBBattleRepository(BattleRepository):
                         "Put": {
                             "TableName": self.table_name("DiscordMessages"),
                             "Item": serialize_item(
-                                {
-                                    "discordMessageId": clean_discord_id,
-                                    "messageId": message_id,
-                                }
+                                {"discordMessageId": clean_discord_id, "messageId": message_id}
                             ),
                             "ConditionExpression": "attribute_not_exists(discordMessageId)",
                         }
@@ -458,8 +443,8 @@ class DynamoDBBattleRepository(BattleRepository):
             )
             return message_id
         except Exception as exc:
-            if _is_transaction_canceled(exc):
-                reasons = _extract_cancel_reasons(exc)
+            if is_transaction_canceled(exc):
+                reasons = extract_cancellation_reasons(exc)
                 if reasons and reasons[0] == "ConditionalCheckFailed":
                     raise DuplicateError("このDiscordメッセージIDはすでに登録されています。") from exc
             raise
@@ -472,7 +457,7 @@ class DynamoDBBattleRepository(BattleRepository):
         rows: list[dict],
         request_id: str | None = None,
     ) -> list[int]:
-        if len(rows) == 0:
+        if not rows:
             raise ValueError("少なくとも1試合を入力してください。")
         if len(rows) > 90:
             raise ValueError("1回に登録できる通常対戦は最大90件です。")
@@ -480,16 +465,33 @@ class DynamoDBBattleRepository(BattleRepository):
         req_id = (request_id or "").strip() or secrets.token_hex(16)
         n_rows = len(rows)
 
+        all_pokemon_ids = {int(p["id"]) for p in self.list_pokemon()}
+        edges = [
+            (src, dst)
+            for src, dst in DEFAULT_EVOLUTION_EDGES
+            if src in all_pokemon_ids and dst in all_pokemon_ids
+        ]
+        if all_pokemon_ids:
+            for row in rows:
+                p1_start = int(row["player1_pokemon_id"])
+                p2_start = int(row["player2_pokemon_id"])
+                p1_end = (
+                    int(row["player1_end_pokemon_id"])
+                    if row.get("player1_end_pokemon_id") not in (None, "")
+                    else p1_start
+                )
+                p2_end = (
+                    int(row["player2_end_pokemon_id"])
+                    if row.get("player2_end_pokemon_id") not in (None, "")
+                    else p2_start
+                )
+                validate_battle_pokemon_pair(p1_start, p1_end, all_pokemon_ids, edges)
+                validate_battle_pokemon_pair(p2_start, p2_end, all_pokemon_ids, edges)
+
         for attempt in range(1, 4):
-            resp = self._client().get_item(
-                TableName=self.table_name("BattleMessages"),
-                Key={"messageId": {"N": str(int(message_id))}},
-                ConsistentRead=True,
-            )
-            msg = deserialize_item(resp.get("Item"))
+            msg = self._get_item("BattleMessages", {"messageId": {"N": str(int(message_id))}})
             if msg is None:
                 raise NotFoundError("指定されたメッセージが存在しません。")
-
             if msg.get("lastRequestId") == req_id and msg.get("lastRequestBattleIds"):
                 return [int(x) for x in msg["lastRequestBattleIds"]]
 
@@ -497,7 +499,7 @@ class DynamoDBBattleRepository(BattleRepository):
             season_id = int(msg["seasonId"])
             battle_date = msg.get("battleDate")
             battle_ids = self._allocate_ids("battleId", n_rows)
-            now = _now_iso()
+            now = utc_now_iso()
 
             transact_items: list[dict[str, Any]] = [
                 {
@@ -521,42 +523,36 @@ class DynamoDBBattleRepository(BattleRepository):
                         },
                     }
                 },
-                {
-                    "Update": {
-                        "TableName": self.table_name("Seasons"),
-                        "Key": {"seasonId": {"N": str(season_id)}},
-                        "UpdateExpression": (
-                            "ADD dataVersion :one, battleCount :n "
-                            "SET dataChangedAt = :now"
-                        ),
-                        "ExpressionAttributeValues": {
-                            ":one": {"N": "1"},
-                            ":n": {"N": str(n_rows)},
-                            ":now": {"S": now},
-                        },
-                    }
-                },
+                self._season_version_update(season_id, now, battle_delta=n_rows),
             ]
 
             for offset, (bid, row) in enumerate(zip(battle_ids, rows), start=1):
                 p1_result = row["player1_result"]
-                p2_result = {"win": "lose", "lose": "win"}[p1_result]
-                first_player = row.get("first_player")
-                if first_player == "":
-                    first_player = None
-                elif first_player is not None:
-                    first_player = int(first_player)
-                battle_item: dict[str, Any] = {
+                p1_start = int(row["player1_pokemon_id"])
+                p2_start = int(row["player2_pokemon_id"])
+                p1_end = (
+                    int(row["player1_end_pokemon_id"])
+                    if row.get("player1_end_pokemon_id") not in (None, "")
+                    else p1_start
+                )
+                p2_end = (
+                    int(row["player2_end_pokemon_id"])
+                    if row.get("player2_end_pokemon_id") not in (None, "")
+                    else p2_start
+                )
+                battle_item = {
                     "battleId": bid,
                     "messageId": int(message_id),
                     "battleNumber": k + offset,
                     "player1Id": int(player1_id) if player1_id is not None else None,
                     "player2Id": int(player2_id) if player2_id is not None else None,
-                    "player1PokemonId": int(row["player1_pokemon_id"]),
-                    "player2PokemonId": int(row["player2_pokemon_id"]),
-                    "firstPlayer": first_player,
+                    "player1PokemonId": p1_start,
+                    "player2PokemonId": p2_start,
+                    "player1EndPokemonId": p1_end,
+                    "player2EndPokemonId": p2_end,
+                    "firstPlayer": normalize_first_player(row.get("first_player")),
                     "player1Result": p1_result,
-                    "player2Result": p2_result,
+                    "player2Result": {"win": "lose", "lose": "win"}[p1_result],
                     "battleType": row.get("battle_type") or "normal",
                     "seasonId": season_id,
                     "battleDate": battle_date,
@@ -571,21 +567,15 @@ class DynamoDBBattleRepository(BattleRepository):
                     }
                 )
 
-            token = _client_token(req_id, attempt)
             try:
                 self._client().transact_write_items(
                     TransactItems=transact_items,
-                    ClientRequestToken=token,
+                    ClientRequestToken=_client_token(req_id, attempt),
                 )
                 return battle_ids
             except Exception as exc:
-                if _is_transaction_canceled(exc):
-                    check_resp = self._client().get_item(
-                        TableName=self.table_name("BattleMessages"),
-                        Key={"messageId": {"N": str(int(message_id))}},
-                        ConsistentRead=True,
-                    )
-                    refreshed = deserialize_item(check_resp.get("Item"))
+                if is_transaction_canceled(exc):
+                    refreshed = self._get_item("BattleMessages", {"messageId": {"N": str(int(message_id))}})
                     if (
                         refreshed is not None
                         and refreshed.get("lastRequestId") == req_id
@@ -608,12 +598,7 @@ class DynamoDBBattleRepository(BattleRepository):
         player_id: int | None,
         games: list[dict],
     ) -> int:
-        resp = self._client().get_item(
-            TableName=self.table_name("BattleMessages"),
-            Key={"messageId": {"N": str(int(battle_message_id))}},
-            ConsistentRead=True,
-        )
-        msg = deserialize_item(resp.get("Item"))
+        msg = self._get_item("BattleMessages", {"messageId": {"N": str(int(battle_message_id))}})
         if msg is None:
             raise NotFoundError("指定されたメッセージが存在しません。")
         if msg.get("matchId") is not None:
@@ -621,10 +606,30 @@ class DynamoDBBattleRepository(BattleRepository):
 
         prepared = prepare_battle_match(games)
         normalized_games = prepared["games"]
+        all_pokemon_ids = {int(p["id"]) for p in self.list_pokemon()}
+        edges = [
+            (src, dst)
+            for src, dst in DEFAULT_EVOLUTION_EDGES
+            if src in all_pokemon_ids and dst in all_pokemon_ids
+        ]
+        if all_pokemon_ids:
+            for game in normalized_games:
+                validate_battle_pokemon_pair(
+                    game["player1_pokemon_id"],
+                    game["player1_end_pokemon_id"],
+                    all_pokemon_ids,
+                    edges,
+                )
+                validate_battle_pokemon_pair(
+                    game["player2_pokemon_id"],
+                    game["player2_end_pokemon_id"],
+                    all_pokemon_ids,
+                    edges,
+                )
         k = int(msg.get("lastBattleNumber", 0))
         match_id = self._allocate_ids("matchId", 1)[0]
         battle_ids = self._allocate_ids("battleId", len(normalized_games))
-        now = _now_iso()
+        now = utc_now_iso()
 
         embedded_games: list[dict[str, Any]] = []
         battle_puts: list[dict[str, Any]] = []
@@ -634,39 +639,44 @@ class DynamoDBBattleRepository(BattleRepository):
                 "gameNumber": game_number,
                 "player1PokemonId": game["player1_pokemon_id"],
                 "player2PokemonId": game["player2_pokemon_id"],
+                "player1EndPokemonId": game["player1_end_pokemon_id"],
+                "player2EndPokemonId": game["player2_end_pokemon_id"],
                 "player1Result": game["player1_result"],
             }
             if game["first_player"] is not None:
                 embedded["firstPlayer"] = game["first_player"]
             embedded_games.append(embedded)
 
-            battle_item: dict[str, Any] = {
-                "battleId": bid,
-                "messageId": int(battle_message_id),
-                "battleNumber": k + game_number,
-                "player1Id": int(player_id) if player_id is not None else None,
-                "player1PokemonId": game["player1_pokemon_id"],
-                "player2PokemonId": game["player2_pokemon_id"],
-                "firstPlayer": game["first_player"],
-                "player1Result": game["player1_result"],
-                "player2Result": game["player2_result"],
-                "battleType": "challenge",
-                "matchId": match_id,
-                "gameNumber": game_number,
-                "seasonId": int(season_id),
-                "battleDate": match_date,
-            }
             battle_puts.append(
                 {
                     "Put": {
                         "TableName": self.table_name("Battles"),
-                        "Item": serialize_item(battle_item),
+                        "Item": serialize_item(
+                            {
+                                "battleId": bid,
+                                "messageId": int(battle_message_id),
+                                "battleNumber": k + game_number,
+                                "player1Id": int(player_id) if player_id is not None else None,
+                                "player1PokemonId": game["player1_pokemon_id"],
+                                "player2PokemonId": game["player2_pokemon_id"],
+                                "player1EndPokemonId": game["player1_end_pokemon_id"],
+                                "player2EndPokemonId": game["player2_end_pokemon_id"],
+                                "firstPlayer": game["first_player"],
+                                "player1Result": game["player1_result"],
+                                "player2Result": game["player2_result"],
+                                "battleType": "challenge",
+                                "matchId": match_id,
+                                "gameNumber": game_number,
+                                "seasonId": int(season_id),
+                                "battleDate": match_date,
+                            }
+                        ),
                         "ConditionExpression": "attribute_not_exists(battleId)",
                     }
                 }
             )
 
-        match_item: dict[str, Any] = {
+        match_item = {
             "matchId": match_id,
             "matchType": "battle_challenge",
             "tournamentName": (tournament_name or "").strip() or None,
@@ -704,34 +714,20 @@ class DynamoDBBattleRepository(BattleRepository):
                 }
             },
             *battle_puts,
-            {
-                "Update": {
-                    "TableName": self.table_name("Seasons"),
-                    "Key": {"seasonId": {"N": str(int(season_id))}},
-                    "UpdateExpression": (
-                        "ADD dataVersion :one, battleCount :g, matchCount :one "
-                        "SET dataChangedAt = :now"
-                    ),
-                    "ExpressionAttributeValues": {
-                        ":one": {"N": "1"},
-                        ":g": {"N": str(len(normalized_games))},
-                        ":now": {"S": now},
-                    },
-                }
-            },
+            self._season_version_update(
+                int(season_id),
+                now,
+                battle_delta=len(normalized_games),
+                match_delta=1,
+            ),
         ]
 
         try:
             self._client().transact_write_items(TransactItems=transact_items)
             return match_id
         except Exception as exc:
-            if _is_transaction_canceled(exc):
-                check_resp = self._client().get_item(
-                    TableName=self.table_name("BattleMessages"),
-                    Key={"messageId": {"N": str(int(battle_message_id))}},
-                    ConsistentRead=True,
-                )
-                refreshed = deserialize_item(check_resp.get("Item"))
+            if is_transaction_canceled(exc):
+                refreshed = self._get_item("BattleMessages", {"messageId": {"N": str(int(battle_message_id))}})
                 if refreshed is not None and refreshed.get("matchId") is not None:
                     raise DuplicateError("このメッセージの大会対戦は登録済みです。") from exc
                 raise ConflictError("他の操作と競合しました。再読み込みしてください。") from exc
@@ -747,7 +743,7 @@ class DynamoDBBattleRepository(BattleRepository):
         clean_name = (name or "").strip()
         if not clean_discord_id or not clean_name:
             raise ValueError("Discord User IDとプレイヤー名を入力してください。")
-        ts = created_at or _now_iso()
+        ts = created_at or utc_now_iso()
         player_id = self._allocate_ids("playerId", 1)[0]
 
         try:
@@ -757,11 +753,7 @@ class DynamoDBBattleRepository(BattleRepository):
                         "Put": {
                             "TableName": self.table_name("DiscordAccounts"),
                             "Item": serialize_item(
-                                {
-                                    "discordUserId": clean_discord_id,
-                                    "playerId": player_id,
-                                    "createdAt": ts,
-                                }
+                                {"discordUserId": clean_discord_id, "playerId": player_id, "createdAt": ts}
                             ),
                             "ConditionExpression": "attribute_not_exists(discordUserId)",
                         }
@@ -794,8 +786,8 @@ class DynamoDBBattleRepository(BattleRepository):
             )
             return player_id
         except Exception as exc:
-            if _is_transaction_canceled(exc):
-                reasons = _extract_cancel_reasons(exc)
+            if is_transaction_canceled(exc):
+                reasons = extract_cancellation_reasons(exc)
                 if reasons and reasons[0] == "ConditionalCheckFailed":
                     raise DuplicateError("このDiscord User IDはすでに登録されています。") from exc
             raise
@@ -809,30 +801,24 @@ class DynamoDBBattleRepository(BattleRepository):
         clean_discord_id = (discord_user_id or "").strip()
         if not clean_discord_id:
             raise ValueError("Discord User IDを入力してください。")
-
-        resp = self._client().get_item(
-            TableName=self.table_name("Players"),
-            Key={"playerId": {"N": str(int(player_id))}},
-            ConsistentRead=True,
-        )
-        player = deserialize_item(resp.get("Item"))
-        if player is None:
+        if self._get_item("Players", {"playerId": {"N": str(int(player_id))}}) is None:
             raise NotFoundError("指定されたプレイヤーが存在しません。")
 
-        item: dict[str, Any] = {
-            "discordUserId": clean_discord_id,
-            "playerId": int(player_id),
-            "createdAt": _now_iso(),
-            "label": (label or "").strip() or None,
-        }
         try:
             self._client().put_item(
                 TableName=self.table_name("DiscordAccounts"),
-                Item=serialize_item(item),
+                Item=serialize_item(
+                    {
+                        "discordUserId": clean_discord_id,
+                        "playerId": int(player_id),
+                        "createdAt": utc_now_iso(),
+                        "label": (label or "").strip() or None,
+                    }
+                ),
                 ConditionExpression="attribute_not_exists(discordUserId)",
             )
         except Exception as exc:
-            if _is_conditional_failed(exc):
+            if is_conditional_check_failed(exc):
                 raise DuplicateError("このDiscord User IDはすでに他のプレイヤーに紐づいています。") from exc
             raise
 
@@ -840,13 +826,7 @@ class DynamoDBBattleRepository(BattleRepository):
         clean_reason = (reason or "").strip()
         if not clean_reason:
             raise ValueError("削除理由を入力してください。")
-
-        resp = self._client().get_item(
-            TableName=self.table_name("Battles"),
-            Key={"battleId": {"N": str(int(battle_id))}},
-            ConsistentRead=True,
-        )
-        battle = deserialize_item(resp.get("Item"))
+        battle = self._get_item("Battles", {"battleId": {"N": str(int(battle_id))}})
         if battle is None or battle.get("isDeleted"):
             raise NotFoundError("指定された対戦が見つからないか、すでに削除されています。")
         if battle.get("matchId") is not None:
@@ -854,20 +834,8 @@ class DynamoDBBattleRepository(BattleRepository):
                 "大会対戦（BO3）の個別ゲームは単独で削除できません。シリーズ単位で削除してください。"
             )
 
-        now = _now_iso()
+        now = utc_now_iso()
         audit_id = secrets.token_hex(4)
-        after_snapshot = {**battle, "isDeleted": True}
-        audit_item = {
-            "targetKey": f"battle#{int(battle_id)}",
-            "loggedAt": f"{now}#{audit_id}",
-            "auditId": audit_id,
-            "action": "delete",
-            "performedBy": self._get_caller_arn(),
-            "reason": clean_reason,
-            "before": battle,
-            "after": after_snapshot,
-        }
-
         try:
             self._client().transact_write_items(
                 TransactItems=[
@@ -877,34 +845,24 @@ class DynamoDBBattleRepository(BattleRepository):
                             "Key": {"battleId": {"N": str(int(battle_id))}},
                             "UpdateExpression": "SET isDeleted = :t",
                             "ConditionExpression": "attribute_not_exists(isDeleted) OR isDeleted = :f",
-                            "ExpressionAttributeValues": {
-                                ":t": {"BOOL": True},
-                                ":f": {"BOOL": False},
-                            },
+                            "ExpressionAttributeValues": {":t": {"BOOL": True}, ":f": {"BOOL": False}},
                         }
                     },
-                    {
-                        "Put": {
-                            "TableName": self.table_name("BattleAuditLogs"),
-                            "Item": serialize_item(audit_item),
-                            "ConditionExpression": "attribute_not_exists(targetKey) AND attribute_not_exists(loggedAt)",
-                        }
-                    },
-                    {
-                        "Update": {
-                            "TableName": self.table_name("Seasons"),
-                            "Key": {"seasonId": {"N": str(int(battle["seasonId"]))}},
-                            "UpdateExpression": "ADD dataVersion :one SET dataChangedAt = :now",
-                            "ExpressionAttributeValues": {
-                                ":one": {"N": "1"},
-                                ":now": {"S": now},
-                            },
-                        }
-                    },
+                    self._audit_log_put(
+                        target_key=f"battle#{int(battle_id)}",
+                        now=now,
+                        audit_id=audit_id,
+                        action="delete",
+                        performer=self._get_caller_arn(),
+                        reason=clean_reason,
+                        before=battle,
+                        after={**battle, "isDeleted": True},
+                    ),
+                    self._season_version_update(int(battle["seasonId"]), now),
                 ]
             )
         except Exception as exc:
-            if _is_transaction_canceled(exc):
+            if is_transaction_canceled(exc):
                 raise NotFoundError("指定された対戦はすでに削除されています。") from exc
             raise
 
@@ -912,29 +870,20 @@ class DynamoDBBattleRepository(BattleRepository):
         clean_reason = (reason or "").strip()
         if not clean_reason:
             raise ValueError("削除理由を入力してください。")
-
-        resp = self._client().get_item(
-            TableName=self.table_name("BattleMatches"),
-            Key={"matchId": {"N": str(int(match_id))}},
-            ConsistentRead=True,
-        )
-        match_item = deserialize_item(resp.get("Item"))
+        match_item = self._get_item("BattleMatches", {"matchId": {"N": str(int(match_id))}})
         if match_item is None or match_item.get("isDeleted"):
             raise NotFoundError("指定された大会対戦が見つからないか、すでに削除されています。")
 
-        game_ids = [int(g["battleId"]) for g in match_item.get("games", [])]
-        game_items: list[dict[str, Any]] = []
-        for gid in game_ids:
-            gresp = self._client().get_item(
-                TableName=self.table_name("Battles"),
-                Key={"battleId": {"N": str(gid)}},
-                ConsistentRead=True,
+        game_items = [
+            g
+            for g in (
+                self._get_item("Battles", {"battleId": {"N": str(int(emb["battleId"]))}})
+                for emb in match_item.get("games", [])
             )
-            gparsed = deserialize_item(gresp.get("Item"))
-            if gparsed is not None:
-                game_items.append(gparsed)
+            if g is not None
+        ]
 
-        now = _now_iso()
+        now = utc_now_iso()
         audit_id = secrets.token_hex(4)
         performer = self._get_caller_arn()
 
@@ -945,10 +894,7 @@ class DynamoDBBattleRepository(BattleRepository):
                     "Key": {"matchId": {"N": str(int(match_id))}},
                     "UpdateExpression": "SET isDeleted = :t",
                     "ConditionExpression": "attribute_not_exists(isDeleted) OR isDeleted = :f",
-                    "ExpressionAttributeValues": {
-                        ":t": {"BOOL": True},
-                        ":f": {"BOOL": False},
-                    },
+                    "ExpressionAttributeValues": {":t": {"BOOL": True}, ":f": {"BOOL": False}},
                 }
             },
             {
@@ -960,35 +906,17 @@ class DynamoDBBattleRepository(BattleRepository):
                     "ExpressionAttributeValues": {":mid": {"N": str(int(match_id))}},
                 }
             },
-            {
-                "Put": {
-                    "TableName": self.table_name("BattleAuditLogs"),
-                    "Item": serialize_item(
-                        {
-                            "targetKey": f"match#{int(match_id)}",
-                            "loggedAt": f"{now}#{audit_id}",
-                            "auditId": audit_id,
-                            "action": "delete",
-                            "performedBy": performer,
-                            "reason": clean_reason,
-                            "before": match_item,
-                            "after": {**match_item, "isDeleted": True},
-                        }
-                    ),
-                    "ConditionExpression": "attribute_not_exists(targetKey) AND attribute_not_exists(loggedAt)",
-                }
-            },
-            {
-                "Update": {
-                    "TableName": self.table_name("Seasons"),
-                    "Key": {"seasonId": {"N": str(int(match_item["seasonId"]))}},
-                    "UpdateExpression": "ADD dataVersion :one SET dataChangedAt = :now",
-                    "ExpressionAttributeValues": {
-                        ":one": {"N": "1"},
-                        ":now": {"S": now},
-                    },
-                }
-            },
+            self._audit_log_put(
+                target_key=f"match#{int(match_id)}",
+                now=now,
+                audit_id=audit_id,
+                action="delete",
+                performer=performer,
+                reason=clean_reason,
+                before=match_item,
+                after={**match_item, "isDeleted": True},
+            ),
+            self._season_version_update(int(match_item["seasonId"]), now),
         ]
 
         for gitem in game_items:
@@ -1004,29 +932,21 @@ class DynamoDBBattleRepository(BattleRepository):
                 }
             )
             transact_items.append(
-                {
-                    "Put": {
-                        "TableName": self.table_name("BattleAuditLogs"),
-                        "Item": serialize_item(
-                            {
-                                "targetKey": f"battle#{gid}",
-                                "loggedAt": f"{now}#{audit_id}",
-                                "auditId": audit_id,
-                                "action": "delete",
-                                "performedBy": performer,
-                                "reason": clean_reason,
-                                "before": gitem,
-                                "after": {**gitem, "isDeleted": True},
-                            }
-                        ),
-                        "ConditionExpression": "attribute_not_exists(targetKey) AND attribute_not_exists(loggedAt)",
-                    }
-                }
+                self._audit_log_put(
+                    target_key=f"battle#{gid}",
+                    now=now,
+                    audit_id=audit_id,
+                    action="delete",
+                    performer=performer,
+                    reason=clean_reason,
+                    before=gitem,
+                    after={**gitem, "isDeleted": True},
+                )
             )
 
         try:
             self._client().transact_write_items(TransactItems=transact_items)
         except Exception as exc:
-            if _is_transaction_canceled(exc):
+            if is_transaction_canceled(exc):
                 raise ConflictError("大会対戦の削除で競合が発生しました。再読み込みしてください。") from exc
             raise

@@ -16,28 +16,17 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
+from app.aws_utils import create_boto3_client, scan_all  # noqa: E402
 from app.battle_matches import calculate_series_result  # noqa: E402
-from app.dynamodb_serde import deserialize_item  # noqa: E402
+from app.evolutions import DEFAULT_EVOLUTION_EDGES, validate_battle_pokemon_pair  # noqa: E402
 
-
-def _scan_table(dynamodb_client: Any, table_name: str) -> list[dict[str, Any]]:
-    items: list[dict[str, Any]] = []
-    kwargs: dict[str, Any] = {"TableName": table_name}
-    while True:
-        resp = dynamodb_client.scan(**kwargs)
-        for raw in resp.get("Items", []):
-            parsed = deserialize_item(raw)
-            if parsed is not None:
-                items.append(parsed)
-        if not resp.get("LastEvaluatedKey"):
-            break
-        kwargs["ExclusiveStartKey"] = resp["LastEvaluatedKey"]
-    return items
+_scan_table = scan_all
 
 
 def check_dynamodb_integrity(dynamodb_client: Any, table_prefix: str) -> dict[str, Any]:
     players = _scan_table(dynamodb_client, f"{table_prefix}Players")
     discord_accounts = _scan_table(dynamodb_client, f"{table_prefix}DiscordAccounts")
+    pokemon = _scan_table(dynamodb_client, f"{table_prefix}Pokemon")
     seasons = _scan_table(dynamodb_client, f"{table_prefix}Seasons")
     messages = _scan_table(dynamodb_client, f"{table_prefix}BattleMessages")
     discord_messages = _scan_table(dynamodb_client, f"{table_prefix}DiscordMessages")
@@ -186,6 +175,28 @@ def check_dynamodb_integrity(dynamodb_client: Any, table_prefix: str) -> dict[st
         elif p.get("discordUserId") and p["discordUserId"] not in linked:
             errors.append(f"Player#{pid} primary discordUserId is missing from DiscordAccounts")
 
+    # 10: Evolution path validity on active Battles
+    all_pokemon_ids = {int(pk["pokemonId"]) for pk in pokemon}
+    edges = [
+        (src, dst)
+        for src, dst in DEFAULT_EVOLUTION_EDGES
+        if src in all_pokemon_ids and dst in all_pokemon_ids
+    ]
+    if all_pokemon_ids:
+        for b in battles:
+            if b.get("isDeleted"):
+                continue
+            bid = int(b["battleId"])
+            p1_start = int(b["player1PokemonId"])
+            p2_start = int(b["player2PokemonId"])
+            p1_end = int(b["player1EndPokemonId"]) if b.get("player1EndPokemonId") is not None else p1_start
+            p2_end = int(b["player2EndPokemonId"]) if b.get("player2EndPokemonId") is not None else p2_start
+            try:
+                validate_battle_pokemon_pair(p1_start, p1_end, all_pokemon_ids, edges)
+                validate_battle_pokemon_pair(p2_start, p2_end, all_pokemon_ids, edges)
+            except ValueError as exc:
+                errors.append(f"Battle#{bid}: invalid evolution pair ({exc})")
+
     return {
         "ok": len(errors) == 0,
         "counts": {
@@ -207,14 +218,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--profile", default=os.environ.get("AWS_PROFILE"))
     args = parser.parse_args(argv)
 
-    import boto3
-
-    session = (
-        boto3.Session(profile_name=args.profile, region_name=args.region)
-        if args.profile
-        else boto3.Session(region_name=args.region)
-    )
-    client = session.client("dynamodb")
+    client = create_boto3_client("dynamodb", region_name=args.region, profile_name=args.profile)
     result = check_dynamodb_integrity(client, args.prefix)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result["ok"] else 1

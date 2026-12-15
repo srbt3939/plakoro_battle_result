@@ -182,7 +182,7 @@ class BattleChallengeTests(unittest.TestCase):
             )
             self.assertTrue(all(row[2] == games[0][2] for row in games))
 
-    def test_decisive_result_rejects_later_game_without_partial_write(self):
+    def test_three_game_series_after_two_wins_or_losses_can_be_registered(self):
         with tempfile.TemporaryDirectory() as directory:
             db_path = Path(directory) / "test.db"
             create_database(db_path)
@@ -192,17 +192,23 @@ class BattleChallengeTests(unittest.TestCase):
                     data={
                         "message_id": "1",
                         "season_id": "3",
-                        "match_date": "2026-11-10",
+                        "match_date": "2026-11-23",
                         "player_id": "1",
-                        **game_form(1, "win"),
-                        **game_form(2, "win"),
-                        **game_form(3, "lose"),
+                        **game_form(1, "lose"),
+                        **game_form(2, "lose"),
+                        **game_form(3, "win"),
                     },
                 )
-            self.assertEqual(response.status_code, 400)
+            self.assertEqual(response.status_code, 302)
             with sqlite3.connect(db_path) as conn:
-                self.assertEqual(conn.execute("SELECT COUNT(*) FROM battle_matches").fetchone()[0], 0)
-                self.assertEqual(conn.execute("SELECT COUNT(*) FROM battles").fetchone()[0], 0)
+                match = conn.execute(
+                    "SELECT match_result, player_score, opponent_score FROM battle_matches"
+                ).fetchone()
+                games = conn.execute(
+                    "SELECT game_number, player1_result FROM battles ORDER BY game_number"
+                ).fetchall()
+            self.assertEqual(match, ("lose", 1, 2))
+            self.assertEqual(games, [(1, "lose"), (2, "lose"), (3, "win")])
 
     def test_one_game_series_can_be_registered_as_undecided(self):
         with tempfile.TemporaryDirectory() as directory:

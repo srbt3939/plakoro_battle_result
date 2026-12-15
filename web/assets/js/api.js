@@ -12,13 +12,15 @@ class PlakoroApiClientError extends Error {
 }
 
 function escapeApiHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, ch => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[ch]);
+    return typeof escapeHTML === "function"
+        ? escapeHTML(value)
+        : String(value ?? "").replace(/[&<>"']/g, ch => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+        })[ch]);
 }
 
 function renderNotAMemberScreen() {

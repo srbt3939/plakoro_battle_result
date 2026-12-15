@@ -14,6 +14,8 @@ from .lists import (
 from .player import compute_player_detail, compute_player_list
 from .stats import (
     compute_battle_challenge_stats,
+    compute_evolution_stats,
+    compute_evolution_transitions,
     compute_first_player_summary,
     compute_matchups,
     compute_pokemon_stats,
@@ -33,6 +35,8 @@ __all__ = [
     "build_season_cells",
     "compute_battle_challenge_stats",
     "compute_character_detail",
+    "compute_evolution_stats",
+    "compute_evolution_transitions",
     "compute_first_player_summary",
     "compute_matchups",
     "compute_player_detail",
