@@ -1,6 +1,980 @@
 {
     "matches": [
         {
+            "match_id": -441,
+            "match_type": "battle_challenge",
+            "tournament_name": "バトルチャレンジ",
+            "opponent": null,
+            "match_date": "2026-12-06",
+            "match_result": "win",
+            "player_score": 3,
+            "opponent_score": 0,
+            "season_id": 4,
+            "player": {
+                "id": 26,
+                "name": "ちお"
+            },
+            "battle_message_id": 441,
+            "games": [
+                {
+                    "id": 1504,
+                    "battle_message_id": 441,
+                    "battle_number": 1,
+                    "game_number": 1,
+                    "battle_type": "challenge",
+                    "match_id": -441,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 26,
+                        "name": "ちお",
+                        "pokemon_id": 16,
+                        "pokemon": "レックウザ",
+                        "type1": "ドラゴン",
+                        "type2": null,
+                        "weaknesses": [
+                            "ドラゴン"
+                        ],
+                        "result": "win"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 2,
+                        "pokemon": "ヒトカゲ",
+                        "type1": "ほのお",
+                        "type2": null,
+                        "weaknesses": [
+                            "みず"
+                        ],
+                        "result": "lose",
+                        "end_pokemon_id": 27,
+                        "end_pokemon": "リザードン"
+                    },
+                    "first_player": 1
+                },
+                {
+                    "id": 1505,
+                    "battle_message_id": 441,
+                    "battle_number": 2,
+                    "game_number": 2,
+                    "battle_type": "challenge",
+                    "match_id": -441,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 26,
+                        "name": "ちお",
+                        "pokemon_id": 16,
+                        "pokemon": "レックウザ",
+                        "type1": "ドラゴン",
+                        "type2": null,
+                        "weaknesses": [
+                            "ドラゴン"
+                        ],
+                        "result": "win"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 18,
+                        "pokemon": "ボスゴドラ",
+                        "type1": "はがね",
+                        "type2": null,
+                        "weaknesses": [
+                            "とう"
+                        ],
+                        "result": "lose"
+                    },
+                    "first_player": 1
+                },
+                {
+                    "id": 1506,
+                    "battle_message_id": 441,
+                    "battle_number": 3,
+                    "game_number": 3,
+                    "battle_type": "challenge",
+                    "match_id": -441,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 26,
+                        "name": "ちお",
+                        "pokemon_id": 16,
+                        "pokemon": "レックウザ",
+                        "type1": "ドラゴン",
+                        "type2": null,
+                        "weaknesses": [
+                            "ドラゴン"
+                        ],
+                        "result": "win"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 16,
+                        "pokemon": "レックウザ",
+                        "type1": "ドラゴン",
+                        "type2": null,
+                        "weaknesses": [
+                            "ドラゴン"
+                        ],
+                        "result": "lose"
+                    },
+                    "first_player": 1
+                }
+            ]
+        },
+        {
+            "match_id": -440,
+            "match_type": "battle_challenge",
+            "tournament_name": "バトルチャレンジ",
+            "opponent": null,
+            "match_date": "2026-12-06",
+            "match_result": "lose",
+            "player_score": 1,
+            "opponent_score": 2,
+            "season_id": 4,
+            "player": {
+                "id": 12,
+                "name": "古凧丸"
+            },
+            "battle_message_id": 440,
+            "games": [
+                {
+                    "id": 1501,
+                    "battle_message_id": 440,
+                    "battle_number": 1,
+                    "game_number": 1,
+                    "battle_type": "challenge",
+                    "match_id": -440,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 12,
+                        "name": "古凧丸",
+                        "pokemon_id": 18,
+                        "pokemon": "ボスゴドラ",
+                        "type1": "はがね",
+                        "type2": null,
+                        "weaknesses": [
+                            "とう"
+                        ],
+                        "result": "lose"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 16,
+                        "pokemon": "レックウザ",
+                        "type1": "ドラゴン",
+                        "type2": null,
+                        "weaknesses": [
+                            "ドラゴン"
+                        ],
+                        "result": "win"
+                    },
+                    "first_player": 2
+                },
+                {
+                    "id": 1502,
+                    "battle_message_id": 440,
+                    "battle_number": 2,
+                    "game_number": 2,
+                    "battle_type": "challenge",
+                    "match_id": -440,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 12,
+                        "name": "古凧丸",
+                        "pokemon_id": 18,
+                        "pokemon": "ボスゴドラ",
+                        "type1": "はがね",
+                        "type2": null,
+                        "weaknesses": [
+                            "とう"
+                        ],
+                        "result": "win"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 16,
+                        "pokemon": "レックウザ",
+                        "type1": "ドラゴン",
+                        "type2": null,
+                        "weaknesses": [
+                            "ドラゴン"
+                        ],
+                        "result": "lose"
+                    },
+                    "first_player": 2
+                },
+                {
+                    "id": 1503,
+                    "battle_message_id": 440,
+                    "battle_number": 3,
+                    "game_number": 3,
+                    "battle_type": "challenge",
+                    "match_id": -440,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 12,
+                        "name": "古凧丸",
+                        "pokemon_id": 18,
+                        "pokemon": "ボスゴドラ",
+                        "type1": "はがね",
+                        "type2": null,
+                        "weaknesses": [
+                            "とう"
+                        ],
+                        "result": "lose"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 16,
+                        "pokemon": "レックウザ",
+                        "type1": "ドラゴン",
+                        "type2": null,
+                        "weaknesses": [
+                            "ドラゴン"
+                        ],
+                        "result": "win"
+                    },
+                    "first_player": 1
+                }
+            ]
+        },
+        {
+            "match_id": -439,
+            "match_type": "battle_challenge",
+            "tournament_name": "バトルチャレンジ",
+            "opponent": null,
+            "match_date": "2026-12-06",
+            "match_result": "win",
+            "player_score": 3,
+            "opponent_score": 0,
+            "season_id": 4,
+            "player": {
+                "id": 17,
+                "name": "ahiru"
+            },
+            "battle_message_id": 439,
+            "games": [
+                {
+                    "id": 1498,
+                    "battle_message_id": 439,
+                    "battle_number": 1,
+                    "game_number": 1,
+                    "battle_type": "challenge",
+                    "match_id": -439,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 17,
+                        "name": "ahiru",
+                        "pokemon_id": 3,
+                        "pokemon": "ゼニガメ",
+                        "type1": "みず",
+                        "type2": null,
+                        "weaknesses": [
+                            "かみなり"
+                        ],
+                        "result": "win"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 2,
+                        "pokemon": "ヒトカゲ",
+                        "type1": "ほのお",
+                        "type2": null,
+                        "weaknesses": [
+                            "みず"
+                        ],
+                        "result": "lose"
+                    },
+                    "first_player": 1
+                },
+                {
+                    "id": 1499,
+                    "battle_message_id": 439,
+                    "battle_number": 2,
+                    "game_number": 2,
+                    "battle_type": "challenge",
+                    "match_id": -439,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 17,
+                        "name": "ahiru",
+                        "pokemon_id": 3,
+                        "pokemon": "ゼニガメ",
+                        "type1": "みず",
+                        "type2": null,
+                        "weaknesses": [
+                            "かみなり"
+                        ],
+                        "result": "win"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 2,
+                        "pokemon": "ヒトカゲ",
+                        "type1": "ほのお",
+                        "type2": null,
+                        "weaknesses": [
+                            "みず"
+                        ],
+                        "result": "lose"
+                    },
+                    "first_player": 2
+                },
+                {
+                    "id": 1500,
+                    "battle_message_id": 439,
+                    "battle_number": 3,
+                    "game_number": 3,
+                    "battle_type": "challenge",
+                    "match_id": -439,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 17,
+                        "name": "ahiru",
+                        "pokemon_id": 3,
+                        "pokemon": "ゼニガメ",
+                        "type1": "みず",
+                        "type2": null,
+                        "weaknesses": [
+                            "かみなり"
+                        ],
+                        "result": "win"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 1,
+                        "pokemon": "フシギダネ",
+                        "type1": "くさ",
+                        "type2": null,
+                        "weaknesses": [
+                            "ほのお"
+                        ],
+                        "result": "lose",
+                        "end_pokemon_id": 25,
+                        "end_pokemon": "フシギバナ"
+                    },
+                    "first_player": 1
+                }
+            ]
+        },
+        {
+            "match_id": -438,
+            "match_type": "battle_challenge",
+            "tournament_name": "バトルチャレンジ",
+            "opponent": null,
+            "match_date": "2026-12-06",
+            "match_result": "lose",
+            "player_score": 1,
+            "opponent_score": 2,
+            "season_id": 4,
+            "player": {
+                "id": 28,
+                "name": "よしまる"
+            },
+            "battle_message_id": 438,
+            "games": [
+                {
+                    "id": 1495,
+                    "battle_message_id": 438,
+                    "battle_number": 1,
+                    "game_number": 1,
+                    "battle_type": "challenge",
+                    "match_id": -438,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 28,
+                        "name": "よしまる",
+                        "pokemon_id": 1,
+                        "pokemon": "フシギダネ",
+                        "type1": "くさ",
+                        "type2": null,
+                        "weaknesses": [
+                            "ほのお"
+                        ],
+                        "result": "lose",
+                        "end_pokemon_id": 25,
+                        "end_pokemon": "フシギバナ"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 14,
+                        "pokemon": "メタグロス",
+                        "type1": "はがね",
+                        "type2": null,
+                        "weaknesses": [
+                            "ほのお"
+                        ],
+                        "result": "win"
+                    },
+                    "first_player": 2
+                },
+                {
+                    "id": 1496,
+                    "battle_message_id": 438,
+                    "battle_number": 2,
+                    "game_number": 2,
+                    "battle_type": "challenge",
+                    "match_id": -438,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 28,
+                        "name": "よしまる",
+                        "pokemon_id": 1,
+                        "pokemon": "フシギダネ",
+                        "type1": "くさ",
+                        "type2": null,
+                        "weaknesses": [
+                            "ほのお"
+                        ],
+                        "result": "win"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 12,
+                        "pokemon": "ファイヤー",
+                        "type1": "ほのお",
+                        "type2": null,
+                        "weaknesses": [
+                            "みず"
+                        ],
+                        "result": "lose"
+                    },
+                    "first_player": 2
+                },
+                {
+                    "id": 1497,
+                    "battle_message_id": 438,
+                    "battle_number": 3,
+                    "game_number": 3,
+                    "battle_type": "challenge",
+                    "match_id": -438,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 28,
+                        "name": "よしまる",
+                        "pokemon_id": 1,
+                        "pokemon": "フシギダネ",
+                        "type1": "くさ",
+                        "type2": null,
+                        "weaknesses": [
+                            "ほのお"
+                        ],
+                        "result": "lose"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 16,
+                        "pokemon": "レックウザ",
+                        "type1": "ドラゴン",
+                        "type2": null,
+                        "weaknesses": [
+                            "ドラゴン"
+                        ],
+                        "result": "win"
+                    },
+                    "first_player": 2
+                }
+            ]
+        },
+        {
+            "match_id": -437,
+            "match_type": "battle_challenge",
+            "tournament_name": "バトルチャレンジ",
+            "opponent": null,
+            "match_date": "2026-12-06",
+            "match_result": "win",
+            "player_score": 2,
+            "opponent_score": 1,
+            "season_id": 4,
+            "player": {
+                "id": 7,
+                "name": "うぃるそん"
+            },
+            "battle_message_id": 437,
+            "games": [
+                {
+                    "id": 1492,
+                    "battle_message_id": 437,
+                    "battle_number": 1,
+                    "game_number": 1,
+                    "battle_type": "challenge",
+                    "match_id": -437,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 7,
+                        "name": "うぃるそん",
+                        "pokemon_id": 9,
+                        "pokemon": "カイロス",
+                        "type1": "くさ",
+                        "type2": null,
+                        "weaknesses": [
+                            "そら"
+                        ],
+                        "result": "win"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 16,
+                        "pokemon": "レックウザ",
+                        "type1": "ドラゴン",
+                        "type2": null,
+                        "weaknesses": [
+                            "ドラゴン"
+                        ],
+                        "result": "lose"
+                    },
+                    "first_player": 2
+                },
+                {
+                    "id": 1493,
+                    "battle_message_id": 437,
+                    "battle_number": 2,
+                    "game_number": 2,
+                    "battle_type": "challenge",
+                    "match_id": -437,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 7,
+                        "name": "うぃるそん",
+                        "pokemon_id": 9,
+                        "pokemon": "カイロス",
+                        "type1": "くさ",
+                        "type2": null,
+                        "weaknesses": [
+                            "そら"
+                        ],
+                        "result": "win"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 11,
+                        "pokemon": "サンダー",
+                        "type1": "かみなり",
+                        "type2": null,
+                        "weaknesses": [
+                            "とう"
+                        ],
+                        "result": "lose"
+                    },
+                    "first_player": 1
+                },
+                {
+                    "id": 1494,
+                    "battle_message_id": 437,
+                    "battle_number": 3,
+                    "game_number": 3,
+                    "battle_type": "challenge",
+                    "match_id": -437,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 7,
+                        "name": "うぃるそん",
+                        "pokemon_id": 9,
+                        "pokemon": "カイロス",
+                        "type1": "くさ",
+                        "type2": null,
+                        "weaknesses": [
+                            "そら"
+                        ],
+                        "result": "lose"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 15,
+                        "pokemon": "ルカリオ",
+                        "type1": "とう",
+                        "type2": null,
+                        "weaknesses": [
+                            "ほのお"
+                        ],
+                        "result": "win"
+                    },
+                    "first_player": 2
+                }
+            ]
+        },
+        {
+            "match_id": -436,
+            "match_type": "battle_challenge",
+            "tournament_name": "バトルチャレンジ",
+            "opponent": null,
+            "match_date": "2026-12-06",
+            "match_result": "win",
+            "player_score": 3,
+            "opponent_score": 0,
+            "season_id": 4,
+            "player": {
+                "id": 27,
+                "name": "Nao"
+            },
+            "battle_message_id": 436,
+            "games": [
+                {
+                    "id": 1489,
+                    "battle_message_id": 436,
+                    "battle_number": 1,
+                    "game_number": 1,
+                    "battle_type": "challenge",
+                    "match_id": -436,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 27,
+                        "name": "Nao",
+                        "pokemon_id": 11,
+                        "pokemon": "サンダー",
+                        "type1": "かみなり",
+                        "type2": null,
+                        "weaknesses": [
+                            "とう"
+                        ],
+                        "result": "win"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 3,
+                        "pokemon": "ゼニガメ",
+                        "type1": "みず",
+                        "type2": null,
+                        "weaknesses": [
+                            "かみなり"
+                        ],
+                        "result": "lose",
+                        "end_pokemon_id": 29,
+                        "end_pokemon": "カメックス"
+                    },
+                    "first_player": 1
+                },
+                {
+                    "id": 1490,
+                    "battle_message_id": 436,
+                    "battle_number": 2,
+                    "game_number": 2,
+                    "battle_type": "challenge",
+                    "match_id": -436,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 27,
+                        "name": "Nao",
+                        "pokemon_id": 11,
+                        "pokemon": "サンダー",
+                        "type1": "かみなり",
+                        "type2": null,
+                        "weaknesses": [
+                            "とう"
+                        ],
+                        "result": "win"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 3,
+                        "pokemon": "ゼニガメ",
+                        "type1": "みず",
+                        "type2": null,
+                        "weaknesses": [
+                            "かみなり"
+                        ],
+                        "result": "lose",
+                        "end_pokemon_id": 29,
+                        "end_pokemon": "カメックス"
+                    },
+                    "first_player": 1
+                },
+                {
+                    "id": 1491,
+                    "battle_message_id": 436,
+                    "battle_number": 3,
+                    "game_number": 3,
+                    "battle_type": "challenge",
+                    "match_id": -436,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 27,
+                        "name": "Nao",
+                        "pokemon_id": 11,
+                        "pokemon": "サンダー",
+                        "type1": "かみなり",
+                        "type2": null,
+                        "weaknesses": [
+                            "とう"
+                        ],
+                        "result": "win"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 22,
+                        "pokemon": "カイリュー",
+                        "type1": "ドラゴン",
+                        "type2": null,
+                        "weaknesses": [
+                            "ドラゴン"
+                        ],
+                        "result": "lose"
+                    },
+                    "first_player": 2
+                }
+            ]
+        },
+        {
+            "match_id": -435,
+            "match_type": "battle_challenge",
+            "tournament_name": "バトルチャレンジ",
+            "opponent": null,
+            "match_date": "2026-12-06",
+            "match_result": "win",
+            "player_score": 2,
+            "opponent_score": 1,
+            "season_id": 4,
+            "player": {
+                "id": 18,
+                "name": "ナゼル"
+            },
+            "battle_message_id": 435,
+            "games": [
+                {
+                    "id": 1486,
+                    "battle_message_id": 435,
+                    "battle_number": 1,
+                    "game_number": 1,
+                    "battle_type": "challenge",
+                    "match_id": -435,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 18,
+                        "name": "ナゼル",
+                        "pokemon_id": 16,
+                        "pokemon": "レックウザ",
+                        "type1": "ドラゴン",
+                        "type2": null,
+                        "weaknesses": [
+                            "ドラゴン"
+                        ],
+                        "result": "win"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 3,
+                        "pokemon": "ゼニガメ",
+                        "type1": "みず",
+                        "type2": null,
+                        "weaknesses": [
+                            "かみなり"
+                        ],
+                        "result": "lose",
+                        "end_pokemon_id": 28,
+                        "end_pokemon": "カメール"
+                    },
+                    "first_player": 1
+                },
+                {
+                    "id": 1487,
+                    "battle_message_id": 435,
+                    "battle_number": 2,
+                    "game_number": 2,
+                    "battle_type": "challenge",
+                    "match_id": -435,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 18,
+                        "name": "ナゼル",
+                        "pokemon_id": 16,
+                        "pokemon": "レックウザ",
+                        "type1": "ドラゴン",
+                        "type2": null,
+                        "weaknesses": [
+                            "ドラゴン"
+                        ],
+                        "result": "lose"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 13,
+                        "pokemon": "ゲンガー",
+                        "type1": "あく",
+                        "type2": null,
+                        "weaknesses": [
+                            "ちょう"
+                        ],
+                        "result": "win"
+                    },
+                    "first_player": 2
+                },
+                {
+                    "id": 1488,
+                    "battle_message_id": 435,
+                    "battle_number": 3,
+                    "game_number": 3,
+                    "battle_type": "challenge",
+                    "match_id": -435,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 18,
+                        "name": "ナゼル",
+                        "pokemon_id": 16,
+                        "pokemon": "レックウザ",
+                        "type1": "ドラゴン",
+                        "type2": null,
+                        "weaknesses": [
+                            "ドラゴン"
+                        ],
+                        "result": "win"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 22,
+                        "pokemon": "カイリュー",
+                        "type1": "ドラゴン",
+                        "type2": null,
+                        "weaknesses": [
+                            "ドラゴン"
+                        ],
+                        "result": "lose"
+                    },
+                    "first_player": 2
+                }
+            ]
+        },
+        {
+            "match_id": -434,
+            "match_type": "battle_challenge",
+            "tournament_name": "バトルチャレンジ",
+            "opponent": null,
+            "match_date": "2026-12-06",
+            "match_result": "lose",
+            "player_score": 1,
+            "opponent_score": 2,
+            "season_id": 4,
+            "player": {
+                "id": 17,
+                "name": "ahiru"
+            },
+            "battle_message_id": 434,
+            "games": [
+                {
+                    "id": 1483,
+                    "battle_message_id": 434,
+                    "battle_number": 1,
+                    "game_number": 1,
+                    "battle_type": "challenge",
+                    "match_id": -434,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 17,
+                        "name": "ahiru",
+                        "pokemon_id": 3,
+                        "pokemon": "ゼニガメ",
+                        "type1": "みず",
+                        "type2": null,
+                        "weaknesses": [
+                            "かみなり"
+                        ],
+                        "result": "lose"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 11,
+                        "pokemon": "サンダー",
+                        "type1": "かみなり",
+                        "type2": null,
+                        "weaknesses": [
+                            "とう"
+                        ],
+                        "result": "win"
+                    },
+                    "first_player": 1
+                },
+                {
+                    "id": 1484,
+                    "battle_message_id": 434,
+                    "battle_number": 2,
+                    "game_number": 2,
+                    "battle_type": "challenge",
+                    "match_id": -434,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 17,
+                        "name": "ahiru",
+                        "pokemon_id": 3,
+                        "pokemon": "ゼニガメ",
+                        "type1": "みず",
+                        "type2": null,
+                        "weaknesses": [
+                            "かみなり"
+                        ],
+                        "result": "win"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 3,
+                        "pokemon": "ゼニガメ",
+                        "type1": "みず",
+                        "type2": null,
+                        "weaknesses": [
+                            "かみなり"
+                        ],
+                        "result": "lose",
+                        "end_pokemon_id": 29,
+                        "end_pokemon": "カメックス"
+                    },
+                    "first_player": 1
+                },
+                {
+                    "id": 1485,
+                    "battle_message_id": 434,
+                    "battle_number": 3,
+                    "game_number": 3,
+                    "battle_type": "challenge",
+                    "match_id": -434,
+                    "season_id": 4,
+                    "player1": {
+                        "id": 17,
+                        "name": "ahiru",
+                        "pokemon_id": 3,
+                        "pokemon": "ゼニガメ",
+                        "type1": "みず",
+                        "type2": null,
+                        "weaknesses": [
+                            "かみなり"
+                        ],
+                        "result": "lose"
+                    },
+                    "player2": {
+                        "id": null,
+                        "name": null,
+                        "pokemon_id": 13,
+                        "pokemon": "ゲンガー",
+                        "type1": "あく",
+                        "type2": null,
+                        "weaknesses": [
+                            "ちょう"
+                        ],
+                        "result": "win"
+                    },
+                    "first_player": 2
+                }
+            ]
+        },
+        {
             "match_id": 6,
             "match_type": "battle_challenge",
             "tournament_name": "バトチャレ",

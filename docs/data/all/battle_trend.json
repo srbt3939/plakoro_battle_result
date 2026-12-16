@@ -1,14 +1,6 @@
 {
     "days": [
         {
-            "date": "2026-12-01",
-            "battle_count": 0
-        },
-        {
-            "date": "2026-12-02",
-            "battle_count": 22
-        },
-        {
             "date": "2026-12-03",
             "battle_count": 22
         },
@@ -22,7 +14,7 @@
         },
         {
             "date": "2026-12-06",
-            "battle_count": 22
+            "battle_count": 66
         },
         {
             "date": "2026-12-07",
@@ -54,6 +46,14 @@
         },
         {
             "date": "2026-12-14",
+            "battle_count": 0
+        },
+        {
+            "date": "2026-12-15",
+            "battle_count": 0
+        },
+        {
+            "date": "2026-12-16",
             "battle_count": 0
         }
     ]

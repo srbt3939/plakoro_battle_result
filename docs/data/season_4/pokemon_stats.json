@@ -9,22 +9,22 @@
                 "ほのお"
             ],
             "total": {
-                "battles": 14,
-                "wins": 3,
-                "losses": 11,
-                "win_rate": 21.4
+                "battles": 24,
+                "wins": 8,
+                "losses": 16,
+                "win_rate": 33.3
             },
             "first_player": {
-                "battles": 8,
-                "wins": 0,
+                "battles": 11,
+                "wins": 3,
                 "losses": 8,
-                "win_rate": 0.0
+                "win_rate": 27.3
             },
             "second_player": {
-                "battles": 8,
-                "wins": 3,
-                "losses": 5,
-                "win_rate": 37.5
+                "battles": 15,
+                "wins": 5,
+                "losses": 10,
+                "win_rate": 33.3
             },
             "unknown": {
                 "battles": 0,
@@ -42,22 +42,22 @@
                 "みず"
             ],
             "total": {
-                "battles": 16,
-                "wins": 7,
-                "losses": 9,
-                "win_rate": 43.8
+                "battles": 21,
+                "wins": 8,
+                "losses": 13,
+                "win_rate": 38.1
             },
             "first_player": {
-                "battles": 8,
+                "battles": 10,
                 "wins": 4,
-                "losses": 4,
-                "win_rate": 50.0
+                "losses": 6,
+                "win_rate": 40.0
             },
             "second_player": {
-                "battles": 5,
-                "wins": 1,
-                "losses": 4,
-                "win_rate": 20.0
+                "battles": 8,
+                "wins": 2,
+                "losses": 6,
+                "win_rate": 25.0
             },
             "unknown": {
                 "battles": 3,
@@ -75,22 +75,22 @@
                 "かみなり"
             ],
             "total": {
-                "battles": 11,
-                "wins": 6,
-                "losses": 5,
-                "win_rate": 54.5
+                "battles": 30,
+                "wins": 12,
+                "losses": 18,
+                "win_rate": 40.0
             },
             "first_player": {
-                "battles": 5,
-                "wins": 3,
-                "losses": 2,
-                "win_rate": 60.0
+                "battles": 14,
+                "wins": 8,
+                "losses": 6,
+                "win_rate": 57.1
             },
             "second_player": {
-                "battles": 6,
-                "wins": 3,
-                "losses": 3,
-                "win_rate": 50.0
+                "battles": 17,
+                "wins": 4,
+                "losses": 13,
+                "win_rate": 23.5
             },
             "unknown": {
                 "battles": 0,
@@ -108,20 +108,20 @@
                 "あく"
             ],
             "total": {
-                "battles": 5,
-                "wins": 5,
+                "battles": 7,
+                "wins": 7,
                 "losses": 0,
                 "win_rate": 100.0
             },
             "first_player": {
-                "battles": 3,
-                "wins": 3,
+                "battles": 4,
+                "wins": 4,
                 "losses": 0,
                 "win_rate": 100.0
             },
             "second_player": {
-                "battles": 1,
-                "wins": 1,
+                "battles": 2,
+                "wins": 2,
                 "losses": 0,
                 "win_rate": 100.0
             },
@@ -133,18 +133,18 @@
             }
         },
         {
-            "pokemon_id": 10,
-            "name": "フリーザー",
-            "type1": "みず",
+            "pokemon_id": 9,
+            "name": "カイロス",
+            "type1": "くさ",
             "type2": null,
             "weaknesses": [
-                "はがね"
+                "そら"
             ],
             "total": {
-                "battles": 2,
+                "battles": 3,
                 "wins": 2,
-                "losses": 0,
-                "win_rate": 100.0
+                "losses": 1,
+                "win_rate": 66.7
             },
             "first_player": {
                 "battles": 1,
@@ -153,8 +153,41 @@
                 "win_rate": 100.0
             },
             "second_player": {
-                "battles": 1,
+                "battles": 2,
                 "wins": 1,
+                "losses": 1,
+                "win_rate": 50.0
+            },
+            "unknown": {
+                "battles": 0,
+                "wins": 0,
+                "losses": 0,
+                "win_rate": 0
+            }
+        },
+        {
+            "pokemon_id": 10,
+            "name": "フリーザー",
+            "type1": "みず",
+            "type2": null,
+            "weaknesses": [
+                "はがね"
+            ],
+            "total": {
+                "battles": 4,
+                "wins": 4,
+                "losses": 0,
+                "win_rate": 100.0
+            },
+            "first_player": {
+                "battles": 2,
+                "wins": 2,
+                "losses": 0,
+                "win_rate": 100.0
+            },
+            "second_player": {
+                "battles": 2,
+                "wins": 2,
                 "losses": 0,
                 "win_rate": 100.0
             },
@@ -174,22 +207,22 @@
                 "とう"
             ],
             "total": {
-                "battles": 1,
-                "wins": 0,
-                "losses": 1,
-                "win_rate": 0.0
+                "battles": 6,
+                "wins": 4,
+                "losses": 2,
+                "win_rate": 66.7
             },
             "first_player": {
-                "battles": 0,
-                "wins": 0,
+                "battles": 2,
+                "wins": 2,
                 "losses": 0,
-                "win_rate": 0
+                "win_rate": 100.0
             },
             "second_player": {
-                "battles": 0,
-                "wins": 0,
-                "losses": 0,
-                "win_rate": 0
+                "battles": 3,
+                "wins": 2,
+                "losses": 1,
+                "win_rate": 66.7
             },
             "unknown": {
                 "battles": 1,
@@ -207,22 +240,55 @@
                 "みず"
             ],
             "total": {
-                "battles": 1,
+                "battles": 2,
                 "wins": 1,
-                "losses": 0,
-                "win_rate": 100.0
+                "losses": 1,
+                "win_rate": 50.0
             },
             "first_player": {
-                "battles": 0,
+                "battles": 1,
                 "wins": 0,
-                "losses": 0,
-                "win_rate": 0
+                "losses": 1,
+                "win_rate": 0.0
             },
             "second_player": {
                 "battles": 1,
                 "wins": 1,
                 "losses": 0,
                 "win_rate": 100.0
+            },
+            "unknown": {
+                "battles": 0,
+                "wins": 0,
+                "losses": 0,
+                "win_rate": 0
+            }
+        },
+        {
+            "pokemon_id": 13,
+            "name": "ゲンガー",
+            "type1": "あく",
+            "type2": null,
+            "weaknesses": [
+                "ちょう"
+            ],
+            "total": {
+                "battles": 2,
+                "wins": 2,
+                "losses": 0,
+                "win_rate": 100.0
+            },
+            "first_player": {
+                "battles": 2,
+                "wins": 2,
+                "losses": 0,
+                "win_rate": 100.0
+            },
+            "second_player": {
+                "battles": 0,
+                "wins": 0,
+                "losses": 0,
+                "win_rate": 0
             },
             "unknown": {
                 "battles": 0,
@@ -240,22 +306,22 @@
                 "ほのお"
             ],
             "total": {
-                "battles": 3,
-                "wins": 1,
-                "losses": 2,
-                "win_rate": 33.3
+                "battles": 7,
+                "wins": 4,
+                "losses": 3,
+                "win_rate": 57.1
             },
             "first_player": {
-                "battles": 2,
-                "wins": 1,
-                "losses": 1,
+                "battles": 4,
+                "wins": 2,
+                "losses": 2,
                 "win_rate": 50.0
             },
             "second_player": {
-                "battles": 1,
-                "wins": 0,
+                "battles": 3,
+                "wins": 2,
                 "losses": 1,
-                "win_rate": 0.0
+                "win_rate": 66.7
             },
             "unknown": {
                 "battles": 0,
@@ -273,22 +339,22 @@
                 "ほのお"
             ],
             "total": {
-                "battles": 3,
-                "wins": 1,
+                "battles": 6,
+                "wins": 4,
                 "losses": 2,
-                "win_rate": 33.3
+                "win_rate": 66.7
             },
             "first_player": {
+                "battles": 4,
+                "wins": 3,
+                "losses": 1,
+                "win_rate": 75.0
+            },
+            "second_player": {
                 "battles": 2,
                 "wins": 1,
                 "losses": 1,
                 "win_rate": 50.0
-            },
-            "second_player": {
-                "battles": 1,
-                "wins": 0,
-                "losses": 1,
-                "win_rate": 0.0
             },
             "unknown": {
                 "battles": 0,
@@ -306,22 +372,22 @@
                 "ドラゴン"
             ],
             "total": {
-                "battles": 1,
-                "wins": 1,
-                "losses": 0,
-                "win_rate": 100.0
+                "battles": 15,
+                "wins": 11,
+                "losses": 4,
+                "win_rate": 73.3
             },
             "first_player": {
-                "battles": 1,
-                "wins": 1,
-                "losses": 0,
-                "win_rate": 100.0
+                "battles": 11,
+                "wins": 9,
+                "losses": 2,
+                "win_rate": 81.8
             },
             "second_player": {
-                "battles": 0,
-                "wins": 0,
-                "losses": 0,
-                "win_rate": 0
+                "battles": 5,
+                "wins": 2,
+                "losses": 3,
+                "win_rate": 40.0
             },
             "unknown": {
                 "battles": 0,
@@ -372,21 +438,21 @@
                 "とう"
             ],
             "total": {
-                "battles": 6,
-                "wins": 2,
-                "losses": 4,
-                "win_rate": 33.3
+                "battles": 10,
+                "wins": 3,
+                "losses": 7,
+                "win_rate": 30.0
             },
             "first_player": {
-                "battles": 0,
+                "battles": 1,
                 "wins": 0,
-                "losses": 0,
-                "win_rate": 0
+                "losses": 1,
+                "win_rate": 0.0
             },
             "second_player": {
-                "battles": 6,
-                "wins": 2,
-                "losses": 4,
+                "battles": 9,
+                "wins": 3,
+                "losses": 6,
                 "win_rate": 33.3
             },
             "unknown": {
@@ -430,6 +496,39 @@
             }
         },
         {
+            "pokemon_id": 21,
+            "name": "カヌチャン",
+            "type1": "ちょう",
+            "type2": null,
+            "weaknesses": [
+                "ほのお"
+            ],
+            "total": {
+                "battles": 5,
+                "wins": 1,
+                "losses": 4,
+                "win_rate": 20.0
+            },
+            "first_player": {
+                "battles": 3,
+                "wins": 0,
+                "losses": 3,
+                "win_rate": 0.0
+            },
+            "second_player": {
+                "battles": 2,
+                "wins": 1,
+                "losses": 1,
+                "win_rate": 50.0
+            },
+            "unknown": {
+                "battles": 0,
+                "wins": 0,
+                "losses": 0,
+                "win_rate": 0
+            }
+        },
+        {
             "pokemon_id": 22,
             "name": "カイリュー",
             "type1": "ドラゴン",
@@ -438,20 +537,20 @@
                 "ドラゴン"
             ],
             "total": {
-                "battles": 4,
-                "wins": 4,
-                "losses": 0,
-                "win_rate": 100.0
+                "battles": 8,
+                "wins": 5,
+                "losses": 3,
+                "win_rate": 62.5
             },
             "first_player": {
-                "battles": 2,
+                "battles": 5,
                 "wins": 2,
-                "losses": 0,
-                "win_rate": 100.0
+                "losses": 3,
+                "win_rate": 40.0
             },
             "second_player": {
-                "battles": 2,
-                "wins": 2,
+                "battles": 3,
+                "wins": 3,
                 "losses": 0,
                 "win_rate": 100.0
             },
@@ -471,22 +570,22 @@
                 "みず"
             ],
             "total": {
-                "battles": 1,
-                "wins": 0,
-                "losses": 1,
-                "win_rate": 0.0
+                "battles": 4,
+                "wins": 1,
+                "losses": 3,
+                "win_rate": 25.0
             },
             "first_player": {
-                "battles": 0,
-                "wins": 0,
+                "battles": 1,
+                "wins": 1,
                 "losses": 0,
-                "win_rate": 0
+                "win_rate": 100.0
             },
             "second_player": {
-                "battles": 0,
+                "battles": 2,
                 "wins": 0,
-                "losses": 0,
-                "win_rate": 0
+                "losses": 2,
+                "win_rate": 0.0
             },
             "unknown": {
                 "battles": 1,
