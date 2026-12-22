@@ -1,5 +1,5 @@
 {
-    "total_usage": 3108,
+    "total_usage": 3172,
     "pokemon": [
         {
             "rank": 1,
@@ -11,7 +11,7 @@
                 "そら"
             ],
             "usage_count": 256,
-            "usage_rate": 8.2
+            "usage_rate": 8.1
         },
         {
             "rank": 2,
@@ -22,23 +22,11 @@
             "weaknesses": [
                 "かみなり"
             ],
-            "usage_count": 238,
-            "usage_rate": 7.7
+            "usage_count": 246,
+            "usage_rate": 7.8
         },
         {
             "rank": 3,
-            "pokemon_id": 10,
-            "name": "フリーザー",
-            "type1": "みず",
-            "type2": null,
-            "weaknesses": [
-                "はがね"
-            ],
-            "usage_count": 208,
-            "usage_rate": 6.7
-        },
-        {
-            "rank": 4,
             "pokemon_id": 16,
             "name": "レックウザ",
             "type1": "ドラゴン",
@@ -46,8 +34,20 @@
             "weaknesses": [
                 "ドラゴン"
             ],
-            "usage_count": 208,
+            "usage_count": 213,
             "usage_rate": 6.7
+        },
+        {
+            "rank": 4,
+            "pokemon_id": 10,
+            "name": "フリーザー",
+            "type1": "みず",
+            "type2": null,
+            "weaknesses": [
+                "はがね"
+            ],
+            "usage_count": 209,
+            "usage_rate": 6.6
         },
         {
             "rank": 5,
@@ -59,7 +59,7 @@
                 "とう"
             ],
             "usage_count": 173,
-            "usage_rate": 5.6
+            "usage_rate": 5.5
         },
         {
             "rank": 6,
@@ -70,7 +70,7 @@
             "weaknesses": [
                 "みず"
             ],
-            "usage_count": 163,
+            "usage_count": 165,
             "usage_rate": 5.2
         },
         {
@@ -82,8 +82,8 @@
             "weaknesses": [
                 "あく"
             ],
-            "usage_count": 160,
-            "usage_rate": 5.1
+            "usage_count": 164,
+            "usage_rate": 5.2
         },
         {
             "rank": 8,
@@ -94,11 +94,23 @@
             "weaknesses": [
                 "とう"
             ],
-            "usage_count": 154,
+            "usage_count": 160,
             "usage_rate": 5.0
         },
         {
             "rank": 9,
+            "pokemon_id": 2,
+            "name": "ヒトカゲ",
+            "type1": "ほのお",
+            "type2": null,
+            "weaknesses": [
+                "みず"
+            ],
+            "usage_count": 143,
+            "usage_rate": 4.5
+        },
+        {
+            "rank": 10,
             "pokemon_id": 21,
             "name": "カヌチャン",
             "type1": "ちょう",
@@ -107,34 +119,10 @@
                 "ほのお"
             ],
             "usage_count": 143,
-            "usage_rate": 4.6
-        },
-        {
-            "rank": 10,
-            "pokemon_id": 2,
-            "name": "ヒトカゲ",
-            "type1": "ほのお",
-            "type2": null,
-            "weaknesses": [
-                "みず"
-            ],
-            "usage_count": 138,
-            "usage_rate": 4.4
+            "usage_rate": 4.5
         },
         {
             "rank": 11,
-            "pokemon_id": 13,
-            "name": "ゲンガー",
-            "type1": "あく",
-            "type2": null,
-            "weaknesses": [
-                "ちょう"
-            ],
-            "usage_count": 134,
-            "usage_rate": 4.3
-        },
-        {
-            "rank": 12,
             "pokemon_id": 1,
             "name": "フシギダネ",
             "type1": "くさ",
@@ -142,8 +130,20 @@
             "weaknesses": [
                 "ほのお"
             ],
-            "usage_count": 130,
-            "usage_rate": 4.2
+            "usage_count": 140,
+            "usage_rate": 4.4
+        },
+        {
+            "rank": 12,
+            "pokemon_id": 13,
+            "name": "ゲンガー",
+            "type1": "あく",
+            "type2": null,
+            "weaknesses": [
+                "ちょう"
+            ],
+            "usage_count": 136,
+            "usage_rate": 4.3
         },
         {
             "rank": 13,
@@ -155,7 +155,7 @@
                 "くさ"
             ],
             "usage_count": 128,
-            "usage_rate": 4.1
+            "usage_rate": 4.0
         },
         {
             "rank": 14,
@@ -166,8 +166,8 @@
             "weaknesses": [
                 "ほのお"
             ],
-            "usage_count": 126,
-            "usage_rate": 4.1
+            "usage_count": 127,
+            "usage_rate": 4.0
         },
         {
             "rank": 15,
@@ -178,7 +178,7 @@
             "weaknesses": [
                 "ほのお"
             ],
-            "usage_count": 118,
+            "usage_count": 121,
             "usage_rate": 3.8
         },
         {
@@ -190,8 +190,8 @@
             "weaknesses": [
                 "くさ"
             ],
-            "usage_count": 109,
-            "usage_rate": 3.5
+            "usage_count": 113,
+            "usage_rate": 3.6
         },
         {
             "rank": 17,
@@ -202,7 +202,7 @@
             "weaknesses": [
                 "とう"
             ],
-            "usage_count": 95,
+            "usage_count": 97,
             "usage_rate": 3.1
         },
         {
@@ -214,8 +214,8 @@
             "weaknesses": [
                 "ちょう"
             ],
-            "usage_count": 87,
-            "usage_rate": 2.8
+            "usage_count": 91,
+            "usage_rate": 2.9
         },
         {
             "rank": 19,
@@ -238,7 +238,7 @@
             "weaknesses": [
                 "とう"
             ],
-            "usage_count": 80,
+            "usage_count": 84,
             "usage_rate": 2.6
         },
         {
@@ -251,7 +251,7 @@
                 "とう"
             ],
             "usage_count": 77,
-            "usage_rate": 2.5
+            "usage_rate": 2.4
         },
         {
             "rank": 22,
@@ -262,7 +262,7 @@
             "weaknesses": [
                 "ドラゴン"
             ],
-            "usage_count": 65,
+            "usage_count": 68,
             "usage_rate": 2.1
         },
         {
@@ -275,7 +275,7 @@
                 "みず"
             ],
             "usage_count": 33,
-            "usage_rate": 1.1
+            "usage_rate": 1.0
         }
     ]
 }
