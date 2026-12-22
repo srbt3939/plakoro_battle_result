@@ -2758,6 +2758,1004 @@
             "first_player": 1,
             "battle_type": "normal",
             "season_id": 4
+        },
+        {
+            "id": 1527,
+            "battle_message_id": 445,
+            "battle_number": 1,
+            "player1": {
+                "id": null,
+                "name": null,
+                "pokemon_id": 2,
+                "pokemon": "ヒトカゲ",
+                "type1": "ほのお",
+                "type2": null,
+                "weaknesses": [
+                    "みず"
+                ],
+                "result": "lose",
+                "end_pokemon_id": 27,
+                "end_pokemon": "リザードン"
+            },
+            "player2": {
+                "id": null,
+                "name": null,
+                "pokemon_id": 3,
+                "pokemon": "ゼニガメ",
+                "type1": "みず",
+                "type2": null,
+                "weaknesses": [
+                    "かみなり"
+                ],
+                "result": "win",
+                "end_pokemon_id": 29,
+                "end_pokemon": "カメックス"
+            },
+            "first_player": 2,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1528,
+            "battle_message_id": 445,
+            "battle_number": 2,
+            "player1": {
+                "id": null,
+                "name": null,
+                "pokemon_id": 10,
+                "pokemon": "フリーザー",
+                "type1": "みず",
+                "type2": null,
+                "weaknesses": [
+                    "はがね"
+                ],
+                "result": "win"
+            },
+            "player2": {
+                "id": null,
+                "name": null,
+                "pokemon_id": 18,
+                "pokemon": "ボスゴドラ",
+                "type1": "はがね",
+                "type2": null,
+                "weaknesses": [
+                    "とう"
+                ],
+                "result": "lose"
+            },
+            "first_player": 1,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1529,
+            "battle_message_id": 446,
+            "battle_number": 1,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 22,
+                "pokemon": "カイリュー",
+                "type1": "ドラゴン",
+                "type2": null,
+                "weaknesses": [
+                    "ドラゴン"
+                ],
+                "result": "lose"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 2,
+                "pokemon": "ヒトカゲ",
+                "type1": "ほのお",
+                "type2": null,
+                "weaknesses": [
+                    "みず"
+                ],
+                "result": "win",
+                "end_pokemon_id": 27,
+                "end_pokemon": "リザードン"
+            },
+            "first_player": 2,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1530,
+            "battle_message_id": 446,
+            "battle_number": 2,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 22,
+                "pokemon": "カイリュー",
+                "type1": "ドラゴン",
+                "type2": null,
+                "weaknesses": [
+                    "ドラゴン"
+                ],
+                "result": "lose"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 2,
+                "pokemon": "ヒトカゲ",
+                "type1": "ほのお",
+                "type2": null,
+                "weaknesses": [
+                    "みず"
+                ],
+                "result": "win",
+                "end_pokemon_id": 26,
+                "end_pokemon": "リザード"
+            },
+            "first_player": 1,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1531,
+            "battle_message_id": 447,
+            "battle_number": 1,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 2,
+                "pokemon": "ヒトカゲ",
+                "type1": "ほのお",
+                "type2": null,
+                "weaknesses": [
+                    "みず"
+                ],
+                "result": "lose",
+                "end_pokemon_id": 27,
+                "end_pokemon": "リザードン"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 2,
+                "pokemon": "ヒトカゲ",
+                "type1": "ほのお",
+                "type2": null,
+                "weaknesses": [
+                    "みず"
+                ],
+                "result": "win"
+            },
+            "first_player": 2,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1532,
+            "battle_message_id": 447,
+            "battle_number": 2,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 3,
+                "pokemon": "ゼニガメ",
+                "type1": "みず",
+                "type2": null,
+                "weaknesses": [
+                    "かみなり"
+                ],
+                "result": "win",
+                "end_pokemon_id": 29,
+                "end_pokemon": "カメックス"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 23,
+                "pokemon": "チルタリス",
+                "type1": "そら",
+                "type2": null,
+                "weaknesses": [
+                    "みず"
+                ],
+                "result": "lose"
+            },
+            "first_player": 1,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1533,
+            "battle_message_id": 447,
+            "battle_number": 3,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 3,
+                "pokemon": "ゼニガメ",
+                "type1": "みず",
+                "type2": null,
+                "weaknesses": [
+                    "かみなり"
+                ],
+                "result": "lose"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 23,
+                "pokemon": "チルタリス",
+                "type1": "そら",
+                "type2": null,
+                "weaknesses": [
+                    "みず"
+                ],
+                "result": "win"
+            },
+            "first_player": 2,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1534,
+            "battle_message_id": 447,
+            "battle_number": 4,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 3,
+                "pokemon": "ゼニガメ",
+                "type1": "みず",
+                "type2": null,
+                "weaknesses": [
+                    "かみなり"
+                ],
+                "result": "lose",
+                "end_pokemon_id": 28,
+                "end_pokemon": "カメール"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 23,
+                "pokemon": "チルタリス",
+                "type1": "そら",
+                "type2": null,
+                "weaknesses": [
+                    "みず"
+                ],
+                "result": "win"
+            },
+            "first_player": 2,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1535,
+            "battle_message_id": 447,
+            "battle_number": 5,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 19,
+                "pokemon": "ヤミラミ",
+                "type1": "あく",
+                "type2": null,
+                "weaknesses": [
+                    "ちょう"
+                ],
+                "result": "win"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 16,
+                "pokemon": "レックウザ",
+                "type1": "ドラゴン",
+                "type2": null,
+                "weaknesses": [
+                    "ドラゴン"
+                ],
+                "result": "lose"
+            },
+            "first_player": 2,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1536,
+            "battle_message_id": 447,
+            "battle_number": 6,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 19,
+                "pokemon": "ヤミラミ",
+                "type1": "あく",
+                "type2": null,
+                "weaknesses": [
+                    "ちょう"
+                ],
+                "result": "win"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 16,
+                "pokemon": "レックウザ",
+                "type1": "ドラゴン",
+                "type2": null,
+                "weaknesses": [
+                    "ドラゴン"
+                ],
+                "result": "lose"
+            },
+            "first_player": 1,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1537,
+            "battle_message_id": 447,
+            "battle_number": 7,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 19,
+                "pokemon": "ヤミラミ",
+                "type1": "あく",
+                "type2": null,
+                "weaknesses": [
+                    "ちょう"
+                ],
+                "result": "win"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 16,
+                "pokemon": "レックウザ",
+                "type1": "ドラゴン",
+                "type2": null,
+                "weaknesses": [
+                    "ドラゴン"
+                ],
+                "result": "lose"
+            },
+            "first_player": 1,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1538,
+            "battle_message_id": 447,
+            "battle_number": 8,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 12,
+                "pokemon": "ファイヤー",
+                "type1": "ほのお",
+                "type2": null,
+                "weaknesses": [
+                    "みず"
+                ],
+                "result": "lose"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 21,
+                "pokemon": "カヌチャン",
+                "type1": "ちょう",
+                "type2": null,
+                "weaknesses": [
+                    "ほのお"
+                ],
+                "result": "win"
+            },
+            "first_player": 1,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1539,
+            "battle_message_id": 447,
+            "battle_number": 9,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 12,
+                "pokemon": "ファイヤー",
+                "type1": "ほのお",
+                "type2": null,
+                "weaknesses": [
+                    "みず"
+                ],
+                "result": "win"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 21,
+                "pokemon": "カヌチャン",
+                "type1": "ちょう",
+                "type2": null,
+                "weaknesses": [
+                    "ほのお"
+                ],
+                "result": "lose"
+            },
+            "first_player": 2,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1540,
+            "battle_message_id": 447,
+            "battle_number": 10,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 12,
+                "pokemon": "ファイヤー",
+                "type1": "ほのお",
+                "type2": null,
+                "weaknesses": [
+                    "みず"
+                ],
+                "result": "win"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 21,
+                "pokemon": "カヌチャン",
+                "type1": "ちょう",
+                "type2": null,
+                "weaknesses": [
+                    "ほのお"
+                ],
+                "result": "lose"
+            },
+            "first_player": 2,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1541,
+            "battle_message_id": 447,
+            "battle_number": 11,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 6,
+                "pokemon": "ミュウ",
+                "type1": "ちょう",
+                "type2": null,
+                "weaknesses": [
+                    "あく"
+                ],
+                "result": "lose"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 1,
+                "pokemon": "フシギダネ",
+                "type1": "くさ",
+                "type2": null,
+                "weaknesses": [
+                    "ほのお"
+                ],
+                "result": "win",
+                "end_pokemon_id": 25,
+                "end_pokemon": "フシギバナ"
+            },
+            "first_player": 1,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1542,
+            "battle_message_id": 447,
+            "battle_number": 12,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 6,
+                "pokemon": "ミュウ",
+                "type1": "ちょう",
+                "type2": null,
+                "weaknesses": [
+                    "あく"
+                ],
+                "result": "win"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 1,
+                "pokemon": "フシギダネ",
+                "type1": "くさ",
+                "type2": null,
+                "weaknesses": [
+                    "ほのお"
+                ],
+                "result": "lose",
+                "end_pokemon_id": 25,
+                "end_pokemon": "フシギバナ"
+            },
+            "first_player": 2,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1543,
+            "battle_message_id": 447,
+            "battle_number": 13,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 6,
+                "pokemon": "ミュウ",
+                "type1": "ちょう",
+                "type2": null,
+                "weaknesses": [
+                    "あく"
+                ],
+                "result": "lose"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 1,
+                "pokemon": "フシギダネ",
+                "type1": "くさ",
+                "type2": null,
+                "weaknesses": [
+                    "ほのお"
+                ],
+                "result": "win",
+                "end_pokemon_id": 25,
+                "end_pokemon": "フシギバナ"
+            },
+            "first_player": 2,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1544,
+            "battle_message_id": 448,
+            "battle_number": 1,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 19,
+                "pokemon": "ヤミラミ",
+                "type1": "あく",
+                "type2": null,
+                "weaknesses": [
+                    "ちょう"
+                ],
+                "result": "lose"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 3,
+                "pokemon": "ゼニガメ",
+                "type1": "みず",
+                "type2": null,
+                "weaknesses": [
+                    "かみなり"
+                ],
+                "result": "win",
+                "end_pokemon_id": 28,
+                "end_pokemon": "カメール"
+            },
+            "first_player": 1,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1545,
+            "battle_message_id": 448,
+            "battle_number": 2,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 19,
+                "pokemon": "ヤミラミ",
+                "type1": "あく",
+                "type2": null,
+                "weaknesses": [
+                    "ちょう"
+                ],
+                "result": "lose"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 3,
+                "pokemon": "ゼニガメ",
+                "type1": "みず",
+                "type2": null,
+                "weaknesses": [
+                    "かみなり"
+                ],
+                "result": "win",
+                "end_pokemon_id": 28,
+                "end_pokemon": "カメール"
+            },
+            "first_player": 2,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1546,
+            "battle_message_id": 448,
+            "battle_number": 3,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 13,
+                "pokemon": "ゲンガー",
+                "type1": "あく",
+                "type2": null,
+                "weaknesses": [
+                    "ちょう"
+                ],
+                "result": "lose"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 3,
+                "pokemon": "ゼニガメ",
+                "type1": "みず",
+                "type2": null,
+                "weaknesses": [
+                    "かみなり"
+                ],
+                "result": "win",
+                "end_pokemon_id": 29,
+                "end_pokemon": "カメックス"
+            },
+            "first_player": 2,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1547,
+            "battle_message_id": 448,
+            "battle_number": 4,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 22,
+                "pokemon": "カイリュー",
+                "type1": "ドラゴン",
+                "type2": null,
+                "weaknesses": [
+                    "ドラゴン"
+                ],
+                "result": "win"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 3,
+                "pokemon": "ゼニガメ",
+                "type1": "みず",
+                "type2": null,
+                "weaknesses": [
+                    "かみなり"
+                ],
+                "result": "lose",
+                "end_pokemon_id": 28,
+                "end_pokemon": "カメール"
+            },
+            "first_player": 1,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1548,
+            "battle_message_id": 448,
+            "battle_number": 5,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 22,
+                "pokemon": "カイリュー",
+                "type1": "ドラゴン",
+                "type2": null,
+                "weaknesses": [
+                    "ドラゴン"
+                ],
+                "result": "win"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 3,
+                "pokemon": "ゼニガメ",
+                "type1": "みず",
+                "type2": null,
+                "weaknesses": [
+                    "かみなり"
+                ],
+                "result": "lose",
+                "end_pokemon_id": 29,
+                "end_pokemon": "カメックス"
+            },
+            "first_player": 2,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1549,
+            "battle_message_id": 448,
+            "battle_number": 6,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 22,
+                "pokemon": "カイリュー",
+                "type1": "ドラゴン",
+                "type2": null,
+                "weaknesses": [
+                    "ドラゴン"
+                ],
+                "result": "lose"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 2,
+                "pokemon": "ヒトカゲ",
+                "type1": "ほのお",
+                "type2": null,
+                "weaknesses": [
+                    "みず"
+                ],
+                "result": "win",
+                "end_pokemon_id": 27,
+                "end_pokemon": "リザードン"
+            },
+            "first_player": 2,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1550,
+            "battle_message_id": 448,
+            "battle_number": 7,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 22,
+                "pokemon": "カイリュー",
+                "type1": "ドラゴン",
+                "type2": null,
+                "weaknesses": [
+                    "ドラゴン"
+                ],
+                "result": "win"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 2,
+                "pokemon": "ヒトカゲ",
+                "type1": "ほのお",
+                "type2": null,
+                "weaknesses": [
+                    "みず"
+                ],
+                "result": "lose"
+            },
+            "first_player": 1,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1551,
+            "battle_message_id": 448,
+            "battle_number": 8,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 22,
+                "pokemon": "カイリュー",
+                "type1": "ドラゴン",
+                "type2": null,
+                "weaknesses": [
+                    "ドラゴン"
+                ],
+                "result": "lose"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 2,
+                "pokemon": "ヒトカゲ",
+                "type1": "ほのお",
+                "type2": null,
+                "weaknesses": [
+                    "みず"
+                ],
+                "result": "win",
+                "end_pokemon_id": 27,
+                "end_pokemon": "リザードン"
+            },
+            "first_player": 1,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1552,
+            "battle_message_id": 448,
+            "battle_number": 9,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 22,
+                "pokemon": "カイリュー",
+                "type1": "ドラゴン",
+                "type2": null,
+                "weaknesses": [
+                    "ドラゴン"
+                ],
+                "result": "win"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 21,
+                "pokemon": "カヌチャン",
+                "type1": "ちょう",
+                "type2": null,
+                "weaknesses": [
+                    "ほのお"
+                ],
+                "result": "lose"
+            },
+            "first_player": 1,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1553,
+            "battle_message_id": 448,
+            "battle_number": 10,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 22,
+                "pokemon": "カイリュー",
+                "type1": "ドラゴン",
+                "type2": null,
+                "weaknesses": [
+                    "ドラゴン"
+                ],
+                "result": "lose"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 21,
+                "pokemon": "カヌチャン",
+                "type1": "ちょう",
+                "type2": null,
+                "weaknesses": [
+                    "ほのお"
+                ],
+                "result": "win"
+            },
+            "first_player": 2,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1554,
+            "battle_message_id": 448,
+            "battle_number": 11,
+            "player1": {
+                "id": 20,
+                "name": "絶望プリン",
+                "pokemon_id": 22,
+                "pokemon": "カイリュー",
+                "type1": "ドラゴン",
+                "type2": null,
+                "weaknesses": [
+                    "ドラゴン"
+                ],
+                "result": "lose"
+            },
+            "player2": {
+                "id": 24,
+                "name": "Hinata",
+                "pokemon_id": 21,
+                "pokemon": "カヌチャン",
+                "type1": "ちょう",
+                "type2": null,
+                "weaknesses": [
+                    "ほのお"
+                ],
+                "result": "win"
+            },
+            "first_player": 2,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1555,
+            "battle_message_id": 449,
+            "battle_number": 1,
+            "player1": {
+                "id": 7,
+                "name": "うぃるそん",
+                "pokemon_id": 9,
+                "pokemon": "カイロス",
+                "type1": "くさ",
+                "type2": null,
+                "weaknesses": [
+                    "そら"
+                ],
+                "result": "win"
+            },
+            "player2": {
+                "id": null,
+                "name": null,
+                "pokemon_id": 2,
+                "pokemon": "ヒトカゲ",
+                "type1": "ほのお",
+                "type2": null,
+                "weaknesses": [
+                    "みず"
+                ],
+                "result": "lose",
+                "end_pokemon_id": 27,
+                "end_pokemon": "リザードン"
+            },
+            "first_player": 2,
+            "battle_type": "normal",
+            "season_id": 4
+        },
+        {
+            "id": 1556,
+            "battle_message_id": 449,
+            "battle_number": 2,
+            "player1": {
+                "id": 7,
+                "name": "うぃるそん",
+                "pokemon_id": 9,
+                "pokemon": "カイロス",
+                "type1": "くさ",
+                "type2": null,
+                "weaknesses": [
+                    "そら"
+                ],
+                "result": "win"
+            },
+            "player2": {
+                "id": null,
+                "name": null,
+                "pokemon_id": 2,
+                "pokemon": "ヒトカゲ",
+                "type1": "ほのお",
+                "type2": null,
+                "weaknesses": [
+                    "みず"
+                ],
+                "result": "lose",
+                "end_pokemon_id": 27,
+                "end_pokemon": "リザードン"
+            },
+            "first_player": 2,
+            "battle_type": "normal",
+            "season_id": 4
         }
     ]
 }

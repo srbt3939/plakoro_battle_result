@@ -14,9 +14,9 @@
     },
     "game_scopes": {
         "normal": {
-            "games": 1480,
-            "wins": 790,
-            "losses": 690
+            "games": 1510,
+            "wins": 804,
+            "losses": 706
         },
         "battle_challenge": {
             "games": 44,
@@ -24,9 +24,9 @@
             "losses": 21
         },
         "all": {
-            "games": 1524,
-            "wins": 813,
-            "losses": 711
+            "games": 1554,
+            "wins": 827,
+            "losses": 727
         }
     },
     "pokemon": {
@@ -34,31 +34,31 @@
             {
                 "pokemon_id": 1,
                 "name": "フシギダネ",
-                "games": 121,
-                "wins": 57,
-                "losses": 64,
-                "usage_count": 121,
+                "games": 124,
+                "wins": 59,
+                "losses": 65,
+                "usage_count": 124,
                 "usage_rate": 4.1,
-                "win_rate": 47.1
+                "win_rate": 47.6
             },
             {
                 "pokemon_id": 2,
                 "name": "ヒトカゲ",
-                "games": 125,
-                "wins": 82,
-                "losses": 43,
-                "usage_count": 125,
-                "usage_rate": 4.2,
-                "win_rate": 65.6
+                "games": 135,
+                "wins": 87,
+                "losses": 48,
+                "usage_count": 135,
+                "usage_rate": 4.5,
+                "win_rate": 64.4
             },
             {
                 "pokemon_id": 3,
                 "name": "ゼニガメ",
-                "games": 219,
-                "wins": 120,
-                "losses": 99,
-                "usage_count": 219,
-                "usage_rate": 7.4,
+                "games": 228,
+                "wins": 125,
+                "losses": 103,
+                "usage_count": 228,
+                "usage_rate": 7.5,
                 "win_rate": 54.8
             },
             {
@@ -68,7 +68,7 @@
                 "wins": 76,
                 "losses": 97,
                 "usage_count": 173,
-                "usage_rate": 5.8,
+                "usage_rate": 5.7,
                 "win_rate": 43.9
             },
             {
@@ -78,18 +78,18 @@
                 "wins": 42,
                 "losses": 53,
                 "usage_count": 95,
-                "usage_rate": 3.2,
+                "usage_rate": 3.1,
                 "win_rate": 44.2
             },
             {
                 "pokemon_id": 6,
                 "name": "ミュウ",
-                "games": 153,
-                "wins": 92,
-                "losses": 61,
-                "usage_count": 153,
+                "games": 156,
+                "wins": 93,
+                "losses": 63,
+                "usage_count": 156,
                 "usage_rate": 5.2,
-                "win_rate": 60.1
+                "win_rate": 59.6
             },
             {
                 "pokemon_id": 7,
@@ -98,7 +98,7 @@
                 "wins": 34,
                 "losses": 51,
                 "usage_count": 85,
-                "usage_rate": 2.9,
+                "usage_rate": 2.8,
                 "win_rate": 40.0
             },
             {
@@ -108,28 +108,28 @@
                 "wins": 60,
                 "losses": 67,
                 "usage_count": 127,
-                "usage_rate": 4.3,
+                "usage_rate": 4.2,
                 "win_rate": 47.2
             },
             {
                 "pokemon_id": 9,
                 "name": "カイロス",
-                "games": 251,
-                "wins": 121,
+                "games": 253,
+                "wins": 123,
                 "losses": 130,
-                "usage_count": 251,
-                "usage_rate": 8.5,
-                "win_rate": 48.2
+                "usage_count": 253,
+                "usage_rate": 8.4,
+                "win_rate": 48.6
             },
             {
                 "pokemon_id": 10,
                 "name": "フリーザー",
-                "games": 206,
-                "wins": 108,
+                "games": 207,
+                "wins": 109,
                 "losses": 98,
-                "usage_count": 206,
-                "usage_rate": 7.0,
-                "win_rate": 52.4
+                "usage_count": 207,
+                "usage_rate": 6.9,
+                "win_rate": 52.7
             },
             {
                 "pokemon_id": 11,
@@ -138,28 +138,28 @@
                 "wins": 30,
                 "losses": 43,
                 "usage_count": 73,
-                "usage_rate": 2.5,
+                "usage_rate": 2.4,
                 "win_rate": 41.1
             },
             {
                 "pokemon_id": 12,
                 "name": "ファイヤー",
-                "games": 157,
-                "wins": 91,
-                "losses": 66,
-                "usage_count": 157,
+                "games": 160,
+                "wins": 93,
+                "losses": 67,
+                "usage_count": 160,
                 "usage_rate": 5.3,
-                "win_rate": 58.0
+                "win_rate": 58.1
             },
             {
                 "pokemon_id": 13,
                 "name": "ゲンガー",
-                "games": 131,
+                "games": 132,
                 "wins": 57,
-                "losses": 74,
-                "usage_count": 131,
+                "losses": 75,
+                "usage_count": 132,
                 "usage_rate": 4.4,
-                "win_rate": 43.5
+                "win_rate": 43.2
             },
             {
                 "pokemon_id": 14,
@@ -168,7 +168,7 @@
                 "wins": 62,
                 "losses": 61,
                 "usage_count": 123,
-                "usage_rate": 4.2,
+                "usage_rate": 4.1,
                 "win_rate": 50.4
             },
             {
@@ -178,18 +178,18 @@
                 "wins": 60,
                 "losses": 54,
                 "usage_count": 114,
-                "usage_rate": 3.9,
+                "usage_rate": 3.8,
                 "win_rate": 52.6
             },
             {
                 "pokemon_id": 16,
                 "name": "レックウザ",
-                "games": 184,
+                "games": 187,
                 "wins": 104,
-                "losses": 80,
-                "usage_count": 184,
+                "losses": 83,
+                "usage_count": 187,
                 "usage_rate": 6.2,
-                "win_rate": 56.5
+                "win_rate": 55.6
             },
             {
                 "pokemon_id": 17,
@@ -204,22 +204,22 @@
             {
                 "pokemon_id": 18,
                 "name": "ボスゴドラ",
-                "games": 143,
+                "games": 144,
                 "wins": 65,
-                "losses": 78,
-                "usage_count": 143,
+                "losses": 79,
+                "usage_count": 144,
                 "usage_rate": 4.8,
-                "win_rate": 45.5
+                "win_rate": 45.1
             },
             {
                 "pokemon_id": 19,
                 "name": "ヤミラミ",
-                "games": 82,
-                "wins": 42,
-                "losses": 40,
-                "usage_count": 82,
-                "usage_rate": 2.8,
-                "win_rate": 51.2
+                "games": 87,
+                "wins": 45,
+                "losses": 42,
+                "usage_count": 87,
+                "usage_rate": 2.9,
+                "win_rate": 51.7
             },
             {
                 "pokemon_id": 20,
@@ -228,38 +228,38 @@
                 "wins": 24,
                 "losses": 53,
                 "usage_count": 77,
-                "usage_rate": 2.6,
+                "usage_rate": 2.5,
                 "win_rate": 31.2
             },
             {
                 "pokemon_id": 21,
                 "name": "カヌチャン",
-                "games": 134,
-                "wins": 62,
-                "losses": 72,
-                "usage_count": 134,
-                "usage_rate": 4.5,
-                "win_rate": 46.3
+                "games": 140,
+                "wins": 65,
+                "losses": 75,
+                "usage_count": 140,
+                "usage_rate": 4.6,
+                "win_rate": 46.4
             },
             {
                 "pokemon_id": 22,
                 "name": "カイリュー",
-                "games": 49,
-                "wins": 25,
-                "losses": 24,
-                "usage_count": 49,
-                "usage_rate": 1.7,
-                "win_rate": 51.0
+                "games": 59,
+                "wins": 29,
+                "losses": 30,
+                "usage_count": 59,
+                "usage_rate": 2.0,
+                "win_rate": 49.2
             },
             {
                 "pokemon_id": 23,
                 "name": "チルタリス",
-                "games": 30,
-                "wins": 11,
-                "losses": 19,
-                "usage_count": 30,
-                "usage_rate": 1.0,
-                "win_rate": 36.7
+                "games": 33,
+                "wins": 13,
+                "losses": 20,
+                "usage_count": 33,
+                "usage_rate": 1.1,
+                "win_rate": 39.4
             }
         ],
         "battle_challenge": [
@@ -438,32 +438,32 @@
             {
                 "pokemon_id": 1,
                 "name": "フシギダネ",
-                "games": 127,
-                "wins": 58,
-                "losses": 69,
-                "usage_count": 127,
+                "games": 130,
+                "wins": 60,
+                "losses": 70,
+                "usage_count": 130,
                 "usage_rate": 4.2,
-                "win_rate": 45.7
+                "win_rate": 46.2
             },
             {
                 "pokemon_id": 2,
                 "name": "ヒトカゲ",
-                "games": 128,
-                "wins": 82,
-                "losses": 46,
-                "usage_count": 128,
-                "usage_rate": 4.2,
-                "win_rate": 64.1
+                "games": 138,
+                "wins": 87,
+                "losses": 51,
+                "usage_count": 138,
+                "usage_rate": 4.4,
+                "win_rate": 63.0
             },
             {
                 "pokemon_id": 3,
                 "name": "ゼニガメ",
-                "games": 229,
-                "wins": 124,
-                "losses": 105,
-                "usage_count": 229,
-                "usage_rate": 7.5,
-                "win_rate": 54.1
+                "games": 238,
+                "wins": 129,
+                "losses": 109,
+                "usage_count": 238,
+                "usage_rate": 7.7,
+                "win_rate": 54.2
             },
             {
                 "pokemon_id": 4,
@@ -472,7 +472,7 @@
                 "wins": 76,
                 "losses": 97,
                 "usage_count": 173,
-                "usage_rate": 5.7,
+                "usage_rate": 5.6,
                 "win_rate": 43.9
             },
             {
@@ -488,12 +488,12 @@
             {
                 "pokemon_id": 6,
                 "name": "ミュウ",
-                "games": 157,
-                "wins": 94,
-                "losses": 63,
-                "usage_count": 157,
-                "usage_rate": 5.2,
-                "win_rate": 59.9
+                "games": 160,
+                "wins": 95,
+                "losses": 65,
+                "usage_count": 160,
+                "usage_rate": 5.1,
+                "win_rate": 59.4
             },
             {
                 "pokemon_id": 7,
@@ -502,7 +502,7 @@
                 "wins": 34,
                 "losses": 51,
                 "usage_count": 85,
-                "usage_rate": 2.8,
+                "usage_rate": 2.7,
                 "win_rate": 40.0
             },
             {
@@ -512,28 +512,28 @@
                 "wins": 61,
                 "losses": 67,
                 "usage_count": 128,
-                "usage_rate": 4.2,
+                "usage_rate": 4.1,
                 "win_rate": 47.7
             },
             {
                 "pokemon_id": 9,
                 "name": "カイロス",
-                "games": 254,
-                "wins": 123,
+                "games": 256,
+                "wins": 125,
                 "losses": 131,
-                "usage_count": 254,
-                "usage_rate": 8.3,
-                "win_rate": 48.4
+                "usage_count": 256,
+                "usage_rate": 8.2,
+                "win_rate": 48.8
             },
             {
                 "pokemon_id": 10,
                 "name": "フリーザー",
-                "games": 207,
-                "wins": 109,
+                "games": 208,
+                "wins": 110,
                 "losses": 98,
-                "usage_count": 207,
-                "usage_rate": 6.8,
-                "win_rate": 52.7
+                "usage_count": 208,
+                "usage_rate": 6.7,
+                "win_rate": 52.9
             },
             {
                 "pokemon_id": 11,
@@ -548,22 +548,22 @@
             {
                 "pokemon_id": 12,
                 "name": "ファイヤー",
-                "games": 160,
-                "wins": 92,
-                "losses": 68,
-                "usage_count": 160,
+                "games": 163,
+                "wins": 94,
+                "losses": 69,
+                "usage_count": 163,
                 "usage_rate": 5.2,
-                "win_rate": 57.5
+                "win_rate": 57.7
             },
             {
                 "pokemon_id": 13,
                 "name": "ゲンガー",
-                "games": 133,
+                "games": 134,
                 "wins": 59,
-                "losses": 74,
-                "usage_count": 133,
-                "usage_rate": 4.4,
-                "win_rate": 44.4
+                "losses": 75,
+                "usage_count": 134,
+                "usage_rate": 4.3,
+                "win_rate": 44.0
             },
             {
                 "pokemon_id": 14,
@@ -582,18 +582,18 @@
                 "wins": 63,
                 "losses": 55,
                 "usage_count": 118,
-                "usage_rate": 3.9,
+                "usage_rate": 3.8,
                 "win_rate": 53.4
             },
             {
                 "pokemon_id": 16,
                 "name": "レックウザ",
-                "games": 205,
+                "games": 208,
                 "wins": 116,
-                "losses": 89,
-                "usage_count": 205,
+                "losses": 92,
+                "usage_count": 208,
                 "usage_rate": 6.7,
-                "win_rate": 56.6
+                "win_rate": 55.8
             },
             {
                 "pokemon_id": 17,
@@ -602,28 +602,28 @@
                 "wins": 56,
                 "losses": 53,
                 "usage_count": 109,
-                "usage_rate": 3.6,
+                "usage_rate": 3.5,
                 "win_rate": 51.4
             },
             {
                 "pokemon_id": 18,
                 "name": "ボスゴドラ",
-                "games": 153,
+                "games": 154,
                 "wins": 68,
-                "losses": 85,
-                "usage_count": 153,
+                "losses": 86,
+                "usage_count": 154,
                 "usage_rate": 5.0,
-                "win_rate": 44.4
+                "win_rate": 44.2
             },
             {
                 "pokemon_id": 19,
                 "name": "ヤミラミ",
-                "games": 82,
-                "wins": 42,
-                "losses": 40,
-                "usage_count": 82,
-                "usage_rate": 2.7,
-                "win_rate": 51.2
+                "games": 87,
+                "wins": 45,
+                "losses": 42,
+                "usage_count": 87,
+                "usage_rate": 2.8,
+                "win_rate": 51.7
             },
             {
                 "pokemon_id": 20,
@@ -638,32 +638,32 @@
             {
                 "pokemon_id": 21,
                 "name": "カヌチャン",
-                "games": 137,
-                "wins": 64,
-                "losses": 73,
-                "usage_count": 137,
-                "usage_rate": 4.5,
-                "win_rate": 46.7
+                "games": 143,
+                "wins": 67,
+                "losses": 76,
+                "usage_count": 143,
+                "usage_rate": 4.6,
+                "win_rate": 46.9
             },
             {
                 "pokemon_id": 22,
                 "name": "カイリュー",
-                "games": 55,
-                "wins": 26,
-                "losses": 29,
-                "usage_count": 55,
-                "usage_rate": 1.8,
-                "win_rate": 47.3
+                "games": 65,
+                "wins": 30,
+                "losses": 35,
+                "usage_count": 65,
+                "usage_rate": 2.1,
+                "win_rate": 46.2
             },
             {
                 "pokemon_id": 23,
                 "name": "チルタリス",
-                "games": 30,
-                "wins": 11,
-                "losses": 19,
-                "usage_count": 30,
-                "usage_rate": 1.0,
-                "win_rate": 36.7
+                "games": 33,
+                "wins": 13,
+                "losses": 20,
+                "usage_count": 33,
+                "usage_rate": 1.1,
+                "win_rate": 39.4
             }
         ]
     }

@@ -1,5 +1,5 @@
 {
-    "total_battles": 3048,
+    "total_battles": 3108,
     "pokemon": [
         {
             "pokemon_id": 9,
@@ -9,11 +9,11 @@
             "weaknesses": [
                 "そら"
             ],
-            "total_battles": 254,
-            "wins": 123,
+            "total_battles": 256,
+            "wins": 125,
             "losses": 131,
-            "win_rate": 48.4,
-            "usage_rate": 8.3
+            "win_rate": 48.8,
+            "usage_rate": 8.2
         },
         {
             "pokemon_id": 3,
@@ -23,11 +23,11 @@
             "weaknesses": [
                 "かみなり"
             ],
-            "total_battles": 209,
+            "total_battles": 210,
             "wins": 116,
-            "losses": 93,
-            "win_rate": 55.5,
-            "usage_rate": 6.9
+            "losses": 94,
+            "win_rate": 55.2,
+            "usage_rate": 6.8
         },
         {
             "pokemon_id": 10,
@@ -37,11 +37,11 @@
             "weaknesses": [
                 "はがね"
             ],
-            "total_battles": 207,
-            "wins": 109,
+            "total_battles": 208,
+            "wins": 110,
             "losses": 98,
-            "win_rate": 52.7,
-            "usage_rate": 6.8
+            "win_rate": 52.9,
+            "usage_rate": 6.7
         },
         {
             "pokemon_id": 16,
@@ -51,10 +51,10 @@
             "weaknesses": [
                 "ドラゴン"
             ],
-            "total_battles": 205,
+            "total_battles": 208,
             "wins": 116,
-            "losses": 89,
-            "win_rate": 56.6,
+            "losses": 92,
+            "win_rate": 55.8,
             "usage_rate": 6.7
         },
         {
@@ -69,7 +69,7 @@
             "wins": 76,
             "losses": 97,
             "win_rate": 43.9,
-            "usage_rate": 5.7
+            "usage_rate": 5.6
         },
         {
             "pokemon_id": 12,
@@ -79,10 +79,10 @@
             "weaknesses": [
                 "みず"
             ],
-            "total_battles": 160,
-            "wins": 92,
-            "losses": 68,
-            "win_rate": 57.5,
+            "total_battles": 163,
+            "wins": 94,
+            "losses": 69,
+            "win_rate": 57.7,
             "usage_rate": 5.2
         },
         {
@@ -93,11 +93,11 @@
             "weaknesses": [
                 "あく"
             ],
-            "total_battles": 157,
-            "wins": 94,
-            "losses": 63,
-            "win_rate": 59.9,
-            "usage_rate": 5.2
+            "total_battles": 160,
+            "wins": 95,
+            "losses": 65,
+            "win_rate": 59.4,
+            "usage_rate": 5.1
         },
         {
             "pokemon_id": 18,
@@ -107,10 +107,10 @@
             "weaknesses": [
                 "とう"
             ],
-            "total_battles": 153,
+            "total_battles": 154,
             "wins": 68,
-            "losses": 85,
-            "win_rate": 44.4,
+            "losses": 86,
+            "win_rate": 44.2,
             "usage_rate": 5.0
         },
         {
@@ -121,11 +121,11 @@
             "weaknesses": [
                 "ほのお"
             ],
-            "total_battles": 137,
-            "wins": 64,
-            "losses": 73,
-            "win_rate": 46.7,
-            "usage_rate": 4.5
+            "total_battles": 143,
+            "wins": 67,
+            "losses": 76,
+            "win_rate": 46.9,
+            "usage_rate": 4.6
         },
         {
             "pokemon_id": 13,
@@ -135,11 +135,11 @@
             "weaknesses": [
                 "ちょう"
             ],
-            "total_battles": 133,
+            "total_battles": 134,
             "wins": 59,
-            "losses": 74,
-            "win_rate": 44.4,
-            "usage_rate": 4.4
+            "losses": 75,
+            "win_rate": 44.0,
+            "usage_rate": 4.3
         },
         {
             "pokemon_id": 8,
@@ -153,7 +153,7 @@
             "wins": 61,
             "losses": 67,
             "win_rate": 47.7,
-            "usage_rate": 4.2
+            "usage_rate": 4.1
         },
         {
             "pokemon_id": 14,
@@ -181,7 +181,7 @@
             "wins": 63,
             "losses": 55,
             "win_rate": 53.4,
-            "usage_rate": 3.9
+            "usage_rate": 3.8
         },
         {
             "pokemon_id": 2,
@@ -191,10 +191,10 @@
             "weaknesses": [
                 "みず"
             ],
-            "total_battles": 115,
-            "wins": 77,
-            "losses": 38,
-            "win_rate": 67.0,
+            "total_battles": 117,
+            "wins": 78,
+            "losses": 39,
+            "win_rate": 66.7,
             "usage_rate": 3.8
         },
         {
@@ -209,7 +209,7 @@
             "wins": 56,
             "losses": 53,
             "win_rate": 51.4,
-            "usage_rate": 3.6
+            "usage_rate": 3.5
         },
         {
             "pokemon_id": 1,
@@ -223,7 +223,7 @@
             "wins": 51,
             "losses": 52,
             "win_rate": 49.5,
-            "usage_rate": 3.4
+            "usage_rate": 3.3
         },
         {
             "pokemon_id": 5,
@@ -240,6 +240,20 @@
             "usage_rate": 3.1
         },
         {
+            "pokemon_id": 19,
+            "pokemon_name": "ヤミラミ",
+            "type1": "あく",
+            "type2": null,
+            "weaknesses": [
+                "ちょう"
+            ],
+            "total_battles": 87,
+            "wins": 45,
+            "losses": 42,
+            "win_rate": 51.7,
+            "usage_rate": 2.8
+        },
+        {
             "pokemon_id": 7,
             "pokemon_name": "ベトベター",
             "type1": "あく",
@@ -251,20 +265,6 @@
             "wins": 34,
             "losses": 51,
             "win_rate": 40.0,
-            "usage_rate": 2.8
-        },
-        {
-            "pokemon_id": 19,
-            "pokemon_name": "ヤミラミ",
-            "type1": "あく",
-            "type2": null,
-            "weaknesses": [
-                "ちょう"
-            ],
-            "total_battles": 82,
-            "wins": 42,
-            "losses": 40,
-            "win_rate": 51.2,
             "usage_rate": 2.7
         },
         {
@@ -303,11 +303,11 @@
             "weaknesses": [
                 "ドラゴン"
             ],
-            "total_battles": 55,
-            "wins": 26,
-            "losses": 29,
-            "win_rate": 47.3,
-            "usage_rate": 1.8
+            "total_battles": 65,
+            "wins": 30,
+            "losses": 35,
+            "win_rate": 46.2,
+            "usage_rate": 2.1
         },
         {
             "pokemon_id": 23,
@@ -317,11 +317,11 @@
             "weaknesses": [
                 "みず"
             ],
-            "total_battles": 30,
-            "wins": 11,
-            "losses": 19,
-            "win_rate": 36.7,
-            "usage_rate": 1.0
+            "total_battles": 33,
+            "wins": 13,
+            "losses": 20,
+            "win_rate": 39.4,
+            "usage_rate": 1.1
         },
         {
             "pokemon_id": 25,
@@ -331,25 +331,11 @@
             "weaknesses": [
                 "ほのお"
             ],
-            "total_battles": 22,
-            "wins": 6,
-            "losses": 16,
-            "win_rate": 27.3,
-            "usage_rate": 0.7
-        },
-        {
-            "pokemon_id": 29,
-            "pokemon_name": "カメックス",
-            "type1": "みず",
-            "type2": null,
-            "weaknesses": [
-                "かみなり"
-            ],
-            "total_battles": 13,
-            "wins": 6,
-            "losses": 7,
-            "win_rate": 46.2,
-            "usage_rate": 0.4
+            "total_battles": 25,
+            "wins": 8,
+            "losses": 17,
+            "win_rate": 32.0,
+            "usage_rate": 0.8
         },
         {
             "pokemon_id": 27,
@@ -359,11 +345,25 @@
             "weaknesses": [
                 "みず"
             ],
-            "total_battles": 10,
-            "wins": 4,
-            "losses": 6,
-            "win_rate": 40.0,
-            "usage_rate": 0.3
+            "total_battles": 17,
+            "wins": 7,
+            "losses": 10,
+            "win_rate": 41.2,
+            "usage_rate": 0.5
+        },
+        {
+            "pokemon_id": 29,
+            "pokemon_name": "カメックス",
+            "type1": "みず",
+            "type2": null,
+            "weaknesses": [
+                "かみなり"
+            ],
+            "total_battles": 17,
+            "wins": 9,
+            "losses": 8,
+            "win_rate": 52.9,
+            "usage_rate": 0.5
         },
         {
             "pokemon_id": 28,
@@ -373,11 +373,11 @@
             "weaknesses": [
                 "かみなり"
             ],
-            "total_battles": 7,
-            "wins": 2,
-            "losses": 5,
-            "win_rate": 28.6,
-            "usage_rate": 0.2
+            "total_battles": 11,
+            "wins": 4,
+            "losses": 7,
+            "win_rate": 36.4,
+            "usage_rate": 0.4
         },
         {
             "pokemon_id": 26,
@@ -387,10 +387,10 @@
             "weaknesses": [
                 "みず"
             ],
-            "total_battles": 3,
-            "wins": 1,
+            "total_battles": 4,
+            "wins": 2,
             "losses": 2,
-            "win_rate": 33.3,
+            "win_rate": 50.0,
             "usage_rate": 0.1
         },
         {
